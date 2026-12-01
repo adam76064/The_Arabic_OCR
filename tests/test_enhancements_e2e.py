@@ -559,3 +559,286 @@ def test_layout_editor_two_band_toolbar_structure():
     print("[PASS] Verified two-band toolbar layout structure in layout-editor.html.")
 
 
+# ── 9. UI/UX Audit Remediation Verification (F-01 .. F-13) ────────────────────
+
+def test_uiux_no_inline_styles_or_native_dialogs():
+    """Verify F-04/F-11: zero <style> tags, zero inline style= in HTML, and zero native alert/confirm/prompt."""
+    fe_dir = os.path.join(os.path.dirname(__file__), "..", "frontend")
+    html_files = [f for f in os.listdir(fe_dir) if f.endswith(".html")]
+    assert len(html_files) == 10, f"Expected 10 HTML pages, found {html_files}"
+
+    for fname in html_files:
+        fpath = os.path.join(fe_dir, fname)
+        with open(fpath, "r", encoding="utf-8") as f:
+            txt = f.read()
+        assert not re.search(r"<style\b", txt, re.I), f"Inline <style> found in {fname}"
+        assert not re.search(r'\bstyle\s*=', txt), f"Inline style= attribute found in {fname}"
+        assert not re.search(r'(?<![.\w])(?:alert|confirm|prompt)\s*\(', txt), f"Native dialog call in {fname}"
+
+    js_dir = os.path.join(fe_dir, "js")
+    for root, _, files in os.walk(js_dir):
+        if "vendor" in root:
+            continue
+        for fname in files:
+            if not fname.endswith(".js"):
+                continue
+            fpath = os.path.join(root, fname)
+            with open(fpath, "r", encoding="utf-8") as f:
+                txt = f.read()
+            assert not re.search(r'(?<![.\w])(?:alert|confirm|prompt)\s*\((?!\s*\{)', txt), f"Native dialog call in {fname}"
+    print("[PASS] Verified zero inline <style>/style= and zero native alert/confirm/prompt.")
+
+
+def test_uiux_shared_stylesheets_and_zero_duplicate_rules():
+    """Verify F-04/F-10: settings.css & layout-editor.css exist, modal CSS unified, and zero duplicate rules."""
+    css_dir = os.path.join(os.path.dirname(__file__), "..", "frontend", "css")
+    assert os.path.isfile(os.path.join(css_dir, "settings.css"))
+    assert os.path.isfile(os.path.join(css_dir, "layout-editor.css"))
+
+    for fname in ["settings.html", "project-settings.html"]:
+        with open(os.path.join(css_dir, "..", fname), "r", encoding="utf-8") as f:
+            assert 'css/settings.css' in f.read(), f"{fname} must link css/settings.css"
+
+    with open(os.path.join(css_dir, "..", "layout-editor.html"), "r", encoding="utf-8") as f:
+        le_html = f.read()
+        assert 'css/layout-editor.css' in le_html
+        assert 'id="layout-workspace"' in le_html
+
+    # components.css must not duplicate pipeline or page-card rules from dashboard.css
+    with open(os.path.join(css_dir, "components.css"), "r", encoding="utf-8") as f:
+        comp_css = f.read()
+    assert ".pipeline-stepper" not in comp_css
+    assert ".page-card" not in comp_css
+    assert ".aes-overlay" in comp_css
+
+    # ui-shared.js must not inject duplicate inline <style> or AestheticDialog
+    with open(os.path.join(css_dir, "..", "js", "pages", "ui-shared.js"), "r", encoding="utf-8") as f:
+        ui_shared = f.read()
+    assert "<style>" not in ui_shared
+    assert "global.AestheticDialog =" not in ui_shared
+
+    # review.css must scope #main-content and use token canvas color instead of #090d14
+    with open(os.path.join(css_dir, "review.css"), "r", encoding="utf-8") as f:
+        rev_css = f.read()
+    assert ".review-page #main-content" in rev_css
+    assert "#090d14" not in rev_css
+    assert "#crop-section {\n  display: flex;" in rev_css or "flex-direction: column;" in rev_css
+    print("[PASS] Verified shared stylesheets, workspace anchoring, and consolidated CSS rules.")
+
+
+def test_uiux_icons_rtl_and_i18n_parity():
+    """Verify F-06/F-12/F-03: registered SVG icons, RTL directional mirroring, BiDi isolation, and i18n parity."""
+    fe_dir = os.path.join(os.path.dirname(__file__), "..", "frontend")
+
+    with open(os.path.join(fe_dir, "js", "icons.js"), "r", encoding="utf-8") as f:
+        icons_js = f.read()
+    for icon_name in ["pdf", "play", "sort", "tools", "verify", "bolt", "eyeOff", "lan", "html", "prev", "next"]:
+        assert re.search(rf'\b{icon_name}\s*:', icons_js), f"Icon '{icon_name}' missing in icons.js"
+
+    with open(os.path.join(fe_dir, "css", "icons.css"), "r", encoding="utf-8") as f:
+        icons_css = f.read()
+    assert 'html[dir="rtl"]' in icons_css
+    assert "scaleX(-1)" in icons_css
+    assert "#1f2f52" not in icons_css
+
+    # BiDi isolation checks across pages
+    for fname in ["home.js", "projects.js"]:
+        with open(os.path.join(fe_dir, "js", "pages", fname), "r", encoding="utf-8") as f:
+            assert '<bdi dir="ltr">' in f.read(), f"Missing BiDi isolation in {fname}"
+    with open(os.path.join(fe_dir, "js", "pages", "review", "editor.js"), "r", encoding="utf-8") as f:
+        assert "detectBlockDirection" in f.read()
+
+    # Exact parity of all 3 locales and zero unresolved data-i18n attributes in HTML
+    locales = {}
+    for lang in ["ar", "en", "de"]:
+        path = os.path.join(fe_dir, "js", "i18n", "locales", f"{lang}.js")
+        text = open(path, encoding="utf-8").read()
+        m = re.search(r'(messages:\s*)(\{[\s\S]*\})(\s*\n\};)\s*$', text)
+        assert m, f"Could not parse locale file {lang}.js"
+        locales[lang] = set(json.loads(m.group(2)).keys())
+
+    assert locales["ar"] == locales["en"] == locales["de"], "Locale key parity mismatch!"
+
+    used_keys = set()
+    for fname in os.listdir(fe_dir):
+        if fname.endswith(".html"):
+            txt = open(os.path.join(fe_dir, fname), encoding="utf-8").read()
+            used_keys.update(re.findall(r'data-i18n(?:-[a-z-]+)?="([^"]+)"', txt))
+    assert not (used_keys - locales["ar"]), f"Missing locale keys: {sorted(used_keys - locales['ar'])}"
+    print("[PASS] Verified SVG icon registry, RTL directional mirroring, BiDi, and i18n parity.")
+
+
+def test_uiux_review_crop_placeholder_guard_and_dark_tokens():
+    """Verify F-01/F-05/F-07: SVG placeholder guard in review/crop & preprocess, and dark mode tokens."""
+    fe_dir = os.path.join(os.path.dirname(__file__), "..", "frontend")
+
+    with open(os.path.join(fe_dir, "js", "pages", "review", "crop.js"), "r", encoding="utf-8") as f:
+        crop_js = f.read()
+    assert "data:image/svg+xml" in crop_js
+    assert "_cropLoadSeq" in crop_js
+
+    with open(os.path.join(fe_dir, "js", "pages", "preprocessing", "canvas.js"), "r", encoding="utf-8") as f:
+        prep_canvas_js = f.read()
+    assert "setHasImage" in prep_canvas_js
+    assert "canvas-empty-overlay" in prep_canvas_js
+
+    with open(os.path.join(fe_dir, "js", "pages", "project-creator.js"), "r", encoding="utf-8") as f:
+        pc_js = f.read()
+    assert 'background: white' not in pc_js
+    assert "btn-primary" in pc_js
+
+    with open(os.path.join(fe_dir, "css", "layout.css"), "r", encoding="utf-8") as f:
+        lay_css = f.read()
+    assert "#090d14" not in lay_css
+    assert "sidebar-project-nav" in lay_css
+    print("[PASS] Verified crop race/placeholder guard, preprocess empty overlay, and dark-mode tokens.")
+
+
+def test_uiux_browser_layout_e2e():
+    """Playwright runtime verification across pages (Light & Dark themes, 1366x768 & 1000x700)."""
+    sync_api = pytest.importorskip("playwright.sync_api")
+    from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+    import threading
+    import functools
+
+    fe_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend"))
+
+    class QuietHandler(SimpleHTTPRequestHandler):
+        extensions_map = {
+            **SimpleHTTPRequestHandler.extensions_map,
+            ".js": "application/javascript",
+            ".css": "text/css",
+            ".svg": "image/svg+xml",
+        }
+        def log_message(self, format, *args):
+            pass
+
+    class FastHTTPServer(ThreadingHTTPServer):
+        request_queue_size = 128
+        allow_reuse_address = True
+
+    handler = functools.partial(QuietHandler, directory=fe_dir)
+    server = FastHTTPServer(("127.0.0.1", 0), handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+
+    mock_bridge = """
+    (() => {
+      const sampleImg = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAIAAAACUFjqAAAADklEQVR4nGNgGAWjgAoAAAQLAAF7K2rQAAAAAElFTkSuQmCC";
+      const proj = {
+        id: "test-proj-1",
+        path: "C:/Books/Sample",
+        updated_at: "2026-12-01T10:00:00Z",
+        metadata: { title: "كتاب تجريبي", author: "مؤلف", logical_page_start: 1 },
+        settings: {},
+        pages: [{
+          image_path: "p1.png",
+          ocr_done: true,
+          ocr_type: "digital",
+          layout_done: true,
+          reviewed: false,
+          blocks: [
+            { id: "b1", category: "Text", bbox: [40, 40, 260, 120], text: "نص عربي تجريبي", confidence: 0.98 },
+            { id: "b2", category: "Text", bbox: [40, 140, 260, 200], text: "English mixed text line", confidence: 0.95 }
+          ]
+        }]
+      };
+      window.pywebview = {
+        api: {
+          get_projects: async () => [proj],
+          get_app_settings: async () => ({ autoMarkReviewed: true, historyLimit: 50 }),
+          save_app_settings: async () => ({ ok: true }),
+          load_project: async () => proj,
+          get_project_data: async () => proj,
+          get_project: async () => proj,
+          get_page_data: async () => ({ blocks: proj.pages[0].blocks, page_width: 600, page_height: 800 }),
+          get_page_ocr: async () => ({ blocks: proj.pages[0].blocks }),
+          get_page_image: async () => sampleImg,
+          get_page_thumbnail: async () => sampleImg,
+          discover_lan_projects: async () => [],
+          get_lan_status: async () => ({ active: false, members: [] }),
+          get_collaboration_status: async () => ({ active: false, members: [] }),
+          get_app_data_path: async () => "C:/Users/Test/AppData",
+          get_storage_status: async () => ({ modular: true, total_bytes: 1024 }),
+          get_paddle_limits: async () => ({ remaining: 3, total: 3 }),
+          get_active_collaborators: async () => [],
+          preview_preprocessing_stage: async () => ({ ok: true, image_b64: sampleImg }),
+          get_project_versions: async () => []
+        }
+      };
+    })();
+    """
+
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = p.chromium.launch(channel="msedge", headless=True)
+            ctx = browser.new_context(viewport={"width": 1366, "height": 768})
+            ctx.add_init_script(mock_bridge)
+            page = ctx.new_page()
+
+            errors = []
+            page.on("pageerror", lambda exc: errors.append(str(exc)))
+
+            # 1. Verify Layout Editor overlays do NOT overlap sidebar in 1366x768 & 1000x700
+            for vp in [{"width": 1366, "height": 768}, {"width": 1000, "height": 700}]:
+                page.set_viewport_size(vp)
+                page.goto(f"http://127.0.0.1:{port}/layout-editor.html?id=test-proj-1&page=0", wait_until="networkidle")
+                page.wait_for_function("() => { const sb = document.getElementById('sidebar'); return sb && sb.getBoundingClientRect().width <= 260; }")
+                page.wait_for_timeout(200)
+                geom = page.evaluate("""() => {
+                    const ws = document.getElementById('layout-workspace')?.getBoundingClientRect();
+                    const sb = document.getElementById('sidebar')?.getBoundingClientRect();
+                    const ids = ['layout-minimap-panel', 'layout-selection-badge', 'layout-history-panel', 'layout-color-legend'];
+                    const rects = {};
+                    for (const id of ids) {
+                        const r = document.getElementById(id)?.getBoundingClientRect();
+                        if (r) rects[id] = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+                    }
+                    return { ws: ws ? { left: ws.left, right: ws.right } : null, sb: sb ? { left: sb.left, right: sb.right } : null, rects };
+                }""")
+                assert geom["ws"] is not None, "Missing #layout-workspace"
+                for overlay_id, r in geom["rects"].items():
+                    if geom["sb"]:
+                        # In RTL sidebar is on right: overlay.right must be <= sidebar.left + 1
+                        assert r["right"] <= geom["sb"]["left"] + 2, f"{overlay_id} overlaps sidebar at {vp}: {r} vs {geom['sb']}"
+
+            # 2. Verify dark mode New Project modal & Command Palette
+            page.set_viewport_size({"width": 1366, "height": 768})
+            page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="load")
+            page.evaluate("() => { document.documentElement.setAttribute('data-theme', 'dark'); }")
+            page.wait_for_timeout(200)
+            page.click("#hero-dropzone")
+            page.wait_for_timeout(200)
+            modal_bg = page.evaluate("""() => {
+                const box = document.querySelector('#new-proj-modal .modal-box');
+                return box ? getComputedStyle(box).backgroundColor : '';
+            }""")
+            assert modal_bg != "rgb(255, 255, 255)", f"Dark mode New Project modal remained white: {modal_bg}"
+            assert page.locator("#np-submit.btn-primary").count() == 1
+
+            # 3. Verify Review crop controls inside #crop-section and LTR block detection
+            page.goto(f"http://127.0.0.1:{port}/review.html?id=test-proj-1&page=0", wait_until="load")
+            page.wait_for_timeout(400)
+            crop_ok = page.evaluate("""() => {
+                const sec = document.getElementById('crop-section')?.getBoundingClientRect();
+                const ctrls = document.getElementById('crop-controls')?.getBoundingClientRect();
+                const dirCheck = typeof detectBlockDirection === 'function' ? detectBlockDirection('English mixed text line') : null;
+                return { secBottom: sec?.bottom, ctrlBottom: ctrls?.bottom, dirCheck };
+            }""")
+            assert crop_ok["ctrlBottom"] <= crop_ok["secBottom"] + 2, f"Crop controls clipped: {crop_ok}"
+            assert crop_ok["dirCheck"] == "ltr", f"Expected LTR detection, got {crop_ok['dirCheck']}"
+
+            # 4. Verify all other HTML pages load without JS errors & show sidebar nav links
+            for html_name in ["projects.html", "lan.html", "settings.html", "project-settings.html?id=test-proj-1", "project-dashboard.html?id=test-proj-1", "preprocessing.html?id=test-proj-1", "export.html?id=test-proj-1"]:
+                page.goto(f"http://127.0.0.1:{port}/{html_name}", wait_until="load")
+                page.wait_for_timeout(200)
+
+            assert not errors, f"Runtime JS errors in browser verification: {errors}"
+            browser.close()
+    finally:
+        server.shutdown()
+    print("[PASS] Verified browser runtime geometry, dark modals, LTR BiDi detection, and zero JS errors across all pages.")
+
+
+

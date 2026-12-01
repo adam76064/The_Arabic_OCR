@@ -9,49 +9,50 @@ function injectPropertiesPanel() {
     if (oldPanel) oldPanel.remove();
 
     const panelHTML = `
-        <div id="block-props-panel" style="position: fixed; top: 90px; inset-inline-start: 30px; background: var(--color-surface); padding: 16px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--color-border); width: 230px; display: none; z-index: 1000; direction: inherit; color: var(--color-text);">
-            <div id="prop-panel-header" style="font-size: 14px; font-weight: bold; margin-bottom: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 8px; color: var(--color-text); cursor: grab; user-select: none; display: flex; align-items: center;">
-                <span style="color: var(--color-text-muted); margin-inline-end: 8px; cursor: inherit; font-size: 16px;">⋮⋮</span> ${propertiesText('properties.title')}
+        <div id="block-props-panel">
+            <div id="prop-panel-header" class="prop-panel-header">
+                <span>⋮⋮</span> <span>${propertiesText('properties.title')}</span>
             </div>
             
-            <label style="font-size: 12px; display: block; margin-bottom: 6px; font-weight: bold; color: var(--color-text-secondary);">${propertiesText('properties.type')}</label>
-            <div class="category-quick-chips" style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 12px;">
-                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Text" style="padding: 4px 6px; font-size: 11px; justify-content: start;">${propertiesText('category.Text')}</button>
-                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Title" style="padding: 4px 6px; font-size: 11px; justify-content: start;">${propertiesText('category.Title')}</button>
-                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Section-header" style="padding: 4px 6px; font-size: 11px; justify-content: start;">${propertiesText('category.Section-header')}</button>
-                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Quran" style="padding: 4px 6px; font-size: 11px; justify-content: start;">${propertiesText('category.Quran')}</button>
-                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Vertical-poetry" style="padding: 4px 6px; font-size: 11px; justify-content: start;">${propertiesText('category.Vertical-poetry')}</button>
-                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Footnote" style="padding: 4px 6px; font-size: 11px; justify-content: start;">${propertiesText('category.Footnote')}</button>
-                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Table" style="padding: 4px 6px; font-size: 11px; justify-content: start;">${propertiesText('category.Table')}</button>
-                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Picture" style="padding: 4px 6px; font-size: 11px; justify-content: start;">${propertiesText('category.Picture')}</button>
+            <label class="prop-panel-label">${propertiesText('properties.type')}</label>
+            <div class="category-quick-chips">
+                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Text">${propertiesText('category.Text')}</button>
+                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Title">${propertiesText('category.Title')}</button>
+                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Section-header">${propertiesText('category.Section-header')}</button>
+                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Quran">${propertiesText('category.Quran')}</button>
+                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Vertical-poetry">${propertiesText('category.Vertical-poetry')}</button>
+                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Footnote">${propertiesText('category.Footnote')}</button>
+                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Table">${propertiesText('category.Table')}</button>
+                <button type="button" class="btn-secondary cat-quick-btn" data-cat="Picture">${propertiesText('category.Picture')}</button>
             </div>
-            <select id="prop-category" style="width: 100%; padding: 6px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-bottom: 14px; font-size: 12px; outline: none; cursor: pointer; background: var(--color-bg-alt); color: var(--color-text);">
-                ${getAllCategories().map(c => `<option value="${c}" style="background: var(--color-surface); color: var(--color-text);">${getCategoryNameAR(c)}</option>`).join('')}
+            <select id="prop-category" class="prop-select">
+                ${getAllCategories().map(c => `<option value="${c}">${getCategoryNameAR(c)}</option>`).join('')}
             </select>
             
-            <label style="font-size: 12px; display: block; margin-bottom: 6px; font-weight: bold; color: var(--color-text-secondary);">${propertiesText('properties.order')}</label>
-            <div style="display: flex; gap: 6px; align-items: center;">
-                <button id="prop-move-up" class="btn-secondary" style="padding: 6px; flex: 1; border-radius: var(--radius-md);">▲</button>
-                <input type="number" id="prop-order" min="1" style="width: 60px; padding: 6px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-md); text-align: center; background: var(--color-bg-alt); color: var(--color-text);">
-                <button id="prop-move-down" class="btn-secondary" style="padding: 6px; flex: 1; border-radius: var(--radius-md);">▼</button>
+            <label class="prop-panel-label">${propertiesText('properties.order')}</label>
+            <div class="prop-order-row">
+                <button id="prop-move-up" class="btn-secondary prop-order-btn">▲</button>
+                <input type="number" id="prop-order" min="1" class="prop-order-input">
+                <button id="prop-move-down" class="btn-secondary prop-order-btn">▼</button>
             </div>
 
-            <div id="prop-table-tools" style="display: none; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--color-border);">
-                <label style="font-size: 12px; display: block; margin-bottom: 6px; font-weight: bold; color: #d35400;">${propertiesText('properties.method')}</label>
-                <select id="table-extract-method" style="width: 100%; padding: 6px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-bottom: 8px; font-size: 12px; outline: none; background: var(--color-bg-alt); color: var(--color-text);">
-                    <option value="auto" style="background: var(--color-surface); color: var(--color-text);">${propertiesText('properties.auto')}</option>
-                    <option value="native" style="background: var(--color-surface); color: var(--color-text);">${propertiesText('properties.native')}</option>
-                    <option value="coordinates" style="background: var(--color-surface); color: var(--color-text);">${propertiesText('properties.coordinates')}</option>
-                    <option value="smear" style="background: var(--color-surface); color: var(--color-text);">${propertiesText('properties.smear')}</option>
+            <div id="prop-table-tools" class="prop-table-tools">
+                <label class="prop-panel-label prop-table-label">${propertiesText('properties.method')}</label>
+                <select id="table-extract-method" class="prop-select">
+                    <option value="auto">${propertiesText('properties.auto')}</option>
+                    <option value="native">${propertiesText('properties.native')}</option>
+                    <option value="coordinates">${propertiesText('properties.coordinates')}</option>
+                    <option value="smear">${propertiesText('properties.smear')}</option>
                 </select>
-                <button id="btn-auto-table" class="btn-secondary" style="width: 100%; padding: 8px; border-radius: var(--radius-md); border-color: #d35400; color: #d35400; font-weight: bold; margin-bottom: 6px;">${propertiesText('properties.tableLayout')}</button>
-                <div style="font-size: 11px; color: var(--color-text-muted); text-align: center;">${propertiesText('properties.tableHint')}</div>
+                <button id="btn-auto-table" class="btn-secondary prop-auto-table-btn">${propertiesText('properties.tableLayout')}</button>
+                <div class="prop-table-hint">${propertiesText('properties.tableHint')}</div>
             </div>
         </div>
     `;
-    document.body.insertAdjacentHTML('beforeend', panelHTML);
+    const workspace = document.getElementById('layout-workspace') || document.body;
+    workspace.insertAdjacentHTML('beforeend', panelHTML);
 
-    // --- Drag and Move logic with free positioning ---
+    // --- Drag and Move logic constrained to #layout-workspace ---
     const panel = document.getElementById('block-props-panel');
     const header = document.getElementById('prop-panel-header');
     let startX = 0, startY = 0, initialLeft = 0, initialTop = 0;
@@ -63,8 +64,9 @@ function injectPropertiesPanel() {
         startX = e.clientX;
         startY = e.clientY;
         const rect = panel.getBoundingClientRect();
-        initialLeft = rect.left;
-        initialTop = rect.top;
+        const parentRect = (panel.offsetParent || document.body).getBoundingClientRect();
+        initialLeft = rect.left - parentRect.left;
+        initialTop = rect.top - parentRect.top;
 
         // Reset conflicting directional styles
         panel.style.insetInlineStart = 'auto';
@@ -82,12 +84,13 @@ function injectPropertiesPanel() {
         e.preventDefault();
         const dx = e.clientX - startX;
         const dy = e.clientY - startY;
-        
+        const parentRect = (panel.offsetParent || document.body).getBoundingClientRect();
+
         let newTop = initialTop + dy;
         let newLeft = initialLeft + dx;
 
-        const maxTop = Math.max(0, window.innerHeight - panel.offsetHeight);
-        const maxLeft = Math.max(0, window.innerWidth - panel.offsetWidth);
+        const maxTop = Math.max(0, parentRect.height - panel.offsetHeight);
+        const maxLeft = Math.max(0, parentRect.width - panel.offsetWidth);
         newTop = Math.max(0, Math.min(newTop, maxTop));
         newLeft = Math.max(0, Math.min(newLeft, maxLeft));
 
@@ -150,8 +153,15 @@ function injectPropertiesPanel() {
             if (response.ok && response.table_structure) {
                 ocrData[idx].table_structure = response.table_structure;
                 drawCanvas(); 
-            } else alert(propertiesText('properties.tableAnalyzeFailed')); 
-        } catch (e) { alert(propertiesText('properties.backendError')); } 
+            } else if (window.AestheticDialog?.alert) {
+                window.AestheticDialog.alert({ message: propertiesText('properties.tableAnalyzeFailed') });
+            } else if (window.AppNotify?.show) {
+                window.AppNotify.show(propertiesText('properties.tableAnalyzeFailed'), 'error');
+            }
+        } catch (e) {
+            if (window.AestheticDialog?.alert) window.AestheticDialog.alert({ message: propertiesText('properties.backendError') });
+            else if (window.AppNotify?.show) window.AppNotify.show(propertiesText('properties.backendError'), 'error');
+        } 
         finally { btn.textContent = propertiesText('properties.tableLayout'); btn.disabled = false; }
     });
 }

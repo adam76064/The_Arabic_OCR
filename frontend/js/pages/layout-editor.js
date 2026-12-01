@@ -31,7 +31,11 @@ if (typeof initLayoutEditor !== 'function') {
         const pageParam = params.get('page');
         if (!projectId || pageParam === null) { window.location.href = 'projects.html'; return; }
         // Fallback minimal - actual logic should be in modules
-        alert('Layout editor modules not loaded correctly. Please check console and file paths in layout-editor.html');
+        if (window.AestheticDialog?.alert) {
+            window.AestheticDialog.alert({ message: 'Layout editor modules not loaded correctly. Please check console and file paths in layout-editor.html' });
+        } else {
+            console.error('Layout editor modules not loaded correctly.');
+        }
     }
     window.initLayoutEditor = initLayoutEditor;
 }

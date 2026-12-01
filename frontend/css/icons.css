@@ -36,16 +36,29 @@
 
 /* Dashboard LAN status pill (was a plain inline-styled emoji badge) */
 .lan-status-badge {
-  border: none;
+  border: 1px solid transparent;
   padding: 4px 12px;
   border-radius: var(--radius-full);
   font-size: 12px;
   font-weight: bold;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
-.lan-status-badge.is-on  { background: #dcfce7; color: #15803d; }
-.lan-status-badge.is-off { background: #fee2e2; color: #b91c1c; }
+.lan-status-badge.is-on  { background: var(--color-success-light); color: var(--color-success); border-color: var(--color-success-border); }
+.lan-status-badge.is-off { background: var(--color-danger-light); color: var(--color-danger); border-color: var(--color-danger-border); }
+
+/* Directional icons automatically mirror in RTL so prev/next/back match reading flow */
+html[dir="rtl"] [data-icon="prev"] svg,
+html[dir="rtl"] [data-icon="next"] svg,
+html[dir="rtl"] [data-icon="back"] svg,
+html[dir="rtl"] [data-icon="forward"] svg,
+html[dir="rtl"] #toggle-sidebar svg,
+html[dir="rtl"] #sidebar-collapsed-tab svg {
+  transform: scaleX(-1);
+}
 
 /* Status badges (page table, progress pills) now carry an icon + text,
    built either declaratively (data-icon-applied, via apply-icons.js) or
@@ -64,6 +77,4 @@
 .tool-btn[data-icon-applied] svg { margin-inline-start: 0; }
 
 /* Night mode: keep icon colour readable */
-body.night-mode .card-icon[data-icon-applied] { background: #1f2f52; color: #7db8e8; }
-body.night-mode .lan-status-badge.is-on  { background: rgba(39,174,96,0.2); color: #2ecc71; }
-body.night-mode .lan-status-badge.is-off { background: rgba(231,76,60,0.2); color: #e74c3c; }
+body.night-mode .card-icon[data-icon-applied] { background: var(--color-primary-light); color: var(--color-primary); }

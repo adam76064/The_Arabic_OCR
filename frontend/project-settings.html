@@ -7,290 +7,7 @@
     <title data-i18n-document-title="title.projectSettings">إعدادات المشروع — أداة مراجعة OCR</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/home.css">
-    <style>
-        .settings-layout-wrapper {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 24px 20px 60px;
-        }
-
-        .settings-hero-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .settings-hero-title h1 {
-            font-size: var(--text-2xl);
-            font-weight: 800;
-            color: var(--color-text);
-            margin-bottom: 4px;
-        }
-
-        .settings-hero-title p {
-            font-size: var(--text-sm);
-            color: var(--color-text-muted);
-            margin: 0;
-        }
-
-        .settings-nav-tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 24px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-            border-bottom: 1px solid var(--color-border);
-        }
-
-        .settings-tab-btn {
-            padding: 8px 16px;
-            border-radius: var(--radius-md);
-            font-size: var(--text-sm);
-            font-weight: 600;
-            cursor: pointer;
-            border: 1px solid transparent;
-            background: transparent;
-            color: var(--color-text-muted);
-            transition: background-color var(--trans-fast), color var(--trans-fast), border-color var(--trans-fast), box-shadow var(--trans-fast);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            white-space: nowrap;
-        }
-
-        .settings-tab-btn:hover {
-            color: var(--color-text);
-            background: var(--color-surface-hover);
-        }
-
-        .settings-tab-btn.active {
-            background: var(--color-surface);
-            color: var(--color-primary);
-            border-color: var(--color-border);
-            box-shadow: var(--shadow-xs);
-        }
-
-        .settings-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .settings-panel.hidden {
-            display: none !important;
-        }
-
-        .settings-card {
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-xl);
-            padding: 24px;
-            box-shadow: var(--shadow-xs);
-            transition: border-color var(--trans-fast), box-shadow var(--trans-fast);
-        }
-
-        .settings-card-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-
-        .settings-card-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: var(--radius-md);
-            background: var(--color-primary-light);
-            color: var(--color-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .settings-card-title {
-            font-size: var(--text-md);
-            font-weight: 700;
-            color: var(--color-text);
-        }
-
-        .settings-card-desc {
-            font-size: var(--text-xs);
-            color: var(--color-text-muted);
-            margin-bottom: 18px;
-            line-height: 1.5;
-        }
-
-        .settings-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 16px;
-            margin-bottom: 16px;
-        }
-
-        .setting-item-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--color-border-subtle);
-            gap: 16px;
-        }
-
-        .setting-item-row:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .setting-item-row:first-child {
-            padding-top: 0;
-        }
-
-        .setting-item-info {
-            flex: 1;
-        }
-
-        .setting-item-label {
-            font-size: var(--text-sm);
-            font-weight: 600;
-            color: var(--color-text);
-            display: block;
-            margin-bottom: 2px;
-        }
-
-        .setting-item-hint {
-            font-size: var(--text-xs);
-            color: var(--color-text-muted);
-            line-height: 1.4;
-        }
-
-        .grid-options {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
-        }
-
-        .option-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 14px;
-            background: var(--color-bg);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            font-size: var(--text-sm);
-            color: var(--color-text);
-            transition: background-color var(--trans-fast), border-color var(--trans-fast), color var(--trans-fast);
-            user-select: none;
-        }
-
-        .option-item:hover {
-            border-color: var(--color-primary);
-            background: var(--color-surface-hover);
-        }
-
-        .option-item input[type="checkbox"] {
-            accent-color: var(--color-primary);
-            width: 16px;
-            height: 16px;
-            cursor: pointer;
-        }
-
-        .radio-group-box {
-            background: var(--color-bg);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-lg);
-            padding: 14px 16px;
-        }
-
-        .radio-group-title {
-            font-size: var(--text-xs);
-            font-weight: 700;
-            color: var(--color-text);
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .radio-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
-            font-size: var(--text-sm);
-            color: var(--color-text-secondary);
-            cursor: pointer;
-        }
-
-        .radio-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .radio-item input[type="radio"] {
-            accent-color: var(--color-primary);
-            width: 15px;
-            height: 15px;
-            cursor: pointer;
-        }
-
-        .feature-box {
-            background: var(--color-bg-alt);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-lg);
-            padding: 18px;
-            margin-bottom: 16px;
-        }
-
-        /* Modern Switch Slider */
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 44px;
-            height: 24px;
-            flex-shrink: 0;
-        }
-
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .switch .slider {
-            position: absolute;
-            cursor: pointer;
-            inset: 0;
-            background-color: var(--color-bg-muted);
-            transition: .2s;
-            border-radius: 24px;
-            border: 1px solid var(--color-border-strong);
-        }
-
-        .switch .slider:before {
-            position: absolute;
-            content: "";
-            height: 18px;
-            width: 18px;
-            left: 2px;
-            bottom: 2px;
-            background-color: white;
-            transition: .2s;
-            border-radius: 50%;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-        }
-
-        .switch input:checked + .slider {
-            background-color: var(--color-primary);
-            border-color: var(--color-primary);
-        }
-
-        .switch input:checked + .slider:before {
-            transform: translateX(20px);
-        }
-    </style>
+    <link rel="stylesheet" href="css/settings.css">
 </head>
 <body class="home-page">
 
@@ -301,11 +18,11 @@
                 <h1 id="page-title-display" data-i18n="ps.loading">جاري التحميل...</h1>
                 <p data-i18n="projectSettings.headerSubtitle">تخصيص بيانات المشروع وقواعد معالجة النصوص وتنسيقات التصنيفات</p>
             </div>
-            <div style="display: flex; gap: 10px; align-items: center;">
+            <div class="settings-hero-actions">
                 <button type="button" id="btn-back" class="btn-secondary" data-icon="back">
                     <span data-i18n="ps.back">عودة</span>
                 </button>
-                <button type="button" id="btn-cancel" class="btn-plain" data-i18n="ps.cancel">إلغاء</button>
+                <button type="button" id="btn-cancel" class="btn-secondary" data-i18n="ps.cancel">إلغاء</button>
                 <button type="submit" form="project-settings-form" id="btn-save" class="btn-primary" data-icon="check">
                     <span data-i18n="ps.save">حفظ الإعدادات</span>
                 </button>
@@ -397,7 +114,7 @@
                 </div>
 
                 <!-- Storage Modularization Card -->
-                <div class="settings-card" style="margin-top: 20px;">
+                <div class="settings-card settings-card-spaced">
                     <div class="settings-card-header">
                         <div class="settings-card-icon" data-icon="settings"></div>
                         <div class="settings-card-title" data-i18n="ps.storageOptimization">تحسين أداء التخزين وتجزئة البيانات</div>
@@ -405,12 +122,12 @@
                     <div class="settings-card-desc" data-i18n="ps.storageOptimizationHint">
                         تفريغ وتجزئة بيانات OCR من ملف المشروع إلى ملفات مستقلة لكل صفحة لتسريع فتح المشروع وتقليص الحجم.
                     </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap;">
-                        <div id="storage-status-info" style="font-size: 12px; color: var(--color-text-secondary);">
+                    <div class="storage-action-row">
+                        <div id="storage-status-info" class="storage-status-info" data-i18n="ps.storageReadyHint">
                             يمكنك ضغط وهيكلة بيانات المشروع إذا كان حجمه كبيراً لتسريع التحميل.
                         </div>
-                        <button type="button" id="btn-migrate-storage" class="btn-secondary" style="font-size: 13px; padding: 8px 16px;">
-                            <span data-i18n="ps.btnMigrateStorage">⚡ ضغط وتجزئة ملف المشروع الآن</span>
+                        <button type="button" id="btn-migrate-storage" class="btn-secondary settings-btn-migrate" data-icon="bolt">
+                            <span data-i18n="ps.btnMigrateStorage">ضغط وتجزئة ملف المشروع الآن</span>
                         </button>
                     </div>
                 </div>
@@ -425,7 +142,7 @@
                     </div>
                     <div class="settings-card-desc" data-i18n="ps.processingHint">تُطبق هذه القواعد على النص المستخرج ضوئيًا</div>
 
-                    <div class="grid-options" style="margin-bottom: 20px;">
+                    <div class="grid-options settings-mb-20">
                         <label class="option-item">
                             <input type="checkbox" id="ps-remove-kasheeda">
                             <span data-i18n="ps.removeKasheeda">إزالة الكشيدة (التطويل ـ)</span>
@@ -456,7 +173,7 @@
                         </label>
                     </div>
 
-                    <div class="settings-row" style="margin-bottom: 20px;">
+                    <div class="settings-row settings-mb-20">
                         <div class="radio-group-box">
                             <span class="radio-group-title" data-i18n="ps.tashkeel">التعامل مع التشكيل:</span>
                             <label class="radio-item"><input type="radio" name="ps_tashkeel" value="none"> <span data-i18n="ps.keep">إبقاؤه كما هو</span></label>
@@ -478,18 +195,18 @@
                     </div>
 
                     <!-- Live Rule Sandbox -->
-                    <div style="background: var(--color-bg); padding: 18px; border-radius: var(--radius-lg); border: 1px dashed var(--color-border-strong);">
-                        <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 10px; color: var(--color-text); display: flex; align-items: center; gap: 6px;">
+                    <div class="sandbox-box">
+                        <div class="sandbox-header">
                             <span data-icon="sparkles"></span> <span data-i18n="ps.sandboxTitle">مختبر القواعد الحي (Live Rule Sandbox)</span>
                         </div>
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+                        <div class="sandbox-grid">
                             <div>
-                                <label style="font-size: 11.5px; color: var(--color-text-muted); display: block; margin-bottom: 4px;" data-i18n="ps.sandboxInput">نص تجريبي للمعاينة:</label>
-                                <textarea id="sandbox-input" style="width: 100%; height: 75px; padding: 10px; border-radius: var(--radius-md); border: 1px solid var(--color-border-strong); font-size: 13px; resize: vertical; background: var(--color-surface); color: var(--color-text); line-height: 1.6;">كِتـَاباً   قـَيِّماً  ،  و كَانَ  الـعَـمَلُ  مُـتـْقَـناً (١).</textarea>
+                                <label class="sandbox-label" data-i18n="ps.sandboxInput">نص تجريبي للمعاينة:</label>
+                                <textarea id="sandbox-input" class="sandbox-textarea">كِتـَاباً   قـَيِّماً  ،  و كَانَ  الـعَـمَلُ  مُـتـْقَـناً (١).</textarea>
                             </div>
                             <div>
-                                <label style="font-size: 11.5px; color: var(--color-text-muted); display: block; margin-bottom: 4px;" data-i18n="ps.sandboxOutput">النتيجة الحية بعد تطبيق القواعد:</label>
-                                <div id="sandbox-output" style="width: 100%; min-height: 75px; padding: 10px; border-radius: var(--radius-md); border: 1px solid var(--color-border); background: var(--color-surface); font-size: 13px; color: var(--color-primary); font-weight: bold; white-space: pre-wrap; line-height: 1.6;"></div>
+                                <label class="sandbox-label" data-i18n="ps.sandboxOutput">النتيجة الحية بعد تطبيق القواعد:</label>
+                                <div id="sandbox-output" class="sandbox-output"></div>
                             </div>
                         </div>
                     </div>
@@ -505,9 +222,9 @@
                     </div>
                     <div class="settings-card-desc" data-i18n="ps.categoryHint">تحديد التنسيق الافتراضي لكل نوع من الكتل (عنوان، نص عادي، حواشي... إلخ) ليُطبق تلقائياً على نتائج الـ OCR والتصدير.</div>
 
-                    <div style="background: var(--color-bg); padding: 14px 18px; border-radius: var(--radius-lg); border: 1px solid var(--color-border); margin-bottom: 20px;">
-                        <label style="font-weight: 700; font-size: 13.5px; color: var(--color-text); display: block; margin-bottom: 6px;" data-i18n="ps.chooseCategory">اختر التصنيف للتعديل:</label>
-                        <select id="cat-fmt-select" style="width: 100%; padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); font-size: 14px; background: var(--color-surface); color: var(--color-text);">
+                    <div class="cat-select-box">
+                        <label class="cat-select-label" data-i18n="ps.chooseCategory">اختر التصنيف للتعديل:</label>
+                        <select id="cat-fmt-select" class="cat-select-control">
                             <option value="Text" data-i18n="category.Text">نص عادي (Text)</option>
                             <option value="Title" data-i18n="category.Title">عنوان رئيسي (Title)</option>
                             <option value="Section-header" data-i18n="category.Section-header">عنوان فرعي (Section-header)</option>
@@ -521,11 +238,11 @@
                         </select>
                     </div>
 
-                    <div id="cat-fmt-panel" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px;">
-                        <div class="grid-options" style="margin-bottom: 18px;">
-                            <label class="option-item"><input type="checkbox" id="cf-bold"><span style="font-weight: bold;" data-i18n="ps.bold">غمق (Bold)</span></label>
-                            <label class="option-item"><input type="checkbox" id="cf-italic"><span style="font-style: italic;" data-i18n="ps.italic">مائل (Italic)</span></label>
-                            <label class="option-item"><input type="checkbox" id="cf-underline"><span style="text-decoration: underline;" data-i18n="ps.underline">تسطير (Underline)</span></label>
+                    <div id="cat-fmt-panel" class="cat-fmt-panel">
+                        <div class="grid-options settings-mb-20">
+                            <label class="option-item"><input type="checkbox" id="cf-bold"><span class="cf-preview-bold" data-i18n="ps.bold">غمق (Bold)</span></label>
+                            <label class="option-item"><input type="checkbox" id="cf-italic"><span class="cf-preview-italic" data-i18n="ps.italic">مائل (Italic)</span></label>
+                            <label class="option-item"><input type="checkbox" id="cf-underline"><span class="cf-preview-underline" data-i18n="ps.underline">تسطير (Underline)</span></label>
                         </div>
 
                         <div class="settings-row">
@@ -616,16 +333,16 @@
                         <div class="settings-row">
                             <div class="form-group">
                                 <label class="form-label" data-i18n="ps.textColor">لون النص (Text Color)</label>
-                                <div style="display: flex; gap: 8px; align-items: center;">
-                                    <input type="color" id="cf-color-picker" value="#000000" style="width: 44px; height: 38px; padding: 2px; border: 1px solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; background: var(--color-surface);">
-                                    <input type="text" id="cf-color" value="#000000" style="flex: 1; font-family: monospace;">
+                                <div class="cf-color-row">
+                                    <input type="color" id="cf-color-picker" class="cf-color-picker" value="#000000">
+                                    <input type="text" id="cf-color" class="cf-color-text" value="#000000" dir="ltr">
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" data-i18n="ps.highlight">لون التظليل / الخلفية (Highlight)</label>
-                                <div style="display: flex; gap: 8px; align-items: center;">
-                                    <input type="color" id="cf-bg-picker" value="#ffffff" style="width: 44px; height: 38px; padding: 2px; border: 1px solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; background: var(--color-surface);">
-                                    <input type="text" id="cf-bg-color" value="" data-i18n-placeholder="ps.transparent" placeholder="شفاف / بلا تظليل" style="flex: 1; font-family: monospace;">
+                                <div class="cf-color-row">
+                                    <input type="color" id="cf-bg-picker" class="cf-color-picker" value="#ffffff">
+                                    <input type="text" id="cf-bg-color" class="cf-color-text" value="" dir="ltr" data-i18n-placeholder="ps.transparent" placeholder="شفاف / بلا تظليل">
                                 </div>
                             </div>
                         </div>
@@ -644,10 +361,10 @@
 
                     <!-- Reading Order -->
                     <div class="feature-box">
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;">
+                        <div class="feature-box-head">
                             <div>
-                                <h4 style="margin: 0 0 6px 0; color: var(--color-text); font-size: 14.5px; font-weight: 700;" data-i18n="ps.readingOrder">إعادة ترتيب المربعات حسب اتجاه القراءة العربي</h4>
-                                <p style="margin: 0; font-size: 12.5px; color: var(--color-text-muted); line-height: 1.5;" data-i18n="projectSettings.readingDetail">
+                                <h4 class="feature-box-title" data-i18n="ps.readingOrder">إعادة ترتيب المربعات حسب اتجاه القراءة العربي</h4>
+                                <p class="feature-box-desc" data-i18n="projectSettings.readingDetail">
                                     يعيد ترتيب المربعات النصية تلقائياً من الأعلى للأسفل، ومن اليمين لليسار، ويعالج الصفحات ذات الأعمدة المزدوجة (العمود الأيمن أولاً ثم الأيسر).
                                 </p>
                             </div>
@@ -656,17 +373,17 @@
                                 <span class="slider"></span>
                             </label>
                         </div>
-                        <div style="display: flex; justify-content: flex-end; margin-top: 14px;">
-                            <button type="button" id="btn-run-reading-order-sort" class="btn-secondary" style="font-size: 12.5px; padding: 6px 14px;" data-icon="sort" data-i18n="ps.runReadingOrder">ترتيب المربعات على الصفحات الآن</button>
+                        <div class="feature-box-actions">
+                            <button type="button" id="btn-run-reading-order-sort" class="btn-secondary settings-btn-compact" data-icon="sort" data-i18n="ps.runReadingOrder">ترتيب المربعات على الصفحات الآن</button>
                         </div>
                     </div>
 
                     <!-- Pagination Detection -->
                     <div class="feature-box">
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;">
+                        <div class="feature-box-head">
                             <div>
-                                <h4 style="margin: 0 0 6px 0; color: var(--color-text); font-size: 14.5px; font-weight: 700;" data-i18n="ps.pagination">الكشف التلقائي عن أرقام الصفحات</h4>
-                                <p style="margin: 0; font-size: 12.5px; color: var(--color-text-muted); line-height: 1.5;" data-i18n="projectSettings.paginationDetail">
+                                <h4 class="feature-box-title" data-i18n="ps.pagination">الكشف التلقائي عن أرقام الصفحات</h4>
+                                <p class="feature-box-desc" data-i18n="projectSettings.paginationDetail">
                                     يكتشف أرقام الصفحات المستقلة أعلى وأسفل الصفحات بالتسلسل ويقوم بتصنيفها تلقائياً بالوسم
                                 </p>
                             </div>
@@ -675,8 +392,8 @@
                                 <span class="slider"></span>
                             </label>
                         </div>
-                        <div style="display: flex; justify-content: flex-end; margin-top: 14px;">
-                            <button type="button" id="btn-run-pagination-detect" class="btn-secondary" style="font-size: 12.5px; padding: 6px 14px;" data-icon="search" data-i18n="ps.runPagination">كشف أرقام الصفحات الآن</button>
+                        <div class="feature-box-actions">
+                            <button type="button" id="btn-run-pagination-detect" class="btn-secondary settings-btn-compact" data-icon="search" data-i18n="ps.runPagination">كشف أرقام الصفحات الآن</button>
                         </div>
                     </div>
                 </div>
@@ -693,53 +410,53 @@
 
                     <!-- LAN Mode Box -->
                     <div class="feature-box">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                            <h4 style="margin: 0; color: var(--color-text); font-size: 15px; font-weight: 700;" data-i18n="ps.lanMode">وضع العمل المحلي (LAN Mode)</h4>
-                            <span id="lan-status-badge" style="padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; background: var(--color-danger-light); color: var(--color-danger);" data-i18n="ps.stopped">متوقف</span>
+                        <div class="lan-box-head">
+                            <h4 class="feature-box-title settings-m-0" data-i18n="ps.lanMode">وضع العمل المحلي (LAN Mode)</h4>
+                            <span id="lan-status-badge" class="lan-status-pill" data-i18n="ps.stopped">متوقف</span>
                         </div>
-                        <p style="font-size: 12.5px; color: var(--color-text-muted); margin-bottom: 14px;" data-i18n="ps.lanHint">يتيح للأجهزة المتصلة بنفس الراوتر الاكتشاف التلقائي والعمل معاً.</p>
+                        <p class="feature-box-desc settings-mb-10" data-i18n="ps.lanHint">يتيح للأجهزة المتصلة بنفس الراوتر الاكتشاف التلقائي والعمل معاً.</p>
 
-                        <div style="display: flex; flex-direction: column; gap: 12px;">
-                            <label class="setting-item-row" style="background: var(--color-surface); padding: 12px 16px; border-radius: var(--radius-md); border: 1px solid var(--color-border); cursor: pointer;">
-                                <span class="setting-item-label" style="margin: 0;" data-i18n="ps.enableLan">تفعيل وضع الشبكة المحلية</span>
+                        <div class="lan-col-stack">
+                            <label class="setting-item-row lan-toggle-row">
+                                <span class="setting-item-label settings-m-0" data-i18n="ps.enableLan">تفعيل وضع الشبكة المحلية</span>
                                 <span class="switch"><input type="checkbox" id="ps-lan-broadcast"><span class="slider"></span></span>
                             </label>
 
                             <!-- LAN Mode Action Tabs -->
-                            <div style="background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border); padding: 14px;">
-                                <div style="display: flex; gap: 8px; border-bottom: 1px solid var(--color-border); margin-bottom: 12px; padding-bottom: 8px;">
-                                    <button type="button" id="lan-tab-host-btn" class="settings-tab-btn active" style="font-size: 12.5px;" data-i18n="ps.hostPassword">تحديد كلمة السر (المالك)</button>
-                                    <button type="button" id="lan-tab-member-btn" class="settings-tab-btn" style="font-size: 12.5px;" data-i18n="ps.memberPassword">ربط بكلمة سر (عضو)</button>
+                            <div class="lan-tabs-card">
+                                <div class="lan-tabs-header">
+                                    <button type="button" id="lan-tab-host-btn" class="settings-tab-btn settings-tab-btn-sm active" data-i18n="ps.hostPassword">تحديد كلمة السر (المالك)</button>
+                                    <button type="button" id="lan-tab-member-btn" class="settings-tab-btn settings-tab-btn-sm" data-i18n="ps.memberPassword">ربط بكلمة سر (عضو)</button>
                                 </div>
 
                                 <!-- Host Section -->
                                 <div id="lan-tab-host-sec">
-                                    <div class="form-group" style="margin: 0;">
+                                    <div class="form-group settings-m-0">
                                         <label class="form-label" data-i18n="ps.lanPassword">كلمة مرور الشبكة المحلية</label>
                                         <input type="password" id="ps-lan-password" data-i18n-placeholder="ps.passwordPlaceholder" placeholder="أدخل كلمة مرور قوية للمشروع...">
-                                        <div id="lan-pwd-feedback" style="font-size: 11px; margin-top: 4px; color: var(--color-danger);"></div>
+                                        <div id="lan-pwd-feedback" class="lan-pwd-feedback"></div>
                                     </div>
                                 </div>
 
                                 <!-- Member Section -->
                                 <div id="lan-tab-member-sec" class="hidden">
-                                    <div class="form-group" style="margin-bottom: 10px;">
+                                    <div class="form-group settings-mb-10">
                                         <label class="form-label" data-i18n="ps.ownerPassword">كلمة مرور المالك للدخول</label>
                                         <input type="password" id="member-lan-password" data-i18n-placeholder="ps.memberPlaceholder" placeholder="أدخل كلمة مرور الشبكة المحلية...">
                                     </div>
-                                    <button type="button" id="btn-link-lan" class="btn-secondary" style="width: 100%; font-size: 13px;" data-icon="lan" data-i18n="ps.linkLan">حفظ وربط بالشبكة المحلية</button>
+                                    <button type="button" id="btn-link-lan" class="btn-secondary settings-btn-full" data-icon="lan" data-i18n="ps.linkLan">حفظ وربط بالشبكة المحلية</button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Autosave interval -->
-                    <div class="setting-item-row" style="padding: 16px 0;">
+                    <div class="setting-item-row settings-row-compact">
                         <div class="setting-item-info">
                             <span class="setting-item-label" data-i18n="ps.driveAutosave">المزامنة التلقائية والنسخ الاحتياطي (Auto-Save)</span>
                             <span class="setting-item-hint" data-i18n="ps.driveHint">حفظ نسخة احتياطية سحابية تلقائياً لمنع فقدان التعديلات عند انقطاع الاتصال.</span>
                         </div>
-                        <select id="ps-autosave-interval" style="min-width: 180px;">
+                        <select id="ps-autosave-interval" class="settings-select-inline">
                             <option value="5" selected data-i18n="ps.every5">كل 5 دقائق (الافتراضي)</option>
                             <option value="10" data-i18n="ps.every10">كل 10 دقائق</option>
                             <option value="15" data-i18n="ps.every15">كل 15 دقيقة</option>
@@ -803,6 +520,7 @@
     <script src="js/components/sidebar.js"></script>
     <script src="js/pages/settings.js"></script>
     <script src="js/pages/ui-shared.js"></script>
+    <script src="js/pages/project-creator.js"></script>
     <script src="js/pages/project-settings.js"></script>
     <script src="js/apply-icons.js"></script>
 </body>

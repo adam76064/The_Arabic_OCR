@@ -24,7 +24,11 @@ if (typeof initDashboard !== 'function') {
         const params = new URLSearchParams(window.location.search);
         const projectId = params.get('id');
         if (!projectId) { window.location.href = 'projects.html'; return; }
-        alert('Dashboard modules not loaded correctly. Check console.');
+        if (window.AestheticDialog?.alert) {
+            window.AestheticDialog.alert({ message: 'Dashboard modules not loaded correctly. Check console.' });
+        } else {
+            console.error('Dashboard modules not loaded correctly.');
+        }
     }
     window.initDashboard = initDashboard;
 }

@@ -60,10 +60,12 @@ img[src=""] {
 }
 
 button:focus-visible,
+a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible,
+[role="button"]:focus-visible,
 .focusable:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
@@ -115,6 +117,15 @@ textarea:focus-visible,
   }
   50% {
     opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
   }
 }
 

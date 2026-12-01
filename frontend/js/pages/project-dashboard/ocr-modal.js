@@ -123,16 +123,20 @@ function setupPaddleModal() {
                     : `نتيجة الفحص: ${digitalPages.length} صفحة رقمية (استخراج 100%) | ${scannedPages.length} صفحة مصورة (تحتاج OCR)`;
 
                 chipsEl.innerHTML = res.pages.map(p => {
-                    const icon = p.is_digital ? '🟢' : '🟡';
+                    const cls = p.is_digital ? 'is-digital' : 'is-scanned';
                     const title = p.is_digital ? 'صفحة رقمية جاهزة للاستخراج' : (p.reason || 'صفحة مصورة');
-                    return `<span title="${title}" style="display:inline-flex; align-items:center; gap:2px; font-size:11px; padding:2px 6px; border-radius:3px; background:${p.is_digital ? 'rgba(39,174,96,0.1)' : 'rgba(243,156,18,0.1)'}; color:${p.is_digital ? '#27ae60' : '#d68910'}; font-weight:600;">${icon} ص${p.page_number}</span>`;
+                    return `<span title="${title}" class="page-type-chip ${cls}"><span class="page-type-dot"></span>ص${p.page_number}</span>`;
                 }).join('');
             } else {
-                alert((window.AppI18n ? window.AppI18n.t('dashboard.pythonError') : 'خطأ: ') + (res?.error || ''));
+                const msg = (window.AppI18n ? window.AppI18n.t('dashboard.pythonError') : 'خطأ: ') + (res?.error || '');
+                if (window.AestheticDialog?.alert) window.AestheticDialog.alert({ message: msg });
+                else if (window.AppNotify?.show) window.AppNotify.show(msg, 'error');
             }
         } catch (err) {
             console.error('Probe failed', err);
-            alert('فشل الفحص: ' + err);
+            const msg = 'فشل الفحص: ' + err;
+            if (window.AestheticDialog?.alert) window.AestheticDialog.alert({ message: msg });
+            else if (window.AppNotify?.show) window.AppNotify.show(msg, 'error');
         } finally {
             btn.disabled = false;
             btn.innerHTML = originalText;

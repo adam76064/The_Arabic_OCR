@@ -5,6 +5,15 @@ const editorText = (key) => window.AppI18n?.t(key) || key;
  * Extracted from review.js monolith
  */
 
+function detectBlockDirection(rawText) {
+    const plain = String(rawText || '').replace(/<[^>]+>/g, '');
+    const arMatches = plain.match(/[\u0600-\u06FF]/g) || [];
+    const latMatches = plain.match(/[A-Za-z]/g) || [];
+    if (latMatches.length > arMatches.length * 1.5 && latMatches.length >= 3) return 'ltr';
+    if (arMatches.length > 0) return 'rtl';
+    return 'auto';
+}
+
 function updateReviewPanel() {
     if (!currentProject?.pages?.length) return;
     const totalPagesEl = document.getElementById('total-pages');
@@ -49,7 +58,7 @@ function updateReviewPanel() {
             }
         };
 
-        if (triggerImg.complete && triggerImg.naturalWidth > 0) {
+        if (triggerImg.complete && triggerImg.naturalWidth > 0 && !triggerImg.src.startsWith('data:image/svg+xml')) {
             onImgReady();
         } else {
             triggerImg.onload = onImgReady;
@@ -204,14 +213,16 @@ function renderBlocksList(ocrData) {
         const content = document.createElement('div');
         content.className = 'block-content';
         content.contentEditable = 'true';
-        content.dir = element.dir || 'rtl';
-        content.style.textAlign = element.align || '';
+        const detectedDir = detectBlockDirection(element.text);
+        const catFmt = currentProject?.metadata?.category_formatting?.[element.category || 'Text'];
+        const resolvedDir = element.dir || (detectedDir === 'ltr' ? 'ltr' : (catFmt?.dir || (detectedDir === 'auto' ? 'auto' : 'rtl')));
+        content.dir = resolvedDir;
+        content.style.textAlign = element.align || (resolvedDir === 'ltr' ? 'left' : '');
 
         // Apply Category Default Formatting (bold, italic, underline, font size, family, color, bg, dir, align)
-        const catFmt = currentProject?.metadata?.category_formatting?.[element.category || 'Text'];
         if (catFmt) {
-            if (catFmt.dir) content.dir = catFmt.dir;
-            if (catFmt.align) content.style.textAlign = catFmt.align;
+            if (catFmt.dir && !element.dir && detectedDir !== 'ltr') content.dir = catFmt.dir;
+            if (catFmt.align && !element.align && detectedDir !== 'ltr') content.style.textAlign = catFmt.align;
             if (catFmt.fontFamily) content.style.fontFamily = catFmt.fontFamily;
             if (catFmt.fontSize) {
                 content.style.fontSize = catFmt.fontSize;

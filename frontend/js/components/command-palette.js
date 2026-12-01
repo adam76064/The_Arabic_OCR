@@ -38,6 +38,13 @@
         action: () => (window.location.href = 'projects.html')
       },
       {
+        id: 'nav-lan',
+        title: t('nav.lan', 'مشاريع الشبكة المحلية (LAN)'),
+        icon: 'lan',
+        category: 'navigation',
+        action: () => (window.location.href = 'lan.html')
+      },
+      {
         id: 'new-project',
         title: t('nav.newProject', 'مشروع جديد'),
         icon: 'plus',
@@ -96,6 +103,13 @@
           action: () => (window.location.href = `preprocessing.html${projQuery}`)
         },
         {
+          id: 'proj-layout',
+          title: t('dash.stepLayout', 'محرر التخطيط (Layout Editor)'),
+          icon: 'layout',
+          category: 'project',
+          action: () => (window.location.href = `layout-editor.html${projQuery}&page=0`)
+        },
+        {
           id: 'proj-review',
           title: t('dash.stepReview', 'محرر التدقيق والمراجعة (Review Studio)'),
           icon: 'review',
@@ -118,7 +132,7 @@
         },
         {
           id: 'proj-digital-ocr',
-          title: t('ocr.digitalLabel', '⚡ استخراج رقمي مباشر (Digital Direct)'),
+          title: t('ocr.digitalLabel', 'استخراج رقمي مباشر (Digital Direct)'),
           icon: 'ocr',
           category: 'action',
           action: () => {
@@ -134,7 +148,7 @@
         },
         {
           id: 'proj-integrity-audit',
-          title: t('review.integrityModalTitle', '🔐 فحص سلامة النص والتطابق اللغوي (Integrity Audit)'),
+          title: t('review.integrityModalTitle', 'فحص سلامة النص والتطابق اللغوي (Integrity Audit)'),
           icon: 'verify',
           category: 'action',
           action: () => {
@@ -193,7 +207,7 @@
             <span style="color: var(--color-primary);">${getIcon(cmd.icon)}</span>
             <span style="font-weight: 500;">${cmd.title}</span>
           </div>
-          ${cmd.shortcut ? `<span class="command-palette-shortcut">${cmd.shortcut}</span>` : ''}
+          ${cmd.shortcut ? `<span class="command-palette-shortcut" dir="ltr">${cmd.shortcut}</span>` : ''}
         `;
         item.addEventListener('mouseenter', () => {
           selectedIndex = idx;

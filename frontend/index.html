@@ -12,21 +12,21 @@
 
     <main class="home-main">
         <section class="hero">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px;">
-                <h1 style="margin: 0;" data-i18n="home.welcome">مرحبًا بكم في أداة معالجة ومراجعة النصوص</h1>
-                <span style="font-size: 12px; padding: 3px 8px; border-radius: var(--radius-sm); background: var(--color-primary-light); color: var(--color-primary); font-weight: 700;">v2.5</span>
+            <div class="hero-title-row">
+                <h1 data-i18n="home.welcome">مرحبًا بكم في أداة معالجة ومراجعة النصوص</h1>
+                <span class="hero-version-badge" aria-label="Version 2.5">v2.5</span>
             </div>
             <p data-i18n="home.chooseAction">اختر مشروعاً سابقاً أو ابدأ مشروعاً جديداً فوراً</p>
         </section>
 
         <!-- Interactive 1-Click Dropzone for Fast PDF Project Creation -->
-        <div class="hero-dropzone trigger-new-project" id="hero-dropzone" data-i18n-title="home.dropzoneTitle" title="اسحب وأفلت ملف PDF هنا لإنشاء مشروع جديد أو انقر للاختيار">
+        <div class="hero-dropzone trigger-new-project" id="hero-dropzone" tabindex="0" role="button" data-i18n-title="home.dropzoneTitle" title="اسحب وأفلت ملف PDF هنا لإنشاء مشروع جديد أو انقر للاختيار">
             <div class="dropzone-icon" data-icon="plus"></div>
             <div class="dropzone-title" data-i18n="home.dropzone.title">اسحب وأفلت ملف PDF هنا لإنشاء مشروع جديد أو انقر للاختيار</div>
             <div class="dropzone-subtitle" data-i18n="home.dropzone.subtitle">سيتم استخراج وتجهيز الصفحات تلقائياً لبدء المعالجة والتدقيق</div>
         </div>
 
-        <div class="home-cards" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        <div class="home-cards">
             <a href="projects.html" class="home-card card-secondary">
                 <div class="card-icon" data-icon="projects"></div>
                 <div class="card-title" data-i18n="nav.projects">المشاريع</div>
@@ -46,20 +46,6 @@
             <div id="recent-projects"></div>
         </section>
     </main>
-
-    <!-- Settings Modal -->
-    <div id="settings-modal" class="modal hidden">
-        <div class="modal-overlay" id="settings-overlay"></div>
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 data-i18n="home.modalSettings">الإعدادات</h3>
-                <button class="modal-close" id="settings-close">✕</button>
-            </div>
-            <div class="modal-body" id="settings-body">
-                <!-- shared settings component injected by JS -->
-            </div>
-        </div>
-    </div>
 
     <!-- New organized core -->
     <script src="js/icons.js"></script>
@@ -82,7 +68,6 @@
     <script src="js/pages/ui-shared.js"></script>
     <script src="js/pages/project-creator.js"></script>
     <script src="js/pages/home.js"></script>
-    <!-- Legacy archived in js/legacy/ (home.js.legacy) -- no longer loaded -->
     <script src="js/apply-icons.js"></script>
 </body>
 </html>

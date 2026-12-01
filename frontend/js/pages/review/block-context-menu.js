@@ -50,7 +50,7 @@ const BLOCK_CONTEXT_MODALS_HTML = `
            </div>
            
            <div class="form-actions" style="margin-top:24px;">
-               <button id="split-confirm" class="btn-success" style="width:100%; font-size:14px; padding:10px;">${blockContextText('block.confirmSplit')}</button>
+               <button id="split-confirm" class="btn-primary" style="width:100%; font-size:14px; padding:10px;">${blockContextText('block.confirmSplit')}</button>
            </div>
        </div>
    </div>

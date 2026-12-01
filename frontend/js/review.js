@@ -44,10 +44,14 @@ async function initApp() {
         currentProject = null;
     }
 
-    if (!currentProject) { 
-        alert(window.AppI18n.t('review.loadFailed')); 
-        window.location.href = 'projects.html'; 
-        return; 
+    if (!currentProject) {
+        const msg = window.AppI18n.t('review.loadFailed');
+        if (window.AestheticDialog?.alert) {
+            window.AestheticDialog.alert({ message: msg, onOk: () => { window.location.href = 'projects.html'; } });
+        } else {
+            window.location.href = 'projects.html';
+        }
+        return;
     }
 
     if (targetPage !== null) {

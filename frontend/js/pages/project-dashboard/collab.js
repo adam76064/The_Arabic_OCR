@@ -47,13 +47,11 @@ async function setupCollaborationPanel() {
             const allUsers = lanUsers.map(u => ({ name: u, type: 'lan' }));
 
             if (allUsers.length === 0) {
-                container.innerHTML = `<span style="color: #94a3b8; font-style: italic;">${collaborationText('collab.noMembers')}</span>`;
+                container.innerHTML = `<span class="coop-empty-members">${collaborationText('collab.noMembers')}</span>`;
             } else {
                 container.innerHTML = allUsers.map(u => {
                     const icon = window.AppIcons ? window.AppIcons.get(u.type === 'lan' ? 'lan' : 'user') : '';
-                    const bg = u.type === 'lan' ? '#e0f2fe' : '#ffedd5';
-                    const color = u.type === 'lan' ? '#0369a1' : '#c2410c';
-                    return `<span style="background:${bg}; color:${color}; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px; display:inline-flex; align-items:center; gap:5px;">${icon}<span>${u.name}</span></span>`;
+                    return `<span class="collab-member-chip">${icon}<span>${u.name}</span></span>`;
                 }).join('');
             }
         } catch(e) {

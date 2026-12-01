@@ -4,6 +4,18 @@ let currentProject = null;
 const urlParams = new URLSearchParams(window.location.search);
 const projectId = urlParams.get('id');
 
+function notifyOrAlert(msg, type = 'error') {
+    if (type === 'success' || type === 'info') {
+        if (window.AppNotify?.show) { window.AppNotify.show(msg, type); return; }
+        if (window.AppNotifications?.show) { window.AppNotifications.show(msg, type); return; }
+    }
+    if (window.AestheticDialog?.alert) {
+        window.AestheticDialog.alert({ message: msg });
+    } else if (window.AppNotify?.show) {
+        window.AppNotify.show(msg, type);
+    }
+}
+
 async function initSettings() {
     if (!projectId) { window.location.href = 'projects.html'; return; }
 
@@ -11,7 +23,7 @@ async function initSettings() {
 
     // Load project data
     currentProject = await window.pywebview.api.load_project(projectId);
-    if (!currentProject) { alert(window.AppI18n.t('projectSettings.loadFailed')); return; }
+    if (!currentProject) { notifyOrAlert(window.AppI18n.t('projectSettings.loadFailed')); return; }
 
     const meta = currentProject.metadata || {};
 
@@ -144,7 +156,7 @@ async function initSettings() {
     if (btnLinkLan) {
         btnLinkLan.addEventListener('click', async () => {
             const pw = memberLanPwdInput.value;
-            if (!pw) { alert(window.AppI18n.t('projectSettings.ownerPasswordRequired')); return; }
+            if (!pw) { notifyOrAlert(window.AppI18n.t('projectSettings.ownerPasswordRequired'), 'warning'); return; }
             
             currentProject.metadata.lan_password = pw;
             currentProject.metadata.lan_broadcasting = true;
@@ -153,7 +165,7 @@ async function initSettings() {
 
             await window.pywebview.api.update_project_metadata(currentProject.id, currentProject.metadata);
             await window.pywebview.api.toggle_broadcasting(currentProject.id, 'lan', true);
-            alert(window.AppI18n.t('projectSettings.lanSaved'));
+            notifyOrAlert(window.AppI18n.t('projectSettings.lanSaved'), 'success');
         });
     }
 
@@ -196,26 +208,25 @@ async function initSettings() {
         if (!btn || !pid) return;
 
         btn.disabled = true;
-        btn.textContent = '⏳ جاري الضغط والتجزئة...';
+        btn.textContent = window.AppI18n ? window.AppI18n.t('projectSettings.saving') : 'جاري الضغط والتجزئة...';
 
         try {
             const res = await window.pywebview.api.migrate_project_ocr_to_pages(pid);
             if (res && res.ok) {
                 const origKb = Math.round((res.orig_size_bytes || 0) / 1024);
                 const newKb = Math.round((res.new_size_bytes || 0) / 1024);
-                const msg = `✅ ${res.message} (الحجم: من ${origKb} KB إلى ${newKb} KB)`;
-                if (infoEl) infoEl.innerHTML = `<span style="color: #27ae60; font-weight: 600;">${msg}</span>`;
-                if (window.AppNotifications) window.AppNotifications.show(msg, 'success');
-                else alert(msg);
+                const msg = `${res.message} (${origKb} KB → ${newKb} KB)`;
+                if (infoEl) infoEl.innerHTML = `<span style="color: var(--color-success); font-weight: 600;">${msg}</span>`;
+                notifyOrAlert(msg, 'success');
             } else {
-                alert('فشل الضغط: ' + (res?.error || 'خطأ غير معروف'));
+                notifyOrAlert('فشل الضغط: ' + (res?.error || 'خطأ غير معروف'));
             }
         } catch (err) {
             console.error('Migration failed', err);
-            alert('خطأ أثناء تجزئة البيانات: ' + err);
+            notifyOrAlert('خطأ أثناء تجزئة البيانات: ' + err);
         } finally {
             btn.disabled = false;
-            btn.innerHTML = window.AppI18n ? window.AppI18n.t('ps.btnMigrateStorage') : '⚡ ضغط وتجزئة ملف المشروع الآن';
+            btn.innerHTML = window.AppI18n ? window.AppI18n.t('ps.btnMigrateStorage') : 'ضغط وتجزئة ملف المشروع الآن';
         }
     });
 }
@@ -358,7 +369,7 @@ document.getElementById('project-settings-form')?.addEventListener('submit', asy
     if (lanPwd) {
         const vLan = await window.pywebview.api.validate_password_strength(lanPwd);
         if (!vLan.valid) {
-            alert(window.AppI18n.t('projectSettings.passwordWeak', { errors: vLan.errors.join(', ') }));
+            notifyOrAlert(window.AppI18n.t('projectSettings.passwordWeak', { errors: vLan.errors.join(', ') }));
             return;
         }
     }
@@ -487,11 +498,7 @@ document.getElementById('project-settings-form')?.addEventListener('submit', asy
         }
     } catch (err) {
         console.error(err);
-        if (window.AestheticDialog?.alert) {
-            window.AestheticDialog.alert({ title: window.AppI18n.t('projectSettings.errorTitle'), message: window.AppI18n.t('projectSettings.saveError') });
-        } else {
-            alert(window.AppI18n.t('projectSettings.saveError'));
-        }
+        notifyOrAlert(window.AppI18n.t('projectSettings.saveError'));
         if (btn) { btn.disabled = false; btn.textContent = window.AppI18n.t('projectSettings.save'); }
     }
 });
@@ -542,14 +549,14 @@ function initPostProcessingSettings(ppOpts) {
                             message: window.AppI18n.t('projectSettings.sortSuccess', { count: res.count })
                         });
                     } else {
-                        alert(window.AppI18n.t('projectSettings.sortSuccessShort', { count: res.count }));
+                        notifyOrAlert(window.AppI18n.t('projectSettings.sortSuccessShort', { count: res.count }), 'success');
                     }
                 } else {
-                    alert(window.AppI18n.t('projectSettings.actionError', { error: res?.error || window.AppI18n.t('projectSettings.unknownError') }));
+                    notifyOrAlert(window.AppI18n.t('projectSettings.actionError', { error: res?.error || window.AppI18n.t('projectSettings.unknownError') }));
                 }
             } catch (err) {
                 console.error('Reading order sorting error:', err);
-                alert(window.AppI18n.t('projectSettings.sortError'));
+                notifyOrAlert(window.AppI18n.t('projectSettings.sortError'));
             } finally {
                 runBtn.disabled = false;
                 runBtn.textContent = window.AppI18n.t('ps.runReadingOrder');
@@ -573,14 +580,14 @@ function initPostProcessingSettings(ppOpts) {
                             message: window.AppI18n.t('projectSettings.paginationSuccess', { count: res.count })
                         });
                     } else {
-                        alert(window.AppI18n.t('projectSettings.paginationSuccess', { count: res.count }));
+                        notifyOrAlert(window.AppI18n.t('projectSettings.paginationSuccess', { count: res.count }), 'success');
                     }
                 } else {
-                    alert(window.AppI18n.t('projectSettings.actionError', { error: res?.error || window.AppI18n.t('projectSettings.unknownError') }));
+                    notifyOrAlert(window.AppI18n.t('projectSettings.actionError', { error: res?.error || window.AppI18n.t('projectSettings.unknownError') }));
                 }
             } catch (err) {
                 console.error('Pagination detection error:', err);
-                alert(window.AppI18n.t('projectSettings.paginationError'));
+                notifyOrAlert(window.AppI18n.t('projectSettings.paginationError'));
             } finally {
                 pagBtn.disabled = false;
                 pagBtn.textContent = window.AppI18n.t('ps.runPagination');

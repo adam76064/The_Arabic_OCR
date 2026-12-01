@@ -1,4 +1,8 @@
 const dashboardMessage = (key, replacements) => window.AppI18n?.t(key, replacements) || key;
+const dashAlert = (msg) => {
+    if (window.AestheticDialog?.alert) window.AestheticDialog.alert({ message: msg });
+    else if (window.AppNotify?.show) window.AppNotify.show(msg, 'error');
+};
 
 /**
  * pages/project-dashboard/index.js - extracted from monolith
@@ -24,7 +28,7 @@ async function initDashboard() {
 
     currentProject = await window.pywebview.api.load_project(currentProjectId);
     if (!currentProject) {
-        alert(dashboardMessage('dashboard.loadFailed'));
+        dashAlert(dashboardMessage('dashboard.loadFailed'));
         window.location.href = 'projects.html';
         return;
     }
@@ -121,7 +125,7 @@ function setupEventBindings() {
                 );
                 if (!response.ok) {
                     if (window.onPaddleProgress) window.onPaddleProgress({ stage: 'error', message: response.error });
-                    else { alert(dashboardMessage('dashboard.pythonError') + response.error); progressModal.classList.add('hidden'); }
+                    else { dashAlert(dashboardMessage('dashboard.pythonError') + response.error); progressModal.classList.add('hidden'); }
                 } else {
                     currentProject = await window.pywebview.api.load_project(currentProjectId);
                     renderPagesTable();
@@ -139,7 +143,7 @@ function setupEventBindings() {
                 
                 if (!response.ok) {
                     if (window.onPaddleProgress) window.onPaddleProgress({ stage: 'error', message: response.error });
-                    else { alert(dashboardMessage('dashboard.pythonError') + response.error); progressModal.classList.add('hidden'); }
+                    else { dashAlert(dashboardMessage('dashboard.pythonError') + response.error); progressModal.classList.add('hidden'); }
                 } else {
                     currentProject = response.project;
                     renderPagesTable();
@@ -154,7 +158,7 @@ function setupEventBindings() {
                 
                 if (!response.ok) {
                     if (window.onPaddleProgress) window.onPaddleProgress({ stage: 'error', message: response.error });
-                    else { alert(dashboardMessage('dashboard.pythonError') + response.error); progressModal.classList.add('hidden'); }
+                    else { dashAlert(dashboardMessage('dashboard.pythonError') + response.error); progressModal.classList.add('hidden'); }
                 } else {
                     currentProject = response.project;
                     renderPagesTable();
@@ -170,12 +174,12 @@ function setupEventBindings() {
                 const rememberForProj = document.getElementById('remember-prompt-for-project')?.checked || false;
 
                 if (!apiKey) {
-                    alert(dashboardMessage('dashboard.apiRequired'));
+                    dashAlert(dashboardMessage('dashboard.apiRequired'));
                     progressModal.classList.add('hidden');
                     return;
                 }
                 if (provider === 'custom' && (!baseUrl || !customModel)) {
-                    alert(dashboardMessage('dashboard.customRequired'));
+                    dashAlert(dashboardMessage('dashboard.customRequired'));
                     progressModal.classList.add('hidden');
                     return;
                 }
@@ -198,7 +202,7 @@ function setupEventBindings() {
                 
                 if (!response.ok) {
                     if (window.onPaddleProgress) window.onPaddleProgress({ stage: 'error', message: response.error });
-                    else { alert(dashboardMessage('dashboard.pythonError') + response.error); progressModal.classList.add('hidden'); }
+                    else { dashAlert(dashboardMessage('dashboard.pythonError') + response.error); progressModal.classList.add('hidden'); }
                 } else {
                     currentProject = response.project;
                     renderPagesTable();
@@ -219,7 +223,7 @@ function setupEventBindings() {
             }
         } catch (err) {
             console.error("Critical Frontend Error:", err);
-            alert((window.AppI18n ? window.AppI18n.t('error.critical') : "حدث خطأ حرج:\n") + err.message);
+            dashAlert((window.AppI18n ? window.AppI18n.t('error.critical') : "حدث خطأ حرج:\n") + err.message);
             progressModal.classList.add('hidden');
         }
     });

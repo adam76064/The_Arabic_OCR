@@ -117,12 +117,15 @@ function filterAndDisplayProjects() {
     const total = p.page_count || 0;
     const reviewed = p.reviewed_count || 0;
     const pct = total > 0 ? Math.round((reviewed / total) * 100) : 0;
-    const date = new Date(p.created_at).toLocaleDateString(document.documentElement.lang || 'ar-EG');
+    const dt = p.created_at ? new Date(p.created_at) : null;
+    const date = (dt && !isNaN(dt.getTime()))
+      ? `${dt.getFullYear()}/${String(dt.getMonth() + 1).padStart(2, '0')}/${String(dt.getDate()).padStart(2, '0')}`
+      : '—';
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><strong>${window.AppUtils ? window.AppUtils.escapeHtml(p.title) : p.title}</strong></td>
       <td>${p.author ? (window.AppUtils ? window.AppUtils.escapeHtml(p.author) : p.author) : '—'}</td>
-      <td style="direction:ltr; text-align:start;">${date}</td>
+      <td><bdi dir="ltr">${date}</bdi></td>
       <td>${total || '—'}</td>
       <td>
         <div class="progress-cell">
@@ -189,7 +192,14 @@ function setupProjectContextMenu() {
     if (!projId) return;
     const project = allLoadedProjects.find(p => p.id === projId);
     const oldTitle = project?.title || '';
-    const newTitle = prompt(window.AppI18n ? window.AppI18n.t('projects.renamePrompt') : 'أدخل الاسم الجديد للمشروع:', oldTitle);
+    const promptMsg = window.AppI18n ? window.AppI18n.t('projects.renamePrompt') : 'أدخل الاسم الجديد للمشروع:';
+    const newTitle = window.AestheticDialog?.promptAsync
+      ? await window.AestheticDialog.promptAsync({
+          title: window.AppI18n ? window.AppI18n.t('projects.renameTitle') : 'إعادة تسمية المشروع',
+          message: promptMsg,
+          defaultValue: oldTitle
+        })
+      : null;
     if (newTitle && newTitle.trim() && newTitle.trim() !== oldTitle) {
       try {
         const api = window.AppApi || window.pywebview?.api;
@@ -201,7 +211,9 @@ function setupProjectContextMenu() {
         if (window.showNotif) window.showNotif(window.AppI18n ? window.AppI18n.t('projects.renameSuccess') : 'تمت إعادة تسمية المشروع بنجاح', 'success');
         await renderProjectsTable();
       } catch (err) {
-        alert('فشل إعادة التسمية: ' + err);
+        const errMsg = 'فشل إعادة التسمية: ' + err;
+        if (window.AestheticDialog?.alert) window.AestheticDialog.alert({ message: errMsg });
+        else if (window.showNotif) window.showNotif(errMsg, 'error');
       }
     }
   });
@@ -222,10 +234,14 @@ function setupProjectContextMenu() {
         if (window.showNotif) window.showNotif(window.AppI18n ? window.AppI18n.t('projects.duplicateSuccess') : 'تم استنساخ المشروع بنجاح', 'success');
         await renderProjectsTable();
       } else {
-        alert('فشل استنساخ المشروع: ' + (res?.error || 'خطأ'));
+        const errMsg = 'فشل استنساخ المشروع: ' + (res?.error || 'خطأ');
+        if (window.AestheticDialog?.alert) window.AestheticDialog.alert({ message: errMsg });
+        else if (window.showNotif) window.showNotif(errMsg, 'error');
       }
     } catch (err) {
-      alert('خطأ أثناء الاستنساخ: ' + err);
+      const errMsg = 'خطأ أثناء الاستنساخ: ' + err;
+      if (window.AestheticDialog?.alert) window.AestheticDialog.alert({ message: errMsg });
+      else if (window.showNotif) window.showNotif(errMsg, 'error');
     }
   });
 
@@ -269,10 +285,10 @@ function bindTableActionButtons() {
         await renderProjectsTable();
       };
 
-      const prompt = window.__appSettings?.promptDeleteProject !== false;
+      const shouldPromptDelete = window.__appSettings?.promptDeleteProject !== false;
       const defaultDeleteFiles = window.__appSettings?.deleteProjectFiles !== false;
 
-      if (prompt && window.AestheticDialog?.deleteConfirm) {
+      if (shouldPromptDelete && window.AestheticDialog?.deleteConfirm) {
         window.AestheticDialog.deleteConfirm({
           title: window.AppI18n ? window.AppI18n.t('projects.deleteTitle') : 'تأكيد الحذف',
           message: window.AppI18n ? window.AppI18n.t('projects.deleteMessage', { title: projTitle }) : `هل أنت متأكد من حذف ${projTitle}؟`,

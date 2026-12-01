@@ -121,7 +121,15 @@ function initDashboardViewControls() {
         const indices = Array.from(selectedPageIndices).sort((a, b) => b - a);
         const count = indices.length;
         const confirmMsg = window.AppI18n ? window.AppI18n.t('dash.confirmBatchDelete', { count }) : `هل أنت متأكد من رغبتك في حذف ${count} صفحة محددة؟`;
-        if (!confirm(confirmMsg)) return;
+        const ok = window.AestheticDialog?.confirmAsync
+            ? await window.AestheticDialog.confirmAsync({
+                title: window.AppI18n ? window.AppI18n.t('dialog.deleteTitle') : 'تأكيد الحذف',
+                message: confirmMsg,
+                confirmText: window.AppI18n ? window.AppI18n.t('dialog.delete') : 'حذف',
+                danger: true
+            })
+            : false;
+        if (!ok) return;
 
         try {
             const api = window.AppApi || window.pywebview?.api;
@@ -135,15 +143,29 @@ function initDashboardViewControls() {
             else window.location.reload();
         } catch (err) {
             console.error('Batch delete error:', err);
-            alert('حدث خطأ أثناء حذف الصفحات: ' + err);
+            const errMsg = 'حدث خطأ أثناء حذف الصفحات: ' + err;
+            if (window.AestheticDialog?.alert) window.AestheticDialog.alert({ message: errMsg });
+            else if (window.showNotif) window.showNotif(errMsg, 'error');
         }
     });
 
-    // Pipeline steps clicks
-    document.getElementById('step-preprocess')?.addEventListener('click', () => {
+    // Pipeline steps clicks & keyboard activation
+    const bindPipelineStep = (id, handler) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', handler);
+        el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handler();
+            }
+        });
+    };
+
+    bindPipelineStep('step-preprocess', () => {
         window.location.href = `preprocessing.html?id=${currentProjectId}&page=0`;
     });
-    document.getElementById('step-ocr')?.addEventListener('click', () => {
+    bindPipelineStep('step-ocr', () => {
         if (typeof openPaddleModalForFullFile === 'function') {
             openPaddleModalForFullFile();
         } else if (typeof openPaddleModalForBatch === 'function') {
@@ -151,13 +173,13 @@ function initDashboardViewControls() {
             openPaddleModalForBatch(allIdx);
         }
     });
-    document.getElementById('step-layout')?.addEventListener('click', () => {
+    bindPipelineStep('step-layout', () => {
         window.location.href = `layout-editor.html?id=${currentProjectId}&page=0`;
     });
-    document.getElementById('step-review')?.addEventListener('click', () => {
+    bindPipelineStep('step-review', () => {
         window.location.href = `review.html?id=${currentProjectId}&page=0`;
     });
-    document.getElementById('step-export')?.addEventListener('click', () => {
+    bindPipelineStep('step-export', () => {
         window.location.href = `export.html?id=${currentProjectId}`;
     });
 }
@@ -241,7 +263,8 @@ function renderPagesTable() {
     if (gridContainer) gridContainer.innerHTML = '';
 
     if (!currentProject.pages || currentProject.pages.length === 0) {
-        const emptyMsg = `<div style="text-align: center; color: var(--color-text-muted); padding: 40px;">${dashboardText('dashboard.noPages')}</div>`;
+        const emptyIcon = window.AppIcons ? window.AppIcons.get('pages', 'width:32px;height:32px;') : '';
+        const emptyMsg = `<div class="dash-empty-state"><div style="color:var(--color-primary);margin-bottom:10px;">${emptyIcon}</div><div>${dashboardText('dashboard.noPages')}</div></div>`;
         if (tbody) tbody.innerHTML = `<tr><td colspan="6">${emptyMsg}</td></tr>`;
         if (gridContainer) gridContainer.innerHTML = emptyMsg;
         return;
@@ -254,8 +277,8 @@ function renderPagesTable() {
         const isDigital = !!page.is_digital;
         const digitalBadge = isOcred
             ? (isDigital
-                ? `<span title="${dashboardText('dashboard.isDigital')}" style="font-size: 10px; background: rgba(39,174,96,0.12); color: #27ae60; border: 1px solid rgba(39,174,96,0.3); border-radius: 4px; padding: 2px 5px; font-weight: 700; white-space: nowrap;">🟢 ${dashboardText('dashboard.isDigital')}</span>`
-                : `<span title="${dashboardText('dashboard.isScanned')}" style="font-size: 10px; background: rgba(243,156,18,0.12); color: #d68910; border: 1px solid rgba(243,156,18,0.3); border-radius: 4px; padding: 2px 5px; font-weight: 700; white-space: nowrap;">🟡 ${dashboardText('dashboard.isScanned')}</span>`)
+                ? `<span title="${dashboardText('dashboard.isDigital')}" class="page-type-chip is-digital"><span class="page-type-dot"></span>${dashboardText('dashboard.isDigital')}</span>`
+                : `<span title="${dashboardText('dashboard.isScanned')}" class="page-type-chip is-scanned"><span class="page-type-dot"></span>${dashboardText('dashboard.isScanned')}</span>`)
             : '';
         const pageNum = index + 1;
         const isChecked = selectedPageIndices.has(index);
@@ -266,6 +289,7 @@ function renderPagesTable() {
         const fallbackUrl = window.__appDataPath 
             ? `file:///${window.__appDataPath}/projects/${currentProjectId}/images/${page.image_path}` 
             : `projects/${currentProjectId}/images/${page.image_path}`;
+        const svgPlaceholder = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='140'><rect width='100' height='140' fill='%23f1f5f9'/><text x='50%' y='50%' text-anchor='middle' fill='%2394a3b8' font-size='12'>${pageNum}</text></svg>`;
 
         // 1. Render Table Row
         if (tbody) {
@@ -284,12 +308,12 @@ function renderPagesTable() {
                     </div>
                 </td>
                 <td>
-                    <span class="status-badge" style="border-radius: 4px; padding: 4px 8px; font-size: 11px; font-weight: bold; ${isOcred ? 'background: var(--color-primary-light); color: var(--color-primary);' : 'background: var(--color-bg-alt); color: var(--color-text-muted);'}">
+                    <span class="status-badge ${isOcred ? 'reviewed' : ''}">
                         ${isOcred ? dashboardText('dashboard.autoLayout') : dashboardText('dashboard.notLaidOut')}
                     </span>
                 </td>
                 <td>
-                    <span class="status-badge" style="border-radius: 4px; padding: 4px 8px; font-size: 11px; font-weight: bold; ${isReviewed ? 'background: var(--color-success-light); color: var(--color-success);' : 'background: var(--color-warning-light); color: var(--color-warning);'}">
+                    <span class="status-badge ${isReviewed ? 'completed' : 'pending'}">
                         ${isReviewed ? iconBadge('check', dashboardText('dashboard.reviewed')) : iconBadge('clock', dashboardText('dashboard.waitingReview'))}
                     </span>
                 </td>
@@ -322,34 +346,38 @@ function renderPagesTable() {
             card.className = `page-card ${isChecked ? 'selected' : ''}`;
             card.dataset.index = index;
             card.innerHTML = `
-                <div class="page-card-thumb" data-index="${index}" style="position: relative; overflow: hidden; border-radius: var(--radius-md); background: var(--color-bg-alt);">
+                <div class="page-card-thumb" data-index="${index}">
                     <div class="page-status-strip ${statusClass}"></div>
                     <span class="page-status-badge ${statusClass}">${statusLabel}</span>
                     <div class="page-card-header">
                         <span class="page-num-pill">${pageNum}</span>
-                        <input type="checkbox" class="page-checkbox" data-index="${index}" ${isChecked ? 'checked' : ''} style="accent-color: var(--color-primary); width: 18px; height: 18px;">
+                        <input type="checkbox" class="page-checkbox" data-index="${index}" ${isChecked ? 'checked' : ''}>
                     </div>
-                    <img src="${thumbUrl}" alt="Page ${pageNum}" loading="lazy" class="page-thumb-img" data-index="${index}" onerror="if(this.src!=='${fallbackUrl}'){this.src='${fallbackUrl}';}else{this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'100\\' height=\\'140\\' fill=\\'%23cbd5e1\\'><rect width=\\'100\\' height=\\'140\\' fill=\\'%23f1f5f9\\'/><text x=\\'50%\\' y=\\'50%\\' text-anchor=\\'middle\\' fill=\\'%2394a3b8\\' font-size=\\'12\\'>${pageNum}</text></svg>';}">
-                    <canvas class="page-thumb-canvas" data-index="${index}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></canvas>
+                    <img src="${thumbUrl}" alt="Page ${pageNum}" loading="${index < 12 ? 'eager' : 'lazy'}" class="page-thumb-img" data-index="${index}">
+                    <canvas class="page-thumb-canvas" data-index="${index}"></canvas>
                 </div>
                 <div class="page-card-footer">
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 6px; flex-wrap: wrap;">
-                        <span class="status-badge ${isOcred ? 'parsed' : 'unparsed'}" style="font-size: 10px; padding: 2px 6px;">
-                            ${isOcred ? iconBadge('check', 'OCR') : iconBadge('clock', 'OCR')}
-                        </span>
-                        ${isOcred ? digitalBadge : ''}
-                        <span class="status-badge ${isReviewed ? 'completed' : 'pending'}" style="font-size: 10px; padding: 2px 6px;">
-                            ${isReviewed ? iconBadge('check', dashboardText('dashboard.reviewed')) : iconBadge('clock', dashboardText('dashboard.waitingReview'))}
-                        </span>
-                    </div>
-                    <div class="page-card-actions" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px;">
-                        <button class="btn-secondary single-ocr-btn" data-index="${index}" style="font-size: 11px; padding: 4px 6px;" data-icon="ocr">OCR</button>
-                        <button class="btn-secondary preprocess-page-btn" data-index="${index}" style="font-size: 11px; padding: 4px 6px;" data-icon="preprocess">${dashboardText('dash.preprocessing')}</button>
-                        <button class="btn-secondary layout-editor-btn" data-index="${index}" style="font-size: 11px; padding: 4px 6px;" data-icon="layout">${dashboardText('dashboard.layout')}</button>
-                        <button class="btn-primary open-page-btn" data-index="${index}" style="font-size: 11px; padding: 4px 6px;" data-icon="review">${dashboardText('dash.review')}</button>
+                    ${digitalBadge ? `<div class="page-card-meta-row">${digitalBadge}</div>` : ''}
+                    <div class="page-card-actions">
+                        <button class="btn-secondary single-ocr-btn" data-index="${index}" data-icon="ocr">OCR</button>
+                        <button class="btn-secondary preprocess-page-btn" data-index="${index}" data-icon="preprocess">${dashboardText('dash.preprocessing')}</button>
+                        <button class="btn-secondary layout-editor-btn" data-index="${index}" data-icon="layout">${dashboardText('dashboard.layout')}</button>
+                        <button class="btn-primary open-page-btn" data-index="${index}" data-icon="review">${dashboardText('dash.review')}</button>
                     </div>
                 </div>
             `;
+            const thumbImg = card.querySelector('.page-thumb-img');
+            if (thumbImg) {
+                thumbImg.onerror = () => {
+                    if (thumbImg.src !== fallbackUrl && !thumbImg.dataset.triedFallback) {
+                        thumbImg.dataset.triedFallback = '1';
+                        thumbImg.src = fallbackUrl;
+                    } else {
+                        thumbImg.onerror = null;
+                        thumbImg.src = svgPlaceholder;
+                    }
+                };
+            }
             gridContainer.appendChild(card);
         }
     });
@@ -656,7 +684,15 @@ function bindTableButtons() {
             const shouldPrompt = window.__appSettings?.promptDeletePage !== false;
             if (shouldPrompt) {
                 const promptMsg = window.AppI18n ? window.AppI18n.t('dash.deletePageConfirm', { num: idx + 1 }) : `هل أنت متأكد من حذف الصفحة رقم ${idx + 1}؟`;
-                if (!confirm(promptMsg)) return;
+                const ok = window.AestheticDialog?.confirmAsync
+                    ? await window.AestheticDialog.confirmAsync({
+                        title: window.AppI18n ? window.AppI18n.t('dialog.deleteTitle') : 'تأكيد الحذف',
+                        message: promptMsg,
+                        confirmText: window.AppI18n ? window.AppI18n.t('dialog.delete') : 'حذف',
+                        danger: true
+                    })
+                    : false;
+                if (!ok) return;
             }
             try {
                 await window.pywebview.api.delete_project_page(currentProjectId, idx);
@@ -665,7 +701,9 @@ function bindTableButtons() {
                 renderPagesTable();
                 renderDashboardStats();
             } catch (err) {
-                alert((window.AppI18n ? window.AppI18n.t('dash.deleteFailed') : 'فشل حذف الصفحة: ') + err);
+                const errMsg = (window.AppI18n ? window.AppI18n.t('dash.deleteFailed') : 'فشل حذف الصفحة: ') + err;
+                if (window.AestheticDialog?.alert) window.AestheticDialog.alert({ message: errMsg });
+                else if (window.showNotif) window.showNotif(errMsg, 'error');
             }
         });
     });
@@ -788,7 +826,15 @@ function setupContextMenu() {
             const indices = selectedPageIndices.size > 0 ? Array.from(selectedPageIndices) : [contextMenuTargetIndex];
             if (indices.length === 0 || indices[0] < 0) return;
             const confirmMsg = window.AppI18n ? window.AppI18n.t('dash.deleteMultiPagesConfirm', { count: indices.length }) : `هل أنت متأكد من حذف ${indices.length} صفحة من المشروع؟`;
-            if (!confirm(confirmMsg)) return;
+            const ok = window.AestheticDialog?.confirmAsync
+                ? await window.AestheticDialog.confirmAsync({
+                    title: window.AppI18n ? window.AppI18n.t('dialog.deleteTitle') : 'تأكيد الحذف',
+                    message: confirmMsg,
+                    confirmText: window.AppI18n ? window.AppI18n.t('dialog.delete') : 'حذف',
+                    danger: true
+                })
+                : false;
+            if (!ok) return;
             const sortedDesc = indices.sort((a, b) => b - a);
             for (const idx of sortedDesc) {
                 await window.pywebview.api.delete_project_page(currentProjectId, idx);

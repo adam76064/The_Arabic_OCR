@@ -137,7 +137,9 @@
       });
 
       if (!stagesToRun.length) {
-        alert(global.AppI18n ? global.AppI18n.t('batch.noStagesSelected') : 'Please select at least one stage to execute.');
+        const msg = global.AppI18n ? global.AppI18n.t('batch.noStagesSelected') : 'Please select at least one stage to execute.';
+        if (global.AestheticDialog?.alert) global.AestheticDialog.alert({ message: msg });
+        else if (global.AppNotify?.show) global.AppNotify.show(msg, 'warning');
         return;
       }
 
@@ -167,7 +169,9 @@
       }
 
       if (!targetIndices.length) {
-        alert(global.AppI18n ? global.AppI18n.t('batch.noPagesSelected') : 'Please select valid pages.');
+        const msg = global.AppI18n ? global.AppI18n.t('batch.noPagesSelected') : 'Please select valid pages.';
+        if (global.AestheticDialog?.alert) global.AestheticDialog.alert({ message: msg });
+        else if (global.AppNotify?.show) global.AppNotify.show(msg, 'warning');
         return;
       }
 
@@ -196,7 +200,9 @@
           }
         );
       } catch (err) {
-        alert(err.message || 'Batch process failed');
+        const msg = err.message || 'Batch process failed';
+        if (global.AestheticDialog?.alert) global.AestheticDialog.alert({ message: msg });
+        else if (global.AppNotify?.show) global.AppNotify.show(msg, 'error');
         this.resetProgressUI();
       }
     }

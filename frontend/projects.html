@@ -12,31 +12,31 @@
 
     <main class="home-main">
         <div class="page-title-row">
-            <div style="display: flex; align-items: center; gap: 14px;">
-                <button id="back-btn" class="btn-secondary" data-i18n-title="projects.backTitle" title="العودة للصفحة الرئيسية" data-icon="back" data-i18n="projects.back">العودة</button>
-                <h1 style="margin: 0;" data-i18n="projects.title">المشاريع</h1>
+            <div class="page-title-group">
+                <button type="button" id="back-btn" class="btn-secondary" data-i18n-title="projects.backTitle" title="العودة للصفحة الرئيسية" data-icon="back" data-i18n="projects.back">العودة</button>
+                <h1 data-i18n="projects.title">المشاريع</h1>
             </div>
             
-            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div class="page-title-actions">
                 <input type="text" id="search-input" data-i18n-placeholder="projects.search" placeholder="بحث في المشاريع..." class="search-box">
-                <button id="btn-new-project-top" class="btn-primary trigger-new-project" data-icon="plus" data-i18n="nav.newProject">مشروع جديد</button>
+                <button type="button" id="btn-new-project-top" class="btn-primary trigger-new-project" data-icon="plus" data-i18n="nav.newProject">مشروع جديد</button>
             </div>
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="projects-filter-bar">
-                <button class="btn-secondary active" data-filter="all" style="font-size: 13px; padding: 6px 14px; border-radius: var(--radius-full);"><span data-i18n="filter.all">الكل</span> (<span id="count-all">0</span>)</button>
-                <button class="btn-secondary" data-filter="completed" style="font-size: 13px; padding: 6px 14px; border-radius: var(--radius-full);"><span data-i18n="filter.completed">مكتمل</span> (<span id="count-completed">0</span>)</button>
-                <button class="btn-secondary" data-filter="in_progress" style="font-size: 13px; padding: 6px 14px; border-radius: var(--radius-full);"><span data-i18n="filter.inProgress">قيد المراجعة</span> (<span id="count-progress">0</span>)</button>
-                <button class="btn-secondary" data-filter="new" style="font-size: 13px; padding: 6px 14px; border-radius: var(--radius-full);"><span data-i18n="filter.new">جديد</span> (<span id="count-new">0</span>)</button>
+        <div class="projects-toolbar-row">
+            <div class="projects-filter-bar" id="projects-filter-bar">
+                <button type="button" class="btn-secondary projects-filter-pill active" data-filter="all"><span data-i18n="filter.all">الكل</span> (<span id="count-all">0</span>)</button>
+                <button type="button" class="btn-secondary projects-filter-pill" data-filter="completed"><span data-i18n="filter.completed">مكتمل</span> (<span id="count-completed">0</span>)</button>
+                <button type="button" class="btn-secondary projects-filter-pill" data-filter="in_progress"><span data-i18n="filter.inProgress">قيد المراجعة</span> (<span id="count-progress">0</span>)</button>
+                <button type="button" class="btn-secondary projects-filter-pill" data-filter="new"><span data-i18n="filter.new">جديد</span> (<span id="count-new">0</span>)</button>
             </div>
-            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--color-text-muted);">
+            <div class="projects-sort-group">
                 <span data-i18n="projects.sort">الترتيب:</span>
-                <select id="projects-sort-select" style="padding: 6px 10px; border-radius: var(--radius-md); border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text); font-size: 13px; cursor: pointer;">
-                    <option value="recent">الأحدث نشاطاً ▾</option>
-                    <option value="alpha">أبجدياً (أ - ي)</option>
-                    <option value="pages_desc">عدد الصفحات (الأكثر) ↓</option>
-                    <option value="pages_asc">عدد الصفحات (الأقل) ↑</option>
+                <select id="projects-sort-select" class="projects-sort-select">
+                    <option value="recent" data-i18n="projects.sortRecent">الأحدث نشاطاً</option>
+                    <option value="alpha" data-i18n="projects.sortAlpha">أبجدياً (أ - ي)</option>
+                    <option value="pages_desc" data-i18n="projects.sortPagesDesc">عدد الصفحات (الأكثر)</option>
+                    <option value="pages_asc" data-i18n="projects.sortPagesAsc">عدد الصفحات (الأقل)</option>
                 </select>
             </div>
         </div>
@@ -55,20 +55,20 @@
                 </thead>
                 <tbody id="projects-tbody">
                     <tr id="loading-row">
-                        <td><div class="skeleton-shimmer" style="height: 18px; width: 80%;"></div></td>
-                        <td><div class="skeleton-shimmer" style="height: 18px; width: 60%;"></div></td>
-                        <td><div class="skeleton-shimmer" style="height: 18px; width: 50%;"></div></td>
-                        <td><div class="skeleton-shimmer" style="height: 18px; width: 40px;"></div></td>
-                        <td><div class="skeleton-shimmer" style="height: 14px; width: 100%;"></div></td>
-                        <td><div class="skeleton-shimmer" style="height: 24px; width: 90px;"></div></td>
+                        <td><div class="skeleton-shimmer skeleton-cell-bar wide"></div></td>
+                        <td><div class="skeleton-shimmer skeleton-cell-bar"></div></td>
+                        <td><div class="skeleton-shimmer skeleton-cell-bar"></div></td>
+                        <td><div class="skeleton-shimmer skeleton-cell-bar narrow"></div></td>
+                        <td><div class="skeleton-shimmer skeleton-cell-bar progress"></div></td>
+                        <td><div class="skeleton-shimmer skeleton-cell-bar actions"></div></td>
                     </tr>
                     <tr>
-                        <td><div class="skeleton-shimmer" style="height: 18px; width: 70%;"></div></td>
-                        <td><div class="skeleton-shimmer" style="height: 18px; width: 50%;"></div></td>
-                        <td><div class="skeleton-shimmer" style="height: 18px; width: 50%;"></div></td>
-                        <td><div class="skeleton-shimmer" style="height: 18px; width: 40px;"></div></td>
-                        <td><div class="skeleton-shimmer" style="height: 14px; width: 100%;"></div></td>
-                        <td><div class="skeleton-shimmer" style="height: 24px; width: 90px;"></div></td>
+                        <td><div class="skeleton-shimmer skeleton-cell-bar wide"></div></td>
+                        <td><div class="skeleton-shimmer skeleton-cell-bar"></div></td>
+                        <td><div class="skeleton-shimmer skeleton-cell-bar"></div></td>
+                        <td><div class="skeleton-shimmer skeleton-cell-bar narrow"></div></td>
+                        <td><div class="skeleton-shimmer skeleton-cell-bar progress"></div></td>
+                        <td><div class="skeleton-shimmer skeleton-cell-bar actions"></div></td>
                     </tr>
                 </tbody>
             </table>
@@ -76,22 +76,22 @@
     </main>
 
     <!-- Project Context Menu (UI-P4) -->
-    <div id="project-card-context-menu" class="custom-context-menu hidden" style="position:fixed; z-index:9999; background:var(--color-surface-elevated); border:1px solid var(--color-border-strong); box-shadow:var(--shadow-xl); border-radius:var(--radius-md); padding:6px 0; min-width:180px;">
-        <button type="button" class="ctx-item" id="pctx-open" style="width:100%; text-align:start; padding:8px 14px; background:none; border:none; color:var(--color-text); cursor:pointer; font-size:13px; display:flex; align-items:center; gap:8px;">
-            <span>👁</span> <span data-i18n="projects.open">فتح المشروع</span>
+    <div id="project-card-context-menu" class="custom-context-menu project-ctx-menu hidden">
+        <button type="button" class="ctx-item" id="pctx-open" data-icon-label="eye">
+            <span data-i18n="projects.open">فتح المشروع</span>
         </button>
-        <button type="button" class="ctx-item" id="pctx-rename" style="width:100%; text-align:start; padding:8px 14px; background:none; border:none; color:var(--color-text); cursor:pointer; font-size:13px; display:flex; align-items:center; gap:8px;">
-            <span>✏️</span> <span>إعادة تسمية</span>
+        <button type="button" class="ctx-item" id="pctx-rename" data-icon-label="edit">
+            <span data-i18n="projects.rename">إعادة تسمية</span>
         </button>
-        <button type="button" class="ctx-item" id="pctx-duplicate" style="width:100%; text-align:start; padding:8px 14px; background:none; border:none; color:var(--color-text); cursor:pointer; font-size:13px; display:flex; align-items:center; gap:8px;">
-            <span>📋</span> <span>استنساخ المشروع</span>
+        <button type="button" class="ctx-item" id="pctx-duplicate" data-icon-label="copy">
+            <span data-i18n="projects.duplicate">استنساخ المشروع</span>
         </button>
-        <button type="button" class="ctx-item" id="pctx-export" style="width:100%; text-align:start; padding:8px 14px; background:none; border:none; color:var(--color-text); cursor:pointer; font-size:13px; display:flex; align-items:center; gap:8px;">
-            <span>📤</span> <span>تصدير الكل</span>
+        <button type="button" class="ctx-item" id="pctx-export" data-icon-label="export">
+            <span data-i18n="projects.exportAll">تصدير الكل</span>
         </button>
-        <div style="height:1px; background:var(--color-border); margin:4px 0;"></div>
-        <button type="button" class="ctx-item" id="pctx-delete" style="width:100%; text-align:start; padding:8px 14px; background:none; border:none; color:var(--color-danger); cursor:pointer; font-size:13px; display:flex; align-items:center; gap:8px;">
-            <span>🗑</span> <span data-i18n="projects.delete">حذف المشروع</span>
+        <div class="ctx-divider"></div>
+        <button type="button" class="ctx-item danger" id="pctx-delete" data-icon-label="trash">
+            <span data-i18n="projects.delete">حذف المشروع</span>
         </button>
     </div>
 

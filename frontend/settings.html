@@ -7,406 +7,7 @@
     <title data-i18n-document-title="title.settings">الإعدادات — أداة مراجعة OCR</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/home.css">
-    <style>
-        .settings-layout-wrapper {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 24px 20px 60px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        .settings-hero-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-            gap: 16px;
-            width: 100%;
-        }
-
-        .settings-hero-title h1 {
-            font-size: var(--text-2xl);
-            font-weight: 800;
-            color: var(--color-text);
-            margin-bottom: 4px;
-        }
-
-        .settings-hero-title p {
-            font-size: var(--text-sm);
-            color: var(--color-text-muted);
-            margin: 0;
-        }
-
-        .settings-nav-tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-            padding-bottom: 4px;
-            border-bottom: 1px solid var(--color-border);
-            width: 100%;
-        }
-
-        .settings-tab-btn {
-            padding: 8px 16px;
-            border-radius: var(--radius-md);
-            font-size: var(--text-sm);
-            font-weight: 600;
-            cursor: pointer;
-            border: 1px solid transparent;
-            background: transparent;
-            color: var(--color-text-muted);
-            transition: background-color var(--trans-fast), color var(--trans-fast), border-color var(--trans-fast), box-shadow var(--trans-fast);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            white-space: nowrap;
-        }
-
-        .settings-tab-btn:hover {
-            color: var(--color-text);
-            background: var(--color-surface-hover);
-        }
-
-        .settings-tab-btn.active {
-            background: var(--color-surface);
-            color: var(--color-primary);
-            border-color: var(--color-border);
-            box-shadow: var(--shadow-xs);
-        }
-
-        .settings-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .settings-panel.hidden {
-            display: none !important;
-        }
-
-        .settings-card {
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-xl);
-            padding: 24px;
-            box-shadow: var(--shadow-xs);
-            transition: border-color var(--trans-fast), box-shadow var(--trans-fast);
-        }
-
-        .settings-card-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-
-        .settings-card-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: var(--radius-md);
-            background: var(--color-primary-light);
-            color: var(--color-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .settings-card-title {
-            font-size: var(--text-md);
-            font-weight: 700;
-            color: var(--color-text);
-        }
-
-        .settings-card-desc {
-            font-size: var(--text-xs);
-            color: var(--color-text-muted);
-            margin-bottom: 18px;
-            line-height: 1.5;
-        }
-
-        .setting-item-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--color-border-subtle);
-            gap: 16px;
-        }
-
-        .setting-item-row:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .setting-item-row:first-child {
-            padding-top: 0;
-        }
-
-        .setting-item-info {
-            flex: 1;
-        }
-
-        .setting-item-label {
-            font-size: var(--text-sm);
-            font-weight: 600;
-            color: var(--color-text);
-            display: block;
-            margin-bottom: 2px;
-        }
-
-        .setting-item-hint {
-            font-size: var(--text-xs);
-            color: var(--color-text-muted);
-            line-height: 1.4;
-        }
-
-        /* Modern Switch Slider */
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 44px;
-            height: 24px;
-            flex-shrink: 0;
-        }
-
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .switch .slider {
-            position: absolute;
-            cursor: pointer;
-            inset: 0;
-            background-color: var(--color-bg-muted);
-            transition: .2s;
-            border-radius: 24px;
-            border: 1px solid var(--color-border-strong);
-        }
-
-        .switch .slider:before {
-            position: absolute;
-            content: "";
-            height: 18px;
-            width: 18px;
-            left: 2px;
-            bottom: 2px;
-            background-color: white;
-            transition: .2s;
-            border-radius: 50%;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-        }
-
-        .switch input:checked + .slider {
-            background-color: var(--color-primary);
-            border-color: var(--color-primary);
-        }
-
-        .switch input:checked + .slider:before {
-            transform: translateX(20px);
-        }
-
-        /* Theme Option Cards */
-        .theme-options-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-top: 10px;
-        }
-
-        .theme-choice-card {
-            border: 2px solid var(--color-border);
-            border-radius: var(--radius-lg);
-            padding: 14px 12px;
-            text-align: center;
-            cursor: pointer;
-            background: var(--color-surface);
-            color: var(--color-text);
-            transition: background-color var(--trans-fast), border-color var(--trans-fast), color var(--trans-fast);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            user-select: none;
-        }
-
-        .theme-choice-card:hover {
-            border-color: var(--color-primary);
-            background: var(--color-surface-hover);
-        }
-
-        .theme-choice-card.active {
-            border-color: var(--color-primary);
-            background: var(--color-primary-light);
-            color: var(--color-primary);
-            font-weight: 700;
-        }
-
-        .theme-choice-preview {
-            width: 100%;
-            height: 48px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--color-border);
-            display: flex;
-            overflow: hidden;
-        }
-
-        .theme-choice-preview.preview-light {
-            background: #ffffff;
-        }
-
-        .theme-choice-preview.preview-dark {
-            background: #0e1117;
-        }
-
-        .theme-choice-preview.preview-auto {
-            background: linear-gradient(135deg, #ffffff 50%, #0e1117 50%);
-        }
-
-        /* Palette Cards */
-        .palette-options-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 12px;
-            margin-top: 12px;
-            width: 100%;
-        }
-
-        @media (min-width: 860px) {
-            .palette-options-grid {
-                grid-template-columns: repeat(6, 1fr);
-            }
-        }
-
-        .palette-choice-card {
-            border: 2px solid var(--color-border);
-            border-radius: var(--radius-lg);
-            padding: 12px 10px;
-            text-align: center;
-            cursor: pointer;
-            background: var(--color-surface);
-            color: var(--color-text);
-            transition: background-color var(--trans-fast), border-color var(--trans-fast), color var(--trans-fast);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            user-select: none;
-            font-size: var(--text-xs);
-            font-weight: 600;
-        }
-
-        .palette-choice-card:hover {
-            border-color: var(--color-primary);
-            background: var(--color-surface-hover);
-        }
-
-        .palette-choice-card.active {
-            border-color: var(--color-primary);
-            background: var(--color-primary-light);
-            color: var(--color-primary);
-            font-weight: 700;
-        }
-
-        .palette-choice-swatch {
-            width: 100%;
-            height: 34px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--color-border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-        }
-
-        /* Shortcuts Editor */
-        .shortcut-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--color-border-subtle);
-        }
-
-        .shortcut-row:last-child {
-            border-bottom: none;
-        }
-
-        .shortcut-label {
-            font-size: var(--text-sm);
-            color: var(--color-text);
-        }
-
-        .shortcut-actions {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-shrink: 0;
-        }
-
-        .shortcut-key-btn {
-            min-width: 130px;
-            text-align: center;
-            padding: 6px 12px;
-            border: 1px solid var(--color-border-strong);
-            border-radius: var(--radius-md);
-            background: var(--color-bg);
-            color: var(--color-text);
-            font-size: var(--text-xs);
-            font-family: var(--font-mono);
-            cursor: pointer;
-            direction: ltr;
-            transition: background-color var(--trans-fast), border-color var(--trans-fast), color var(--trans-fast);
-        }
-
-        .shortcut-key-btn:hover {
-            border-color: var(--color-primary);
-            background: var(--color-surface-hover);
-        }
-
-        .shortcut-key-btn.recording {
-            background: var(--color-warning-light);
-            border-color: var(--color-warning);
-            color: var(--color-warning);
-            font-weight: bold;
-        }
-
-        .shortcut-reset-btn {
-            font-size: 11px;
-            padding: 5px 10px;
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
-            background: var(--color-surface);
-            cursor: pointer;
-            color: var(--color-text-muted);
-            transition: background-color var(--trans-fast), border-color var(--trans-fast), color var(--trans-fast);
-        }
-
-        .shortcut-reset-btn:hover {
-            border-color: var(--color-danger);
-            color: var(--color-danger);
-            background: var(--color-danger-light);
-        }
-
-        .shortcut-category-title {
-            font-size: var(--text-xs);
-            font-weight: 700;
-            color: var(--color-primary);
-            margin: 18px 0 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .shortcut-category-title:first-child {
-            margin-top: 0;
-        }
-    </style>
+    <link rel="stylesheet" href="css/settings.css">
 </head>
 <body class="home-page">
 
@@ -417,8 +18,8 @@
                 <h1 data-i18n="settings.title">الإعدادات العامة</h1>
                 <p data-i18n="settings.storageSubtitle">تخصيص المظهر، لغة الواجهة، قواعد المعالجة، والبيانات</p>
             </div>
-            
-            <div style="display: flex; align-items: center; gap: 10px;">
+
+            <div class="settings-hero-actions">
                 <button type="button" id="btn-cancel-settings" class="btn-secondary" data-i18n="settings.cancel">إلغاء</button>
                 <button type="button" id="save-settings" class="btn-primary" data-icon="save" data-i18n="settings.save">حفظ الإعدادات</button>
             </div>
@@ -448,48 +49,48 @@
                 <div class="settings-card-desc" data-i18n="settings.appearanceDesc">اختر السمة المرئية المفضلة للتطبيق لتوفير راحة العين أثناء العمل المطول.</div>
 
                 <div class="theme-options-grid">
-                    <div class="theme-choice-card" id="theme-card-light" data-theme-val="light">
+                    <div class="theme-choice-card" id="theme-card-light" data-theme-val="light" tabindex="0" role="button">
                         <div class="theme-choice-preview preview-light"></div>
                         <span data-i18n="theme.lightMode">الوضع النهاري</span>
                     </div>
-                    <div class="theme-choice-card" id="theme-card-dark" data-theme-val="dark">
+                    <div class="theme-choice-card" id="theme-card-dark" data-theme-val="dark" tabindex="0" role="button">
                         <div class="theme-choice-preview preview-dark"></div>
                         <span data-i18n="theme.darkMode">الوضع الليلي</span>
                     </div>
-                    <div class="theme-choice-card" id="theme-card-auto" data-theme-val="auto">
+                    <div class="theme-choice-card" id="theme-card-auto" data-theme-val="auto" tabindex="0" role="button">
                         <div class="theme-choice-preview preview-auto"></div>
                         <span data-i18n="theme.autoMode">تلقائي (حسب النظام)</span>
                     </div>
                 </div>
 
                 <!-- Palette Selection -->
-                <div style="margin-top: 24px; border-top: 1px solid var(--color-border); padding-top: 18px;">
-                    <div class="setting-item-label" style="font-size: 14px; margin-bottom: 4px;" data-i18n="settings.paletteTitle">ألوان الواجهة</div>
+                <div class="settings-divider-section">
+                    <div class="setting-item-label settings-palette-heading" data-i18n="settings.paletteTitle">ألوان الواجهة</div>
                     <div class="setting-item-hint" data-i18n="settings.paletteHint">اختر لونًا ليكون واجهة التطبيق</div>
 
                     <div class="palette-options-grid">
-                        <div class="palette-choice-card active" data-palette-val="default">
-                            <div class="palette-choice-swatch" style="background: #0f766e; color: white;">●</div>
+                        <div class="palette-choice-card active" data-palette-val="default" tabindex="0" role="button">
+                            <div class="palette-choice-swatch swatch-default">●</div>
                             <span data-i18n="theme.paletteEmerald">الزمردي العربي</span>
                         </div>
-                        <div class="palette-choice-card" data-palette-val="ocean">
-                            <div class="palette-choice-swatch" style="background: #2563eb; color: white;">●</div>
+                        <div class="palette-choice-card" data-palette-val="ocean" tabindex="0" role="button">
+                            <div class="palette-choice-swatch swatch-ocean">●</div>
                             <span data-i18n="theme.paletteOcean">الأزرق المحيطي</span>
                         </div>
-                        <div class="palette-choice-card" data-palette-val="sepia">
-                            <div class="palette-choice-swatch" style="background: #b45309; color: #fbf7ee;">●</div>
+                        <div class="palette-choice-card" data-palette-val="sepia" tabindex="0" role="button">
+                            <div class="palette-choice-swatch swatch-sepia">●</div>
                             <span data-i18n="theme.paletteSepia">المخطوطات الدافئة</span>
                         </div>
-                        <div class="palette-choice-card" data-palette-val="amethyst">
-                            <div class="palette-choice-swatch" style="background: #7c3aed; color: white;">●</div>
+                        <div class="palette-choice-card" data-palette-val="amethyst" tabindex="0" role="button">
+                            <div class="palette-choice-swatch swatch-amethyst">●</div>
                             <span data-i18n="theme.paletteAmethyst">الأرجواني الملكي</span>
                         </div>
-                        <div class="palette-choice-card" data-palette-val="crimson">
-                            <div class="palette-choice-swatch" style="background: #be123c; color: white;">●</div>
+                        <div class="palette-choice-card" data-palette-val="crimson" tabindex="0" role="button">
+                            <div class="palette-choice-swatch swatch-crimson">●</div>
                             <span data-i18n="theme.paletteCrimson">الياقوتي القرمزي</span>
                         </div>
-                        <div class="palette-choice-card" data-palette-val="slate">
-                            <div class="palette-choice-swatch" style="background: #475569; color: white;">●</div>
+                        <div class="palette-choice-card" data-palette-val="slate" tabindex="0" role="button">
+                            <div class="palette-choice-swatch swatch-slate">●</div>
                             <span data-i18n="theme.paletteSlate">الفحمي الكلاسيكي</span>
                         </div>
                     </div>
@@ -504,13 +105,13 @@
                         <div class="settings-card-title" data-i18n="settings.interface">لغة الواجهة</div>
                     </div>
                 </div>
-                
-                <div class="setting-item-row">
+
+                <div class="setting-item-row setting-item-inline-select">
                     <div class="setting-item-info">
                         <span class="setting-item-label" data-i18n="settings.language">لغة الواجهة</span>
                         <span class="setting-item-hint" data-i18n="settings.languageHint">اختر لغة التطبيق.</span>
                     </div>
-                    <select id="interface-language" style="min-width: 160px; padding: 8px 12px; border-radius: var(--radius-md); border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text);">
+                    <select id="interface-language" class="settings-select-inline">
                         <option value="ar" data-i18n="language.ar">العربية</option>
                         <option value="en" data-i18n="language.en">English</option>
                         <option value="de" data-i18n="language.de">Deutsch</option>
@@ -529,9 +130,9 @@
                     </div>
                 </div>
                 <div class="settings-card-desc" data-i18n="settings.storageDesc">يتم حفظ جميع المشاريع والإعدادات في هذا المجلد. (الافتراضي هو مجلد AppData)</div>
-                
-                <div style="display: flex; gap: 10px; align-items: stretch; margin-top: 10px;">
-                    <input type="text" id="app-data-path-input" readonly style="flex: 1; padding: 10px 14px; border-radius: var(--radius-md); border: 1px solid var(--color-border-strong); background: var(--color-bg); color: var(--color-text); font-family: var(--font-mono); font-size: 13px;" dir="ltr">
+
+                <div class="settings-path-row">
+                    <input type="text" id="app-data-path-input" class="settings-path-input" readonly dir="ltr">
                     <button type="button" id="btn-change-data-path" class="btn-secondary" data-icon="folder" data-i18n="settings.changeFolder">تغيير المجلد...</button>
                 </div>
             </div>
@@ -617,7 +218,7 @@
                         <span class="setting-item-label" data-i18n="settings.historyLimit">عدد الخطوات المحفوظة للتراجع أو للإعادة لكل المشروع</span>
                         <span class="setting-item-hint" data-i18n="settings.historyLimitHint">عدد العمليات المحفوظة في ذاكرة المشروع للتراجع</span>
                     </div>
-                    <input type="number" id="history-limit" min="5" max="500" step="5" value="50" style="width: 90px; padding: 6px 10px; border-radius: var(--radius-md); border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text); text-align: center; font-weight: 700;">
+                    <input type="number" id="history-limit" class="settings-number-input" min="5" max="500" step="5" value="50">
                 </div>
             </div>
         </section>
@@ -633,13 +234,13 @@
                 </div>
                 <div class="settings-card-desc" data-i18n="settings.categoriesHint">أضف تصنيفات جديدة للكتل النصية مع تحديد لون مميز لكل تصنيف ليظهر في محرر التخطيط والمراجعة.</div>
 
-                <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
-                    <input type="text" id="new-cat-name" data-i18n-placeholder="settings.categoryPlaceholder" placeholder="اسم التصنيف (مثل: شعر عمودي، حاشية خاصة)..." style="flex: 1; padding: 10px 14px; border-radius: var(--radius-md); border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text);">
-                    <input type="color" id="new-cat-color" value="#0f766e" style="width: 44px; height: 42px; border: none; cursor: pointer; border-radius: var(--radius-md); padding: 2px; background: transparent;">
+                <div class="settings-cat-add-row">
+                    <input type="text" id="new-cat-name" class="settings-cat-input" data-i18n-placeholder="settings.categoryPlaceholder" placeholder="اسم التصنيف (مثل: شعر عمودي، حاشية خاصة)...">
+                    <input type="color" id="new-cat-color" class="settings-cat-color" value="#0f766e">
                     <button id="add-cat-btn" class="btn-primary" type="button" data-icon="plus" data-i18n="settings.add">إضافة</button>
                 </div>
 
-                <div id="custom-categories-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                <div id="custom-categories-list" class="settings-cat-list"></div>
             </div>
         </section>
 
@@ -650,33 +251,39 @@
                 <div class="settings-card-header">
                     <div class="settings-card-icon" data-icon="settings"></div>
                     <div>
-                        <div class="settings-card-title">مفاتيح محركات الذكاء الاصطناعي (OCR & AI API Keys)</div>
+                        <div class="settings-card-title" data-i18n="settings.apiKeysTitle">مفاتيح محركات الذكاء الاصطناعي (OCR &amp; AI API Keys)</div>
                     </div>
-                    <button type="button" class="reset-section-link" data-section="api-keys" style="margin-inline-start: auto; background:none; border:none; color:var(--color-primary); font-size:12px; cursor:pointer; font-weight:600;">↺ استعادة القسم</button>
+                    <button type="button" class="reset-section-link" data-section="api-keys" data-icon="undo" data-i18n="settings.resetSection">استعادة القسم</button>
                 </div>
-                <div class="settings-card-desc">أدخل مفاتيح الربط مع محركات الذكاء الاصطناعي السحابية. تُحفظ المفاتيح محلياً بصيغة مقنعة آمنة.</div>
+                <div class="settings-card-desc" data-i18n="settings.apiKeysDesc">أدخل مفاتيح الربط مع محركات الذكاء الاصطناعي السحابية. تُحفظ المفاتيح محلياً بصيغة مقنعة آمنة.</div>
 
-                <div class="setting-item-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
-                    <label class="setting-item-label">Google Gemini API Key</label>
-                    <div style="display: flex; gap: 6px; align-items: center;">
-                        <input type="password" id="api-key-gemini" placeholder="AIzaSy..." style="flex:1; padding: 8px 12px; border-radius: var(--radius-md); border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text); font-family: var(--font-mono);">
-                        <button type="button" class="btn-secondary btn-toggle-key-visibility" data-target="api-key-gemini" style="padding: 8px 12px; font-size: 13px;">👁 عرض</button>
-                    </div>
-                </div>
-
-                <div class="setting-item-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
-                    <label class="setting-item-label">Anthropic Claude API Key</label>
-                    <div style="display: flex; gap: 6px; align-items: center;">
-                        <input type="password" id="api-key-claude" placeholder="sk-ant-..." style="flex:1; padding: 8px 12px; border-radius: var(--radius-md); border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text); font-family: var(--font-mono);">
-                        <button type="button" class="btn-secondary btn-toggle-key-visibility" data-target="api-key-claude" style="padding: 8px 12px; font-size: 13px;">👁 عرض</button>
+                <div class="setting-item-row setting-item-col">
+                    <label class="setting-item-label" dir="ltr">Google Gemini API Key</label>
+                    <div class="settings-api-row">
+                        <input type="password" id="api-key-gemini" class="settings-api-input" dir="ltr" placeholder="AIzaSy...">
+                        <button type="button" class="btn-secondary btn-toggle-key-visibility" data-target="api-key-gemini" data-icon="eye">
+                            <span data-i18n="settings.showKey">عرض</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="setting-item-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
-                    <label class="setting-item-label">OpenAI API Key</label>
-                    <div style="display: flex; gap: 6px; align-items: center;">
-                        <input type="password" id="api-key-openai" placeholder="sk-..." style="flex:1; padding: 8px 12px; border-radius: var(--radius-md); border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text); font-family: var(--font-mono);">
-                        <button type="button" class="btn-secondary btn-toggle-key-visibility" data-target="api-key-openai" style="padding: 8px 12px; font-size: 13px;">👁 عرض</button>
+                <div class="setting-item-row setting-item-col">
+                    <label class="setting-item-label" dir="ltr">Anthropic Claude API Key</label>
+                    <div class="settings-api-row">
+                        <input type="password" id="api-key-claude" class="settings-api-input" dir="ltr" placeholder="sk-ant-...">
+                        <button type="button" class="btn-secondary btn-toggle-key-visibility" data-target="api-key-claude" data-icon="eye">
+                            <span data-i18n="settings.showKey">عرض</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="setting-item-row setting-item-col">
+                    <label class="setting-item-label" dir="ltr">OpenAI API Key</label>
+                    <div class="settings-api-row">
+                        <input type="password" id="api-key-openai" class="settings-api-input" dir="ltr" placeholder="sk-...">
+                        <button type="button" class="btn-secondary btn-toggle-key-visibility" data-target="api-key-openai" data-icon="eye">
+                            <span data-i18n="settings.showKey">عرض</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -687,15 +294,15 @@
                     <div>
                         <div class="settings-card-title" data-i18n="settings.llmSystemPrompt">تعليمات النماذج الذكية العامة (LLM System Prompt)</div>
                     </div>
-                    <button type="button" class="reset-section-link" data-section="prompt" style="margin-inline-start: auto; background:none; border:none; color:var(--color-primary); font-size:12px; cursor:pointer; font-weight:600;">↺ استعادة القسم</button>
+                    <button type="button" class="reset-section-link" data-section="prompt" data-icon="undo" data-i18n="settings.resetSection">استعادة القسم</button>
                 </div>
                 <div class="settings-card-desc" data-i18n="settings.llmPromptDesc">التعليمات البرمجية لتوجيه نماذج الذكاء الاصطناعي (Gemini, Claude, GPT, Qwen) عند استخراج كتل وتنسيقات النصوص العربية.</div>
 
                 <div class="form-group">
-                    <textarea id="llm-system-prompt" rows="12" style="width: 100%; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--color-border-strong); background: var(--color-bg); color: var(--color-text); direction: ltr; text-align: left;"></textarea>
+                    <textarea id="llm-system-prompt" class="settings-prompt-textarea" rows="12" dir="ltr"></textarea>
                 </div>
 
-                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+                <div class="settings-card-footer-actions">
                     <button id="reset-llm-prompt-btn" class="btn-secondary" type="button" data-icon="undo" data-i18n="settings.resetPrompt">استعادة التعليمة الافتراضية</button>
                 </div>
             </div>
@@ -714,8 +321,8 @@
 
                 <div id="shortcuts-list"></div>
 
-                <div style="margin-top: 20px; border-top: 1px solid var(--color-border); padding-top: 16px; display: flex; justify-content: flex-end;">
-                    <button id="shortcuts-reset-all" class="btn-secondary" data-icon="undo" data-i18n="settings.resetShortcuts">إعادة تعيين كل الاختصارات للوضع الافتراضي</button>
+                <div class="settings-shortcuts-footer">
+                    <button id="shortcuts-reset-all" class="btn-secondary" type="button" data-icon="undo" data-i18n="settings.resetShortcuts">إعادة تعيين كل الاختصارات للوضع الافتراضي</button>
                 </div>
             </div>
         </section>
@@ -726,22 +333,22 @@
                 <div class="settings-card-header">
                     <div class="settings-card-icon" data-icon="info"></div>
                     <div>
-                        <div class="settings-card-title">عن أداة مراجعة OCR العربية</div>
-                        <div class="settings-card-subtitle" style="color: var(--color-text-muted); font-size: 12px; margin-top: 2px;">Arabic OCR Review & Post-Processing Studio</div>
+                        <div class="settings-card-title" data-i18n="settings.aboutTitle">عن أداة مراجعة OCR العربية</div>
+                        <div class="settings-card-subtitle" data-i18n="settings.aboutSubtitle">Arabic OCR Review &amp; Post-Processing Studio</div>
                     </div>
                 </div>
-                <div style="padding: 16px 0; border-bottom: 1px solid var(--color-border); line-height: 1.8; font-size: 13.5px; color: var(--color-text);">
-                    <p><strong>الإصدار:</strong> v2.5.0 LTS</p>
-                    <p>منظومة معالجة وتدقيق النصوص العربية الممسوحة ضوئياً والرقمية، مع دعم الاستخراج الانسيابي والتطابق البصري التام (1:1) للكتب والمخطوطات، وتصدير متكامل إلى صيغ Word (DOCX)، PDF معاد بناؤه بالتشكيل، EPUB3، و HTML.</p>
-                    <div style="margin-top: 14px; display: flex; gap: 12px; flex-wrap: wrap;">
-                        <span class="status-badge reviewed">✓ RTL-First Architecture</span>
-                        <span class="status-badge reviewed">✓ Recursive XY-Cut Multi-column</span>
-                        <span class="status-badge reviewed">✓ BiDi Reshaper Engine</span>
+                <div class="settings-about-body">
+                    <p><strong data-i18n="settings.aboutVersionLabel">الإصدار:</strong> <bdi dir="ltr">v2.5.0 LTS</bdi></p>
+                    <p data-i18n="settings.aboutDescription">منظومة معالجة وتدقيق النصوص العربية الممسوحة ضوئياً والرقمية، مع دعم الاستخراج الانسيابي والتطابق البصري التام (1:1) للكتب والمخطوطات، وتصدير متكامل إلى صيغ Word (DOCX)، PDF معاد بناؤه بالتشكيل، EPUB3، و HTML.</p>
+                    <div class="settings-about-badges">
+                        <span class="status-badge reviewed">RTL-First Architecture</span>
+                        <span class="status-badge reviewed">Recursive XY-Cut Multi-column</span>
+                        <span class="status-badge reviewed">BiDi Reshaper Engine</span>
                     </div>
                 </div>
-                <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--color-text-muted);">
-                    <div>الترخيص: رخصة MIT مفتوحة المصدر</div>
-                    <div>المساهم: adam76064@gmail.com</div>
+                <div class="settings-about-footer">
+                    <div data-i18n="settings.aboutLicense">الترخيص: رخصة MIT مفتوحة المصدر</div>
+                    <div><span data-i18n="settings.aboutContributor">المساهم:</span> <bdi dir="ltr">adam76064@gmail.com</bdi></div>
                 </div>
             </div>
         </section>
@@ -763,9 +370,17 @@
     <script src="js/components/command-palette.js"></script>
     <script src="js/components/sidebar.js"></script>
     <script src="js/pages/settings.js"></script>
+    <script src="js/pages/ui-shared.js"></script>
+    <script src="js/pages/project-creator.js"></script>
     <script src="js/apply-icons.js"></script>
     <script>
         let pendingShortcuts = {};
+
+        function t(key, fallback) {
+            if (!window.AppI18n) return fallback || key;
+            const res = window.AppI18n.t(key);
+            return res === key ? (fallback || key) : res;
+        }
 
         function syncThemeCards() {
             const currentTheme = (window.ThemeManager ? window.ThemeManager.getTheme() : localStorage.getItem('app_theme')) || 'auto';
@@ -775,13 +390,21 @@
             });
         }
 
+        function activateThemeCard(card) {
+            const val = card.dataset.themeVal;
+            if (window.ThemeManager) {
+                window.ThemeManager.setTheme(val);
+            }
+            syncThemeCards();
+        }
+
         document.querySelectorAll('.theme-choice-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const val = card.dataset.themeVal;
-                if (window.ThemeManager) {
-                    window.ThemeManager.setTheme(val);
+            card.addEventListener('click', () => activateThemeCard(card));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    activateThemeCard(card);
                 }
-                syncThemeCards();
             });
         });
 
@@ -794,13 +417,21 @@
             });
         }
 
+        function activatePaletteCard(card) {
+            const val = card.dataset.paletteVal;
+            if (window.ThemeManager) {
+                window.ThemeManager.setPalette(val);
+            }
+            syncPaletteCards();
+        }
+
         document.querySelectorAll('.palette-choice-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const val = card.dataset.paletteVal;
-                if (window.ThemeManager) {
-                    window.ThemeManager.setPalette(val);
+            card.addEventListener('click', () => activatePaletteCard(card));
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    activatePaletteCard(card);
                 }
-                syncPaletteCards();
             });
         });
 
@@ -844,7 +475,7 @@
                 if (cmd.category !== lastCategory) {
                     const title = document.createElement('div');
                     title.className = 'shortcut-category-title';
-                    title.textContent = window.AppI18n ? window.AppI18n.t(`shortcut.category.${cmd.category}`) : cmd.category;
+                    title.textContent = t(`shortcut.category.${cmd.category}`, cmd.category);
                     container.appendChild(title);
                     lastCategory = cmd.category;
                 }
@@ -854,9 +485,7 @@
 
                 const label = document.createElement('span');
                 label.className = 'shortcut-label';
-                const shortcutKey = `shortcut.${cmd.id}`;
-                const shortcutLabel = window.AppI18n ? window.AppI18n.t(shortcutKey) : cmd.label;
-                label.textContent = shortcutLabel === shortcutKey ? cmd.label : shortcutLabel;
+                label.textContent = t(`shortcut.${cmd.id}`, cmd.label);
 
                 const actions = document.createElement('div');
                 actions.className = 'shortcut-actions';
@@ -870,7 +499,7 @@
                 const resetBtn = document.createElement('button');
                 resetBtn.className = 'shortcut-reset-btn';
                 resetBtn.type = 'button';
-                resetBtn.textContent = window.AppI18n ? window.AppI18n.t('shortcut.default') : 'افتراضي';
+                resetBtn.textContent = t('shortcut.default', 'افتراضي');
                 resetBtn.addEventListener('click', () => {
                     delete pendingShortcuts[cmd.id];
                     keyBtn.textContent = cmd.defaultKey;
@@ -887,7 +516,7 @@
         function startRecording(keyBtn, cmd) {
             keyBtn.classList.add('recording');
             const originalText = keyBtn.textContent;
-            keyBtn.textContent = window.AppI18n ? window.AppI18n.t('shortcut.pressKey') : 'اضغط أي مفتاح...';
+            keyBtn.textContent = t('shortcut.pressKey', 'اضغط أي مفتاح...');
 
             const onKeydown = (e) => {
                 e.preventDefault();
@@ -912,7 +541,7 @@
                 keyBtn.classList.remove('recording');
 
                 if (!hasModifier && !isSpecial) {
-                    showShortcutNotice(window.AppI18n ? window.AppI18n.t('shortcut.invalid') : 'يجب أن يتضمن الاختصار Ctrl أو Alt', true);
+                    showShortcutNotice(t('shortcut.invalid', 'يجب أن يتضمن الاختصار Ctrl أو Alt'), true);
                     keyBtn.textContent = originalText;
                     return;
                 }
@@ -928,11 +557,11 @@
             if (!el) {
                 el = document.createElement('div');
                 el.id = 'shortcut-notice';
-                el.style.cssText = 'margin-top:8px;font-size:12.5px;';
+                el.className = 'shortcut-notice';
                 document.getElementById('shortcuts-list')?.after(el);
             }
             if (el) {
-                el.style.color = isError ? 'var(--color-danger)' : 'var(--color-warning)';
+                el.classList.toggle('is-error', Boolean(isError));
                 el.textContent = text;
                 setTimeout(() => { if (el) el.textContent = ''; }, 4000);
             }
@@ -945,8 +574,12 @@
 
         window.addEventListener('languageChanged', renderShortcutsList);
 
-        document.getElementById('reset-llm-prompt-btn')?.addEventListener('click', () => {
-            if (confirm(window.AppI18n ? window.AppI18n.t('settings.resetPromptConfirm') : 'هل أنت متأكد من استعادة التعليمة الافتراضية؟')) {
+        document.getElementById('reset-llm-prompt-btn')?.addEventListener('click', async () => {
+            const msg = t('settings.resetPromptConfirm', 'هل أنت متأكد من استعادة التعليمة الافتراضية؟');
+            const confirmed = window.AestheticDialog
+                ? await window.AestheticDialog.confirmAsync(msg)
+                : false;
+            if (confirmed) {
                 document.getElementById('llm-system-prompt').value = window.DEFAULT_LLM_PROMPT;
             }
         });
@@ -980,9 +613,9 @@
 
             const ok = await saveAppSettings();
             if (window.showNotif) {
-                window.showNotif(window.AppI18n ? window.AppI18n.t('settings.saved') : 'تم حفظ الإعدادات بنجاح', 'success');
-            } else {
-                alert(ok ? (window.AppI18n ? window.AppI18n.t('settings.saved') : 'تم حفظ الإعدادات') : 'تم الحفظ محلياً');
+                window.showNotif(t('settings.saved', 'تم حفظ الإعدادات بنجاح'), 'success');
+            } else if (window.AestheticDialog) {
+                window.AestheticDialog.alert(ok ? t('settings.saved', 'تم حفظ الإعدادات بنجاح') : t('settings.savedLocally', 'تم الحفظ محلياً'));
             }
         });
 
@@ -1010,32 +643,37 @@
                 document.getElementById('app-data-path-input').value = path;
             }
         }
-        
+
         document.getElementById('btn-change-data-path')?.addEventListener('click', async () => {
             if (!window.pywebview || !window.pywebview.api) return;
             const btn = document.getElementById('btn-change-data-path');
             const newPath = await window.pywebview.api.select_app_data_folder();
-            
+
             if (newPath) {
                 const confirmMsg = window.AppI18n ? window.AppI18n.t('settings.moveConfirm', { path: newPath }) : `هل تريد نقل البيانات إلى: ${newPath}`;
-                if (!confirm(confirmMsg)) return;
+                const confirmed = window.AestheticDialog
+                    ? await window.AestheticDialog.confirmAsync(confirmMsg)
+                    : false;
+                if (!confirmed) return;
 
                 btn.disabled = true;
-                btn.textContent = window.AppI18n ? window.AppI18n.t('settings.moving') : 'جاري النقل...';
-                
+                btn.textContent = t('settings.moving', 'جاري النقل...');
+
                 try {
                     const result = await window.pywebview.api.change_app_data_path(newPath);
                     if (result.ok) {
                         document.getElementById('app-data-path-input').value = newPath;
-                        alert(window.AppI18n ? window.AppI18n.t('settings.moveSuccess') : 'تم النقل بنجاح');
+                        window.AestheticDialog?.alert(t('settings.moveSuccess', 'تم النقل بنجاح'));
                     } else {
-                        alert(window.AppI18n ? window.AppI18n.t('settings.moveFailed', { error: result.error }) : 'فشل النقل');
+                        const errMsg = window.AppI18n ? window.AppI18n.t('settings.moveFailed', { error: result.error }) : 'فشل النقل';
+                        window.AestheticDialog?.alert(errMsg);
                     }
                 } catch (e) {
-                    alert('خطأ أثناء النقل: ' + e);
+                    window.AestheticDialog?.alert(t('settings.moveErrorPrefix', 'خطأ أثناء النقل: ') + e);
                 } finally {
                     btn.disabled = false;
-                    btn.textContent = window.AppI18n ? window.AppI18n.t('settings.changeFolder') : 'تغيير المجلد...';
+                    const iconHtml = window.AppIcons ? window.AppIcons.get('folder') : '';
+                    btn.innerHTML = `${iconHtml}<span>${t('settings.changeFolder', 'تغيير المجلد...')}</span>`;
                 }
             }
         });
@@ -1049,17 +687,33 @@
             if (!container) return;
             container.innerHTML = '';
             const customCats = window.__appSettings.customCategories || {};
-            
+
             for (const [name, color] of Object.entries(customCats)) {
                 const row = document.createElement('div');
-                row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:var(--color-bg); border:1px solid var(--color-border); border-radius:var(--radius-md);';
-                row.innerHTML = `
-                    <div style="display:flex; align-items:center; gap:10px;">
-                        <div style="width:16px; height:16px; border-radius:50%; background:${color}; border: 1px solid rgba(0,0,0,0.1);"></div>
-                        <span style="font-size:14px; font-weight:700; color:var(--color-text);">${window.AppI18n ? window.AppI18n.categoryLabel(name) : name}</span>
-                    </div>
-                    <button type="button" style="padding:4px 10px; font-size:12px; background:var(--color-danger-light); color:var(--color-danger); border:1px solid var(--color-danger-border); border-radius:var(--radius-sm); cursor:pointer;" onclick="deleteCustomCategory('${name}')">${window.AppI18n ? window.AppI18n.t('settings.delete') : 'حذف'}</button>
-                `;
+                row.className = 'custom-cat-row';
+
+                const labelWrap = document.createElement('div');
+                labelWrap.className = 'custom-cat-label-wrap';
+
+                const dot = document.createElement('div');
+                dot.className = 'custom-cat-dot';
+                dot.style.backgroundColor = color;
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'custom-cat-name';
+                nameSpan.textContent = window.AppI18n ? window.AppI18n.categoryLabel(name) : name;
+
+                labelWrap.appendChild(dot);
+                labelWrap.appendChild(nameSpan);
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'custom-cat-del-btn';
+                delBtn.textContent = t('settings.delete', 'حذف');
+                delBtn.addEventListener('click', () => window.deleteCustomCategory(name));
+
+                row.appendChild(labelWrap);
+                row.appendChild(delBtn);
                 container.appendChild(row);
             }
         }
@@ -1070,7 +724,7 @@
             const name = document.getElementById('new-cat-name').value.trim();
             const color = document.getElementById('new-cat-color').value;
             if (!name) return;
-            
+
             window.__appSettings.customCategories = window.__appSettings.customCategories || {};
             window.__appSettings.customCategories[name] = color;
             document.getElementById('new-cat-name').value = '';
@@ -1090,13 +744,13 @@
                 const targetId = btn.dataset.target;
                 const input = document.getElementById(targetId);
                 if (input) {
-                    if (input.type === 'password') {
-                        input.type = 'text';
-                        btn.textContent = '🔒 إخفاء';
-                    } else {
-                        input.type = 'password';
-                        btn.textContent = '👁 عرض';
-                    }
+                    const showing = input.type === 'password';
+                    input.type = showing ? 'text' : 'password';
+                    const iconName = showing ? 'eyeOff' : 'eye';
+                    const labelKey = showing ? 'settings.hideKey' : 'settings.showKey';
+                    const fallbackLabel = showing ? 'إخفاء' : 'عرض';
+                    const iconSvg = window.AppIcons ? window.AppIcons.get(iconName) : '';
+                    btn.innerHTML = `${iconSvg}<span>${t(labelKey, fallbackLabel)}</span>`;
                 }
             });
         });
@@ -1111,10 +765,10 @@
                         if (el) el.value = '';
                         localStorage.removeItem(id);
                     });
-                    if (window.showNotif) window.showNotif('تمت استعادة إعدادات مفاتيح API', 'info');
+                    if (window.showNotif) window.showNotif(t('settings.apiKeysReset', 'تمت استعادة إعدادات مفاتيح API'), 'info');
                 } else if (sec === 'prompt') {
                     document.getElementById('llm-system-prompt').value = window.DEFAULT_LLM_PROMPT;
-                    if (window.showNotif) window.showNotif('تمت استعادة التعليمة الافتراضية', 'info');
+                    if (window.showNotif) window.showNotif(t('settings.promptReset', 'تمت استعادة التعليمة الافتراضية'), 'info');
                 }
             });
         });

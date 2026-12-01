@@ -77,7 +77,10 @@ async function initHome() {
 
         const safeTitle = window.AppUtils ? window.AppUtils.escapeHtml(p.title || '') : (p.title || '');
         const safeAuthor = p.author ? (window.AppUtils ? window.AppUtils.escapeHtml(p.author) : p.author) : '';
-        const dateStr = p.created_at ? new Date(p.created_at).toLocaleDateString(document.documentElement.lang || 'ar-EG') : '';
+        const dt = p.created_at ? new Date(p.created_at) : null;
+        const dateStr = (dt && !isNaN(dt.getTime()))
+          ? `${dt.getFullYear()}/${String(dt.getMonth() + 1).padStart(2, '0')}/${String(dt.getDate()).padStart(2, '0')}`
+          : '';
 
         const isRtl = document.documentElement.dir === 'rtl' || !document.documentElement.dir;
         const chevronName = isRtl ? 'chevronLeft' : 'chevronRight';
@@ -97,7 +100,7 @@ async function initHome() {
               <span class="recent-card-title" style="color: var(--color-text); font-weight: 700; display: block;">${safeTitle}</span>
               <div class="recent-card-meta" style="color: var(--color-text-muted); font-size: 12px; margin-top: 3px;">
                 ${safeAuthor ? `${safeAuthor} · ` : ''}
-                ${total} ${window.AppI18n ? (total === 1 ? window.AppI18n.t('dash.page') : window.AppI18n.t('dash.pagesCount')) : (total === 1 ? 'صفحة' : 'صفحات')} · ${dateStr}
+                ${total} ${window.AppI18n ? (total === 1 ? window.AppI18n.t('dash.page') : window.AppI18n.t('dash.pagesCount')) : (total === 1 ? 'صفحة' : 'صفحات')}${dateStr ? ` · <bdi dir="ltr">${dateStr}</bdi>` : ''}
               </div>
             </div>
           </div>
@@ -119,11 +122,16 @@ async function initHome() {
     }
   }
 
-  const settingsModal = document.getElementById('settings-modal');
-  const close = () => settingsModal?.classList.add('hidden');
-  document.getElementById('settings-close')?.addEventListener('click', close);
-  document.getElementById('settings-overlay')?.addEventListener('click', close);
-  document.getElementById('home-settings-btn')?.addEventListener('click', ()=> settingsModal?.classList.remove('hidden'));
+  const dropEl = document.getElementById('hero-dropzone');
+  if (dropEl && !dropEl._kbdBound) {
+    dropEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        dropEl.click();
+      }
+    });
+    dropEl._kbdBound = true;
+  }
 }
 
 window.addEventListener('languageChanged', () => {

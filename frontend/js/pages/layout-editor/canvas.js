@@ -634,5 +634,14 @@ document.addEventListener('DOMContentLoaded', () => {
     container?.addEventListener('scroll', () => {
         drawLayoutMinimap();
     });
+
+    const minimapPanel = document.getElementById('layout-minimap-panel');
+    const minimapToggleBtn = document.getElementById('minimap-toggle-btn');
+    if (minimapPanel && minimapToggleBtn) {
+        minimapToggleBtn.addEventListener('click', () => {
+            const isMin = minimapPanel.classList.toggle('minimized');
+            minimapToggleBtn.textContent = isMin ? '+' : '−';
+        });
+    }
 });
 

@@ -19,173 +19,173 @@
             <span class="crumb-active" data-i18n="export.title">تصدير المشروع</span>
         </nav>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+        <div class="export-top-row">
             <div>
-                <h1 style="margin: 0; color: var(--color-text); font-size: 22px; font-weight: 800;" data-i18n="export.title">استوديو تصدير المشروع</h1>
-                <p id="export-proj-title" style="color: var(--color-text-muted); margin-top: 4px; font-size: 13px;" data-i18n="export.loading">جاري التحميل...</p>
+                <h1 class="export-title-heading" data-i18n="export.title">استوديو تصدير المشروع</h1>
+                <p id="export-proj-title" class="export-proj-subtitle" data-i18n="export.loading">جاري التحميل...</p>
             </div>
-            <button id="back-btn" class="btn-secondary" data-i18n="export.back">⟵ العودة</button>
+            <button type="button" id="back-btn" class="btn-secondary" data-icon="back" data-i18n="export.back">العودة</button>
         </div>
 
         <!-- Pages Scope Card -->
         <div class="export-card">
             <h3 data-icon-label="pages" data-i18n="export.pages">نطاق الصفحات المراد تصديرها</h3>
-            <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+            <div class="export-pages-radios">
                 <label class="radio-item"><input type="radio" name="exp-pages" value="all" checked> <span data-i18n="export.allPages">جميع صفحات المشروع</span></label>
                 <label class="radio-item"><input type="radio" name="exp-pages" value="range"> <span data-i18n="export.range">نطاق صفحات محدد</span></label>
             </div>
-            <div id="exp-range-inputs" class="hidden" style="display: flex; gap: 10px; align-items: center; margin-top: 14px; background: var(--color-bg); padding: 10px 14px; border-radius: var(--radius-md); border: 1px solid var(--color-border); color: var(--color-text);">
+            <div id="exp-range-inputs" class="export-range-inputs hidden">
                 <span data-i18n="export.fromPage">من صفحة:</span>
-                <input type="number" id="exp-from" value="1" min="1" style="width: 70px; padding: 6px; border-radius: 4px; border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text); text-align: center;">
+                <input type="number" id="exp-from" class="export-range-num" value="1" min="1">
                 <span data-i18n="export.toPage">إلى صفحة:</span>
-                <input type="number" id="exp-to" value="1" min="1" style="width: 70px; padding: 6px; border-radius: 4px; border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text); text-align: center;">
+                <input type="number" id="exp-to" class="export-range-num" value="1" min="1">
             </div>
         </div>
 
         <!-- Format Selection Card -->
         <div class="export-card">
             <h3 data-icon-label="export" data-i18n="export.formats">صيغ التصدير المطلوبة</h3>
-            <p style="font-size: 13px; color: var(--color-text-muted); margin-top: -8px; margin-bottom: 16px;" data-i18n="export.formatsHint">يمكنك اختيار صيغة واحدة أو عدة صيغ لتوليدها دفعة واحدة.</p>
-            
+            <p class="export-formats-hint" data-i18n="export.formatsHint">يمكنك اختيار صيغة واحدة أو عدة صيغ لتوليدها دفعة واحدة.</p>
+
             <div class="format-cards-grid">
                 <!-- DOCX -->
-                <div class="format-select-card selected" data-value="docx">
-                    <input type="checkbox" name="exp-format" value="docx" checked style="display:none;">
+                <div class="format-select-card selected" data-value="docx" tabindex="0" role="button">
+                    <input type="checkbox" name="exp-format" value="docx" checked class="format-hidden-checkbox">
                     <div class="format-icon" data-icon="doc"></div>
                     <div class="format-info">
                         <div class="format-title" data-i18n="export.docxTitle">Microsoft Word (.docx)</div>
                         <div class="format-desc" data-i18n="export.docxDesc">منسق بالكامل مع الحواشي السفلية، الأبيات الشعرية، والجداول المنسقة.</div>
-                        <div class="format-features" style="font-size: 11px; color: var(--color-text-muted); margin-top: 6px; line-height: 1.4;">
-                            <div>✓ اتجاه وتنسيق RTL أصلي</div>
-                            <div>✓ وضع انسيابي أو تطابق تام 1:1</div>
-                            <div>✓ دمج الفقرات العابرة للصفحات</div>
+                        <div class="format-features">
+                            <div data-i18n="export.docxFeat1">اتجاه وتنسيق RTL أصلي</div>
+                            <div data-i18n="export.docxFeat2">وضع انسيابي أو تطابق تام 1:1</div>
+                            <div data-i18n="export.docxFeat3">دمج الفقرات العابرة للصفحات</div>
                         </div>
-                        <div class="format-size-estimate" data-format="docx" style="font-size: 11px; font-weight: 700; color: var(--color-primary); margin-top: 6px;">الحجم التقديري: ~...</div>
+                        <div class="format-size-estimate" data-format="docx" data-i18n="export.estimatePending">الحجم التقديري: ~...</div>
                     </div>
                 </div>
 
                 <!-- TXT -->
-                <div class="format-select-card" data-value="txt">
-                    <input type="checkbox" name="exp-format" value="txt" style="display:none;">
+                <div class="format-select-card" data-value="txt" tabindex="0" role="button">
+                    <input type="checkbox" name="exp-format" value="txt" class="format-hidden-checkbox">
                     <div class="format-icon" data-icon="edit"></div>
                     <div class="format-info">
                         <div class="format-title" data-i18n="export.txtTitle">نص عادي (.txt)</div>
                         <div class="format-desc" data-i18n="export.txtDesc">نص تسلسلي نقي ومباشر مع فواصل الصفحات القياسية.</div>
-                        <div class="format-features" style="font-size: 11px; color: var(--color-text-muted); margin-top: 6px; line-height: 1.4;">
-                            <div>✓ نص خام خالٍ من التنسيقات</div>
-                            <div>✓ فواصل صفحات قياسية (---)</div>
-                            <div>✓ فواصل مخصصة لأعمدة الجداول</div>
+                        <div class="format-features">
+                            <div data-i18n="export.txtFeat1">نص خام خالٍ من التنسيقات</div>
+                            <div data-i18n="export.txtFeat2">فواصل صفحات قياسية (---)</div>
+                            <div data-i18n="export.txtFeat3">فواصل مخصصة لأعمدة الجداول</div>
                         </div>
-                        <div class="format-size-estimate" data-format="txt" style="font-size: 11px; font-weight: 700; color: var(--color-primary); margin-top: 6px;">الحجم التقديري: ~...</div>
+                        <div class="format-size-estimate" data-format="txt" data-i18n="export.estimatePending">الحجم التقديري: ~...</div>
                     </div>
                 </div>
 
                 <!-- JSON -->
-                <div class="format-select-card" data-value="json">
-                    <input type="checkbox" name="exp-format" value="json" style="display:none;">
+                <div class="format-select-card" data-value="json" tabindex="0" role="button">
+                    <input type="checkbox" name="exp-format" value="json" class="format-hidden-checkbox">
                     <div class="format-icon" data-icon="settings"></div>
                     <div class="format-info">
                         <div class="format-title" data-i18n="export.jsonTitle">بيانات خام (.json)</div>
                         <div class="format-desc" data-i18n="export.jsonDesc">بيانات مهيكلة كاملة للكتل والإحداثيات لتدريب النماذج والبحث.</div>
-                        <div class="format-features" style="font-size: 11px; color: var(--color-text-muted); margin-top: 6px; line-height: 1.4;">
-                            <div>✓ إحداثيات الكتل الدقيقة (BBox)</div>
-                            <div>✓ تصنيف الكتل والخصائص الكاملة</div>
-                            <div>✓ متوافق مع معالجة البيانات ونماذج AI</div>
+                        <div class="format-features">
+                            <div data-i18n="export.jsonFeat1">إحداثيات الكتل الدقيقة (BBox)</div>
+                            <div data-i18n="export.jsonFeat2">تصنيف الكتل والخصائص الكاملة</div>
+                            <div data-i18n="export.jsonFeat3">متوافق مع معالجة البيانات ونماذج AI</div>
                         </div>
-                        <div class="format-size-estimate" data-format="json" style="font-size: 11px; font-weight: 700; color: var(--color-primary); margin-top: 6px;">الحجم التقديري: ~...</div>
+                        <div class="format-size-estimate" data-format="json" data-i18n="export.estimatePending">الحجم التقديري: ~...</div>
                     </div>
                 </div>
 
                 <!-- HTML -->
-                <div class="format-select-card" data-value="html">
-                    <input type="checkbox" name="exp-format" value="html" style="display:none;">
-                    <div class="format-icon" data-icon="lan"></div>
+                <div class="format-select-card" data-value="html" tabindex="0" role="button">
+                    <input type="checkbox" name="exp-format" value="html" class="format-hidden-checkbox">
+                    <div class="format-icon" data-icon="html"></div>
                     <div class="format-info">
                         <div class="format-title" data-i18n="export.htmlTitle">صفحة ويب (.html)</div>
                         <div class="format-desc" data-i18n="export.htmlDesc">صفحة ويب مستقلة منسقة مع دعم خطوط الويب العربية الحديثة.</div>
-                        <div class="format-features" style="font-size: 11px; color: var(--color-text-muted); margin-top: 6px; line-height: 1.4;">
-                            <div>✓ مستند ويب ذاتي التنسيق مستقل</div>
-                            <div>✓ دعم خطوط ويب أميري والقاهرة</div>
-                            <div>✓ جاهز للنشر والمشاركة عبر المتصفح</div>
+                        <div class="format-features">
+                            <div data-i18n="export.htmlFeat1">مستند ويب ذاتي التنسيق مستقل</div>
+                            <div data-i18n="export.htmlFeat2">دعم خطوط ويب أميري والقاهرة</div>
+                            <div data-i18n="export.htmlFeat3">جاهز للنشر والمشاركة عبر المتصفح</div>
                         </div>
-                        <div class="format-size-estimate" data-format="html" style="font-size: 11px; font-weight: 700; color: var(--color-primary); margin-top: 6px;">الحجم التقديري: ~...</div>
+                        <div class="format-size-estimate" data-format="html" data-i18n="export.estimatePending">الحجم التقديري: ~...</div>
                     </div>
                 </div>
 
                 <!-- PDF (F-2) -->
-                <div class="format-select-card" data-value="pdf">
-                    <input type="checkbox" name="exp-format" value="pdf" style="display:none;">
+                <div class="format-select-card" data-value="pdf" tabindex="0" role="button">
+                    <input type="checkbox" name="exp-format" value="pdf" class="format-hidden-checkbox">
                     <div class="format-icon" data-icon="pdf"></div>
                     <div class="format-info">
                         <div class="format-title" data-i18n="export.pdfTitle">ملف PDF معاد بناؤه (.pdf)</div>
                         <div class="format-desc" data-i18n="export.pdfDesc">مستند PDF قابل للبحث والنسخ بالتشكيل والاتجاه العربي الصحيح.</div>
-                        <div class="format-features" style="font-size: 11px; color: var(--color-text-muted); margin-top: 6px; line-height: 1.4;">
-                            <div>✓ دمج خطوط عربية TrueType سليمة</div>
-                            <div>✓ قابل للبحث والاقتباس بدون علامات استفهام</div>
-                            <div>✓ وضع انسيابي أو طبقة نصوص مطابقة</div>
+                        <div class="format-features">
+                            <div data-i18n="export.pdfFeat1">دمج خطوط عربية TrueType سليمة</div>
+                            <div data-i18n="export.pdfFeat2">قابل للبحث والاقتباس بدون علامات استفهام</div>
+                            <div data-i18n="export.pdfFeat3">وضع انسيابي أو طبقة نصوص مطابقة</div>
                         </div>
-                        <div class="format-size-estimate" data-format="pdf" style="font-size: 11px; font-weight: 700; color: var(--color-primary); margin-top: 6px;">الحجم التقديري: ~...</div>
+                        <div class="format-size-estimate" data-format="pdf" data-i18n="export.estimatePending">الحجم التقديري: ~...</div>
                     </div>
                 </div>
 
                 <!-- EPUB3 -->
-                <div class="format-select-card" data-value="epub3">
-                    <input type="checkbox" name="exp-format" value="epub3" style="display:none;">
+                <div class="format-select-card" data-value="epub3" tabindex="0" role="button">
+                    <input type="checkbox" name="exp-format" value="epub3" class="format-hidden-checkbox">
                     <div class="format-icon" data-icon="book"></div>
                     <div class="format-info">
                         <div class="format-title" data-i18n="export.epubTitle">كتاب إلكتروني (.epub)</div>
                         <div class="format-desc" data-i18n="export.epubDesc">متوافق مع المكتبة الشاملة وتطبيقات قارئات الكتب العربية.</div>
-                        <div class="format-features" style="font-size: 11px; color: var(--color-text-muted); margin-top: 6px; line-height: 1.4;">
-                            <div>✓ متوافق مع معايير EPUB3 العربية</div>
-                            <div>✓ تصفح سلس على الهواتف والأجهزة اللوحية</div>
-                            <div>✓ فهرس فصول مدمج وتنسيق تلقائي للشعر</div>
+                        <div class="format-features">
+                            <div data-i18n="export.epubFeat1">متوافق مع معايير EPUB3 العربية</div>
+                            <div data-i18n="export.epubFeat2">تصفح سلس على الهواتف والأجهزة اللوحية</div>
+                            <div data-i18n="export.epubFeat3">فهرس فصول مدمج وتنسيق تلقائي للشعر</div>
                         </div>
-                        <div class="format-size-estimate" data-format="epub3" style="font-size: 11px; font-weight: 700; color: var(--color-primary); margin-top: 6px;">الحجم التقديري: ~...</div>
+                        <div class="format-size-estimate" data-format="epub3" data-i18n="export.estimatePending">الحجم التقديري: ~...</div>
                     </div>
                 </div>
             </div>
 
             <!-- Format specific options -->
-            <div id="opts-docx" class="format-specific-options" style="margin-bottom: 14px; padding: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);">
-                <div style="font-weight: 700; font-size: 13px; margin-bottom: 8px; color: var(--color-text);" data-i18n="export.docxLayoutLabel">نمط تخطيط Word (DOCX Layout Mode):</div>
-                <div style="display: flex; gap: 20px; align-items: center; font-size: 13px;">
-                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <div id="opts-docx" class="format-specific-options export-opts-panel">
+                <div class="export-opts-title" data-i18n="export.docxLayoutLabel">نمط تخطيط Word (DOCX Layout Mode):</div>
+                <div class="export-opts-radios">
+                    <label class="export-opts-radio-label">
                         <input type="radio" name="exp-docx-layout" value="flowing" checked>
                         <span data-i18n="export.docxFlowing">مستند انسيابي قابل للتعديل (Flowing Document)</span>
                     </label>
-                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; color: #2980b9;">
+                    <label class="export-opts-radio-label export-opts-radio-accent">
                         <input type="radio" name="exp-docx-layout" value="exact">
                         <span data-i18n="export.docxExact">تطابق بصري تام 1:1 (Exact Positioned Frames)</span>
                     </label>
                 </div>
-                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 10px; font-size: 12.5px; color: var(--color-text);">
-                    <input type="checkbox" id="exp-merge-paragraphs" checked style="accent-color: var(--color-primary);">
-                    <span>دمج الفقرات المستمرة عبر فواصل الصفحات (Cross-Page Paragraph Merge)</span>
+                <label class="export-merge-check">
+                    <input type="checkbox" id="exp-merge-paragraphs" checked>
+                    <span data-i18n="export.mergeParagraphs">دمج الفقرات المستمرة عبر فواصل الصفحات (Cross-Page Paragraph Merge)</span>
                 </label>
-                <p style="font-size: 11px; color: var(--color-text-secondary); margin: 6px 0 0 0;" data-i18n="export.docxExactHint">
+                <p class="export-opts-hint" data-i18n="export.docxExactHint">
                     النمط التام يطابق أبعاد ومواقع فقرات ملف PDF بدقة المليمتر عبر إطارات ثابتة دون أي ترحيل للأسطر.
                 </p>
             </div>
 
-            <div id="opts-pdf" class="format-specific-options hidden" style="margin-bottom: 14px; padding: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);">
-                <div style="font-weight: 700; font-size: 13px; margin-bottom: 8px; color: var(--color-text);">خيارات تصدير PDF المعاد بناؤه:</div>
-                <div style="display: flex; gap: 20px; align-items: center; font-size: 13px;">
-                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <div id="opts-pdf" class="format-specific-options export-opts-panel hidden">
+                <div class="export-opts-title" data-i18n="export.pdfOptionsTitle">خيارات تصدير PDF المعاد بناؤه:</div>
+                <div class="export-opts-radios">
+                    <label class="export-opts-radio-label">
                         <input type="radio" name="exp-pdf-mode" value="flowing" checked>
-                        <span>مستند نصي منسق (Flowing Searchable PDF)</span>
+                        <span data-i18n="export.pdfFlowing">مستند نصي منسق (Flowing Searchable PDF)</span>
                     </label>
-                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                    <label class="export-opts-radio-label">
                         <input type="radio" name="exp-pdf-mode" value="exact">
-                        <span>طبقة نصوص فوق الأصل (Exact Overlay PDF)</span>
+                        <span data-i18n="export.pdfExact">طبقة نصوص فوق الأصل (Exact Overlay PDF)</span>
                     </label>
                 </div>
             </div>
 
             <div id="opts-txt" class="format-specific-options hidden">
-                <div style="font-weight: 700; font-size: 13px; margin-bottom: 8px; color: var(--color-text);" data-i18n="export.txtSettings">إعدادات ملفات الـ TXT:</div>
-                <div style="display: flex; gap: 10px; align-items: center; font-size: 13px;">
+                <div class="export-opts-title" data-i18n="export.txtSettings">إعدادات ملفات الـ TXT:</div>
+                <div class="export-txt-row">
                     <label data-i18n="export.tableSeparator">الفاصل بين أعمدة الجداول:</label>
-                    <select id="exp-table-sep" style="padding: 6px 10px; border-radius: 4px; border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text);">
+                    <select id="exp-table-sep" class="export-txt-select">
                         <option value="&#9;" data-i18n="export.tab">Tab (مسافة جدولة)</option>
                         <option value=" | " data-i18n="export.pipe">| (خط عمودي)</option>
                         <option value=", " data-i18n="export.comma">فاصلة (,)</option>
@@ -195,34 +195,34 @@
             </div>
 
             <div id="opts-epub" class="format-specific-options hidden">
-                <div style="font-weight: 700; font-size: 13px; margin-bottom: 4px; color: var(--color-text);" data-i18n="export.epubSettings">إعدادات HTML & EPUB3:</div>
-                <p style="font-size: 12px; color: var(--color-warning); margin: 0;" data-i18n="export.epubHint">يتم توليد بنية الكتاب مع فهرس الفصول وتنسيق شطري الشعر التلقائي.</p>
+                <div class="export-opts-title" data-i18n="export.epubSettings">إعدادات HTML &amp; EPUB3:</div>
+                <p class="export-epub-hint" data-i18n="export.epubHint">يتم توليد بنية الكتاب مع فهرس الفصول وتنسيق شطري الشعر التلقائي.</p>
             </div>
         </div>
 
         <!-- Live Export Progress & Cancel (UI-E2) -->
         <div id="export-progress-container" class="export-progress-panel hidden">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h3 style="margin:0; font-size:15px; color:var(--color-text);">جاري تصدير الملفات...</h3>
-                <button type="button" id="btn-cancel-export" class="btn-secondary" style="padding: 4px 10px; font-size: 12px; color: var(--color-danger); border-color: var(--color-danger);">إلغاء التصدير</button>
+            <div class="export-progress-header">
+                <h3 class="export-progress-heading" data-i18n="export.progressTitle">جاري تصدير الملفات...</h3>
+                <button type="button" id="btn-cancel-export" class="btn-secondary export-cancel-btn" data-i18n="export.cancelBtn">إلغاء التصدير</button>
             </div>
             <div class="export-progress-bar-wrap">
                 <div id="export-progress-fill" class="export-progress-fill"></div>
             </div>
-            <div id="export-progress-status" class="export-progress-status-text">جاري معالجة الصفحات...</div>
+            <div id="export-progress-status" class="export-progress-status-text" data-i18n="export.progressProcessing">جاري معالجة الصفحات...</div>
         </div>
 
-        <div style="text-align: end; margin-top: 24px;">
-            <button id="execute-export-btn" class="btn-success" style="padding: 12px 32px; font-size: 15px;" data-i18n="export.execute">تصدير الملفات المحددة الآن</button>
+        <div class="export-execute-row">
+            <button type="button" id="execute-export-btn" class="btn-primary export-execute-btn" data-icon="export" data-i18n="export.execute">تصدير الملفات المحددة الآن</button>
         </div>
 
         <!-- Recent Exports History Card (UI-E4) -->
-        <div id="recent-exports-card" class="export-card" style="margin-top: 24px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <h3 style="margin: 0; font-size: 15px;" data-icon-label="order">سجل عمليات التصدير السابقة (Export History)</h3>
-                <button type="button" id="clear-export-history-btn" class="btn-secondary" style="font-size: 11px; padding: 3px 8px;">مسح السجل</button>
+        <div id="recent-exports-card" class="export-card export-history-card">
+            <div class="export-history-header">
+                <h3 class="export-history-heading" data-icon-label="order" data-i18n="export.historyTitle">سجل عمليات التصدير السابقة (Export History)</h3>
+                <button type="button" id="clear-export-history-btn" class="btn-secondary export-clear-history-btn" data-i18n="export.clearHistory">مسح السجل</button>
             </div>
-            <div id="recent-exports-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+            <div id="recent-exports-list" class="recent-exports-list"></div>
         </div>
     </main>
 
@@ -241,9 +241,18 @@
     <script src="js/components/command-palette.js"></script>
     <script src="js/components/sidebar.js"></script>
     <script src="js/pages/settings.js"></script>
+    <script src="js/pages/ui-shared.js"></script>
+    <script src="js/pages/project-creator.js"></script>
     <script src="js/apply-icons.js"></script>
     <script>
         let currentProject = null;
+
+        function t(key, fallback) {
+            if (!window.AppI18n) return fallback || key;
+            const res = window.AppI18n.t(key);
+            return res === key ? (fallback || key) : res;
+        }
+
         async function initExportPage() {
             const params = new URLSearchParams(window.location.search);
             const projectId = params.get('id');
@@ -255,40 +264,49 @@
                         : await window.pywebview.api.load_project(projectId);
                     if (titleEl) {
                         titleEl.removeAttribute('data-i18n');
-                        titleEl.textContent = currentProject?.metadata?.title || (window.AppI18n ? window.AppI18n.t('export.untitled') : 'مشروع');
+                        titleEl.textContent = currentProject?.metadata?.title || t('export.untitled', 'مشروع');
                     }
                     const expTo = document.getElementById('exp-to');
                     if (expTo && currentProject?.pages) expTo.value = currentProject.pages.length;
                 } catch (e) {
                     if (titleEl) {
                         titleEl.removeAttribute('data-i18n');
-                        titleEl.textContent = window.AppI18n ? window.AppI18n.t('export.untitled') : 'مشروع';
+                        titleEl.textContent = t('export.untitled', 'مشروع');
                     }
                 }
             } else {
                 if (titleEl) {
                     titleEl.removeAttribute('data-i18n');
-                    titleEl.textContent = window.AppI18n ? window.AppI18n.t('export.untitled') : 'مشروع تجريبي';
+                    titleEl.textContent = t('export.untitled', 'مشروع');
                 }
             }
             document.getElementById('back-btn')?.addEventListener('click', () => window.history.back());
-            
+
             document.querySelectorAll('input[name="exp-pages"]').forEach(radio => {
                 radio.addEventListener('change', (e) => {
                     const el = document.getElementById('exp-range-inputs');
                     if (el) el.classList.toggle('hidden', e.target.value !== 'range');
+                    updateSizeEstimates();
                 });
             });
 
-            // Card toggle
+            function toggleFormatCard(card) {
+                const cb = card.querySelector('input[type="checkbox"]');
+                if (cb) {
+                    cb.checked = !cb.checked;
+                    card.classList.toggle('selected', cb.checked);
+                }
+                updateFormatOptionsVisibility();
+            }
+
+            // Card toggle (click & keyboard)
             document.querySelectorAll('.format-select-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    const cb = card.querySelector('input[type="checkbox"]');
-                    if (cb) {
-                        cb.checked = !cb.checked;
-                        card.classList.toggle('selected', cb.checked);
+                card.addEventListener('click', () => toggleFormatCard(card));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleFormatCard(card);
                     }
-                    updateFormatOptionsVisibility();
                 });
             });
 
@@ -326,10 +344,13 @@
                     epub3: (count * 32 / 1024).toFixed(1) + ' MB'
                 };
 
+                const prefix = t('export.estimateLabel', 'الحجم التقديري');
+                const pageUnit = t('export.pageUnitShort', 'ص');
+
                 document.querySelectorAll('.format-size-estimate').forEach(el => {
                     const fmt = el.dataset.format;
                     if (fmt && estimates[fmt]) {
-                        el.textContent = `الحجم التقديري: ~${estimates[fmt]} · ${count} ص`;
+                        el.innerHTML = `${prefix}: <bdi dir="ltr">~${estimates[fmt]}</bdi> · <bdi dir="ltr">${count}</bdi> ${pageUnit}`;
                     }
                 });
             }
@@ -348,7 +369,7 @@
                     list.unshift({
                         formats: formats.join(', ').toUpperCase(),
                         pages: pageCount,
-                        time: new Date().toLocaleString('ar-EG'),
+                        time: new Date().toLocaleString(window.AppI18n?.getLanguage() === 'en' ? 'en-US' : 'ar-EG'),
                         status: status
                     });
                     if (list.length > 10) list.pop();
@@ -362,23 +383,43 @@
                 if (!listEl) return;
                 const history = getExportHistory();
                 if (history.length === 0) {
-                    listEl.innerHTML = '<div style="font-size: 13px; color: var(--color-text-muted); text-align: center; padding: 14px;">لا توجد عمليات تصدير سابقة لهذا المشروع</div>';
+                    listEl.innerHTML = `<div class="export-empty-history">${t('export.emptyHistory', 'لا توجد عمليات تصدير سابقة لهذا المشروع')}</div>`;
                     return;
                 }
                 listEl.innerHTML = '';
+                const pageWord = t('export.pageUnit', 'صفحة');
+                const okLabel = t('export.statusDone', 'اكتمل بنجاح');
+                const failLabel = t('export.statusFailed', 'فشل');
+
                 history.forEach(item => {
                     const row = document.createElement('div');
-                    row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:var(--color-bg); border-radius:var(--radius-md); border:1px solid var(--color-border); font-size:12.5px;';
-                    row.innerHTML = `
-                        <div style="display:flex; align-items:center; gap:8px;">
-                            <span style="font-weight:700; color:var(--color-primary);">${item.formats}</span>
-                            <span style="color:var(--color-text-muted);">· ${item.pages} صفحة</span>
-                            <span style="color:var(--color-text-muted); font-size:11px;">(${item.time})</span>
-                        </div>
-                        <span class="status-badge ${item.status === 'success' ? 'completed' : 'pending'}" style="font-size:11px; padding:2px 8px;">
-                            ${item.status === 'success' ? '✓ اكتمل بنجاح' : 'فشل'}
-                        </span>
-                    `;
+                    row.className = 'recent-export-item';
+
+                    const meta = document.createElement('div');
+                    meta.className = 'export-history-meta';
+
+                    const fmtSpan = document.createElement('span');
+                    fmtSpan.className = 'export-history-formats';
+                    fmtSpan.innerHTML = `<bdi dir="ltr">${item.formats}</bdi>`;
+
+                    const pagesSpan = document.createElement('span');
+                    pagesSpan.className = 'export-history-pages';
+                    pagesSpan.innerHTML = `· <bdi dir="ltr">${item.pages}</bdi> ${pageWord}`;
+
+                    const timeSpan = document.createElement('span');
+                    timeSpan.className = 'export-history-time';
+                    timeSpan.innerHTML = `(<bdi dir="ltr">${item.time}</bdi>)`;
+
+                    meta.appendChild(fmtSpan);
+                    meta.appendChild(pagesSpan);
+                    meta.appendChild(timeSpan);
+
+                    const badge = document.createElement('span');
+                    badge.className = `status-badge export-history-badge ${item.status === 'success' ? 'completed' : 'pending'}`;
+                    badge.textContent = item.status === 'success' ? okLabel : failLabel;
+
+                    row.appendChild(meta);
+                    row.appendChild(badge);
                     listEl.appendChild(row);
                 });
             }
@@ -391,6 +432,10 @@
 
             document.getElementById('exp-from')?.addEventListener('input', updateSizeEstimates);
             document.getElementById('exp-to')?.addEventListener('input', updateSizeEstimates);
+            window.addEventListener('languageChanged', () => {
+                updateSizeEstimates();
+                renderRecentExports();
+            });
 
             updateSizeEstimates();
             renderRecentExports();
@@ -401,7 +446,7 @@
                 const progContainer = document.getElementById('export-progress-container');
                 const progStatus = document.getElementById('export-progress-status');
                 const btn = document.getElementById('execute-export-btn');
-                if (progStatus) progStatus.textContent = 'تم إلغاء التصدير من قبل المستخدم.';
+                if (progStatus) progStatus.textContent = t('export.cancelled', 'تم إلغاء التصدير من قبل المستخدم.');
                 if (btn) btn.disabled = false;
                 setTimeout(() => { if (progContainer) progContainer.classList.add('hidden'); }, 1500);
             });
@@ -409,7 +454,10 @@
             document.getElementById('execute-export-btn')?.addEventListener('click', async () => {
                 exportAborted = false;
                 const formats = Array.from(document.querySelectorAll('input[name="exp-format"]:checked')).map(el => el.value);
-                if (formats.length === 0) { alert(window.AppI18n ? window.AppI18n.t('export.none') : 'يرجى اختيار صيغة واحدة على الأقل'); return; }
+                if (formats.length === 0) {
+                    window.AestheticDialog?.alert(t('export.none', 'يرجى اختيار صيغة واحدة على الأقل'));
+                    return;
+                }
                 const pagesMode = document.querySelector('input[name="exp-pages"]:checked')?.value || 'all';
                 let indices = Array.from({length: (currentProject?.pages?.length || 1)}, (_, i) => i);
                 if (pagesMode === 'range' && currentProject?.pages) {
@@ -421,13 +469,13 @@
                 const progContainer = document.getElementById('export-progress-container');
                 const progFill = document.getElementById('export-progress-fill');
                 const progStatus = document.getElementById('export-progress-status');
-                
+
                 btn.disabled = true;
-                btn.textContent = window.AppI18n ? window.AppI18n.t('export.exporting') : '⏳ جاري التصدير...';
+                btn.textContent = t('export.exporting', 'جاري التصدير...');
                 if (progContainer) {
                     progContainer.classList.remove('hidden');
                     if (progFill) progFill.style.width = '35%';
-                    if (progStatus) progStatus.textContent = 'جاري تجميع وتجهيز بيانات المستند...';
+                    if (progStatus) progStatus.textContent = t('export.preparing', 'جاري تجميع وتجهيز بيانات المستند...');
                 }
 
                 try {
@@ -444,7 +492,7 @@
                     const res = window.AppApi && typeof window.AppApi.exportProject === 'function'
                         ? await window.AppApi.exportProject(currentProject.id, formats, indices, options)
                         : await window.pywebview.api.export_project(currentProject.id, formats, indices, options);
-                    
+
                     if (exportAborted) return;
                     if (res === null) {
                         if (progContainer) progContainer.classList.add('hidden');
@@ -452,20 +500,21 @@
                     }
                     if (progFill) progFill.style.width = '100%';
                     if (res && res.ok) {
-                        if (progStatus) progStatus.textContent = '✓ اكتمل التصدير بنجاح!';
+                        if (progStatus) progStatus.textContent = t('export.statusDone', 'اكتمل التصدير بنجاح!');
                         addExportHistoryEntry(formats, indices.length, 'success');
-                        if (window.showNotif) window.showNotif(window.AppI18n ? window.AppI18n.t('export.success') : 'تم التصدير بنجاح!', 'success');
-                        else alert(window.AppI18n ? window.AppI18n.t('export.success') : 'تم التصدير بنجاح!');
+                        if (window.showNotif) window.showNotif(t('export.success', 'تم التصدير بنجاح!'), 'success');
+                        else window.AestheticDialog?.alert(t('export.success', 'تم التصدير بنجاح!'));
                     } else {
                         addExportHistoryEntry(formats, indices.length, 'failed');
-                        alert((window.AppI18n ? window.AppI18n.t('export.failed') : 'فشل التصدير:') + ' ' + (res?.error || ''));
+                        window.AestheticDialog?.alert(`${t('export.failed', 'فشل التصدير:')} ${res?.error || ''}`);
                     }
                 } catch (e) {
                     addExportHistoryEntry(formats, indices.length, 'failed');
-                    alert((window.AppI18n ? window.AppI18n.t('export.error') : 'خطأ أثناء التصدير: ') + e);
+                    window.AestheticDialog?.alert(`${t('export.error', 'خطأ أثناء التصدير:')} ${e}`);
                 } finally {
                     btn.disabled = false;
-                    btn.textContent = window.AppI18n ? window.AppI18n.t('export.execute') : 'تصدير الملفات المحددة الآن ➔';
+                    const iconHtml = window.AppIcons ? window.AppIcons.get('export') : '';
+                    btn.innerHTML = `${iconHtml}<span>${t('export.execute', 'تصدير الملفات المحددة الآن')}</span>`;
                     setTimeout(() => { if (progContainer) progContainer.classList.add('hidden'); }, 3000);
                 }
             });

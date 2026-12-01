@@ -34,6 +34,16 @@
       }
     }
 
+    setHasImage(hasImg) {
+      if (this.wrapper) {
+        this.wrapper.classList.toggle('has-image', Boolean(hasImg));
+      }
+      const emptyEl = document.getElementById('canvas-empty-overlay');
+      if (emptyEl) {
+        emptyEl.classList.toggle('hidden', Boolean(hasImg));
+      }
+    }
+
     clear() {
       if (this.canvas && this.canvas.width && this.canvas.height) {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);

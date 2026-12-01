@@ -16,20 +16,20 @@
         <div id="project-search-bar" class="project-search-drawer hidden">
             <div class="search-drawer-inner">
                 <div class="search-input-group">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" id="proj-search-input" placeholder="بحث في صفحات المشروع (Ctrl+F)..." dir="auto">
-                    <input type="text" id="proj-replace-input" placeholder="استبدال بـ..." dir="auto">
+                    <span class="search-icon" data-icon="search"></span>
+                    <input type="text" id="proj-search-input" data-i18n-placeholder="review.searchPlaceholder" placeholder="بحث في صفحات المشروع (Ctrl+F)..." dir="auto">
+                    <input type="text" id="proj-replace-input" data-i18n-placeholder="review.replacePlaceholder" placeholder="استبدال بـ..." dir="auto">
                 </div>
                 <div class="search-actions-group">
-                    <label class="search-checkbox-label" style="display:flex; align-items:center; gap:4px; cursor:pointer;">
+                    <label class="search-checkbox-label">
                         <input type="checkbox" id="search-opt-regex">
                         <span>Regex</span>
                     </label>
-                    <button id="btn-do-search" class="btn-secondary" style="padding: 4px 10px; font-size: 12px;">بحث</button>
-                    <button id="btn-do-replace" class="btn-secondary" style="padding: 4px 10px; font-size: 12px;">استبدال</button>
-                    <button id="btn-do-replace-all" class="btn-primary" style="padding: 4px 10px; font-size: 12px;">استبدال الكل</button>
+                    <button type="button" id="btn-do-search" class="btn-secondary search-action-btn" data-i18n="review.searchAction">بحث</button>
+                    <button type="button" id="btn-do-replace" class="btn-secondary search-action-btn" data-i18n="review.replaceAction">استبدال</button>
+                    <button type="button" id="btn-do-replace-all" class="btn-primary search-action-btn" data-i18n="review.replaceAllAction">استبدال الكل</button>
                     <span id="search-results-count" class="search-count-label"></span>
-                    <button id="btn-close-search" class="btn-icon" style="width: 24px; height: 24px; font-size: 14px;">✕</button>
+                    <button type="button" id="btn-close-search" class="btn-icon search-close-btn" data-icon="close"></button>
                 </div>
             </div>
         </div>
@@ -38,14 +38,14 @@
             <!-- Band 1: Navigation & Page Status -->
             <div class="toolbar toolbar-nav-band">
                 <div class="page-nav">
-                    <button id="prev-page" class="nav-btn" data-i18n-title="review.previous" title="السابق">‹</button>
+                    <button type="button" id="prev-page" class="nav-btn" data-icon="prev" data-i18n-title="review.previous" title="السابق"></button>
                     <span class="page-indicator">
                         <span data-i18n="review.bookPage">صفحة الكتاب:</span> <strong id="logical-page-display">1</strong>
                         &nbsp;|&nbsp; PDF:
                         <input type="number" id="current-page-num" value="1">
                         <span data-i18n="review.of">من</span> <span id="total-pages">1</span>
                     </span>
-                    <button id="next-page" class="nav-btn" data-i18n-title="review.next" title="التالي">›</button>
+                    <button type="button" id="next-page" class="nav-btn" data-icon="next" data-i18n-title="review.next" title="التالي"></button>
                 </div>
 
                 <div id="toolbar-thumb-wrapper" data-i18n-title="review.thumb" title="معاينة الصفحة — انقر للتكبير">
@@ -58,74 +58,80 @@
                 </div>
 
                 <!-- Unsaved Changes Status Pill (UI-R2) -->
-                <div id="save-status-pill" class="save-status-pill saved" title="حالة الحفظ">
+                <div id="save-status-pill" class="save-status-pill saved" data-i18n-title="review.saveStatusTitle" title="حالة الحفظ">
                     <span class="save-status-dot">●</span>
-                    <span id="save-status-text">تم الحفظ</span>
+                    <span id="save-status-text" data-i18n="review.savedPill">تم الحفظ</span>
                 </div>
 
-                <div style="margin-inline-start: auto; display: flex; align-items: center; gap: 8px;">
+                <div class="toolbar-end-cluster">
                     <div class="page-nav" data-i18n-title="review.fontZoom" title="تكبير/تصغير حجم خط عرض الكتل النصية">
-                        <button id="block-font-decrease" class="nav-btn" style="font-size:12px;" data-i18n-title="review.fontDown" title="تصغير حجم عرض النص">A-</button>
+                        <button type="button" id="block-font-decrease" class="nav-btn review-font-btn" data-i18n-title="review.fontDown" title="تصغير حجم عرض النص">A-</button>
                         <span class="page-indicator" id="block-font-value">100%</span>
-                        <button id="block-font-increase" class="nav-btn" style="font-size:12px;" data-i18n-title="review.fontUp" title="تكبير حجم عرض النص">A+</button>
+                        <button type="button" id="block-font-increase" class="nav-btn review-font-btn" data-i18n-title="review.fontUp" title="تكبير حجم عرض النص">A+</button>
                     </div>
 
-                    <button id="btn-toggle-theme" class="btn-icon theme-toggle-btn" data-i18n-title="nav.themeToggle" title="الوضع الليلي / النهاري" data-icon="moon"></button>
+                    <button type="button" id="btn-toggle-theme" class="btn-icon theme-toggle-btn" data-i18n-title="nav.themeToggle" title="الوضع الليلي / النهاري" data-icon="moon"></button>
                 </div>
             </div>
 
             <!-- Band 2: Editing, Tools & Verification -->
             <div class="toolbar toolbar-action-band">
-                <div style="display: flex; align-items: center; gap: 6px;">
-                    <button id="undo-btn" class="btn-icon" data-i18n-title="review.undo" title="تراجع" data-icon="undo">
-                        <span id="undo-depth-badge" class="history-badge hidden" style="font-size: 10px; font-weight: 700; margin-inline-start: 2px; background: var(--color-bg-muted); padding: 1px 4px; border-radius: var(--radius-full);"></span>
+                <div class="toolbar-cluster">
+                    <button type="button" id="undo-btn" class="btn-icon" data-i18n-title="review.undo" title="تراجع" data-icon="undo">
+                        <span id="undo-depth-badge" class="history-badge hidden"></span>
                     </button>
-                    <button id="redo-btn" class="btn-icon" data-i18n-title="review.redo" title="إعادة" data-icon="redo">
-                        <span id="redo-depth-badge" class="history-badge hidden" style="font-size: 10px; font-weight: 700; margin-inline-start: 2px; background: var(--color-bg-muted); padding: 1px 4px; border-radius: var(--radius-full);"></span>
+                    <button type="button" id="redo-btn" class="btn-icon" data-i18n-title="review.redo" title="إعادة" data-icon="redo">
+                        <span id="redo-depth-badge" class="history-badge hidden"></span>
                     </button>
-                    <button id="save-page" class="btn-primary" style="padding: 5px 12px; font-size: 13px; font-weight: 700;" data-i18n-title="review.save" title="حفظ التعديلات (Ctrl+S)" data-icon="save">حفظ (Ctrl+S)</button>
+                    <button type="button" id="save-page" class="btn-primary review-save-btn" data-i18n-title="review.save" title="حفظ التعديلات (Ctrl+S)" data-icon="save" data-i18n="review.saveShort">حفظ (Ctrl+S)</button>
                 </div>
 
                 <div class="toolbar-sep"></div>
 
-                <div style="display: flex; align-items: center; gap: 6px;">
-                    <button id="btn-open-search" class="btn-secondary" title="البحث والاستبدال (Ctrl+F)" data-icon="search">بحث واستبدال</button>
-                    <button id="text-preview-btn" class="btn-secondary" title="عرض النص الكامل لجميع الصفحات" data-icon="preview" data-i18n="review.text">عرض النص</button>
-                    <button id="dashboard-btn" class="btn-secondary" title="عرض لوحة تقدّم المراجعة والإحصائيات" data-icon="dashboard" data-i18n="review.dashboard">لوحة</button>
-                    <button id="integrity-audit-btn" class="btn-secondary" title="فحص سلامة النص والتطابق اللغوي التام" data-icon="verify" data-i18n="review.integrityAudit">سلامة النص</button>
+                <div class="toolbar-cluster">
+                    <button type="button" id="btn-open-search" class="btn-secondary" data-i18n-title="review.searchBtnTitle" title="البحث والاستبدال (Ctrl+F)" data-icon="search" data-i18n="review.searchBtn">بحث واستبدال</button>
+                    <button type="button" id="text-preview-btn" class="btn-secondary" data-i18n-title="review.textPreviewTitle" title="عرض النص الكامل لجميع الصفحات" data-icon="preview" data-i18n="review.text">عرض النص</button>
+                    <button type="button" id="dashboard-btn" class="btn-secondary" data-i18n-title="review.dashboardTitle" title="عرض لوحة تقدّم المراجعة والإحصائيات" data-icon="dashboard" data-i18n="review.dashboard">لوحة</button>
+                    <button type="button" id="integrity-audit-btn" class="btn-secondary" data-i18n-title="review.integrityAuditTitle" title="فحص سلامة النص والتطابق اللغوي التام" data-icon="verify" data-i18n="review.integrityAudit">سلامة النص</button>
                 </div>
 
                 <div class="toolbar-sep"></div>
 
-                <div class="page-nav" style="position: relative;">
-                    <button id="track-settings-btn" class="btn-secondary" data-i18n-title="review.trackingTitle" title="إعدادات التتبع" data-icon="search" data-i18n="review.tracking">التتبع</button>
-                    <div id="track-settings-menu" class="hidden" style="position: absolute; top: 100%; inset-inline-end: 0; background: var(--color-surface-elevated); border: 1px solid var(--color-border-strong); padding: 12px; border-radius: var(--radius-md); z-index: 9999; box-shadow: var(--shadow-xl); width: max-content; display: flex; flex-direction: column; gap: 8px; color: var(--color-text);">
-                        <label style="cursor: pointer;"><input type="checkbox" id="cfg-track-cells" checked> <span data-i18n="review.trackCells">تتبع خلايا الجداول</span></label>
-                        <label style="cursor: pointer;"><input type="checkbox" id="cfg-track-words"> <span data-i18n="review.trackWords">تتبع الكلمات</span></label>
-                        <label style="cursor: pointer;"><input type="checkbox" id="cfg-track-lines"> <span data-i18n="review.trackLines">تتبع الأسطر (عند فشل الكلمات)</span></label>
-                        <label style="cursor: pointer;"><input type="checkbox" id="cfg-track-block"> <span data-i18n="review.trackBlock">تتبع الكتلة (الأساس)</span></label>
+                <div class="page-nav track-settings-wrap">
+                    <button type="button" id="track-settings-btn" class="btn-secondary" data-i18n-title="review.trackingTitle" title="إعدادات التتبع" data-icon="search" data-i18n="review.tracking">التتبع</button>
+                    <div id="track-settings-menu" class="track-settings-menu hidden">
+                        <label><input type="checkbox" id="cfg-track-cells" checked> <span data-i18n="review.trackCells">تتبع خلايا الجداول</span></label>
+                        <label><input type="checkbox" id="cfg-track-words"> <span data-i18n="review.trackWords">تتبع الكلمات</span></label>
+                        <label><input type="checkbox" id="cfg-track-lines"> <span data-i18n="review.trackLines">تتبع الأسطر (عند فشل الكلمات)</span></label>
+                        <label><input type="checkbox" id="cfg-track-block"> <span data-i18n="review.trackBlock">تتبع الكتلة (الأساس)</span></label>
                     </div>
                 </div>
 
-                <button id="btn-cheat-sheet" class="btn-secondary" style="font-weight: bold; font-size: 13px; padding: 4px 10px;" title="دليل اختصارات لوحة المفاتيح (?)">؟ الاختصارات</button>
-                <button id="toggle-filmstrip-btn" class="btn-secondary" style="margin-inline-start: auto; padding: 4px 10px; font-size: 12px;" title="تبديل شريط المصغرات"><span>المصغرات</span></button>
+                <div class="toolbar-end-cluster">
+                    <button type="button" id="btn-cheat-sheet" class="btn-secondary review-cheat-btn" data-icon="keyboard" data-i18n-title="review.shortcutsTitle" title="دليل اختصارات لوحة المفاتيح (?)">
+                        <span data-i18n="review.shortcutsBtn">الاختصارات</span>
+                    </button>
+                    <button type="button" id="toggle-filmstrip-btn" class="btn-secondary review-filmstrip-btn" data-i18n-title="review.thumbnailsTitle" title="تبديل شريط المصغرات">
+                        <span data-i18n="review.thumbnailsBtn">المصغرات</span>
+                    </button>
+                </div>
             </div>
         </div>
 
         <div class="editor-container">
             <div id="text-editor">
-                <div id="sticky-toolbar"> </div>
-                
+                <div id="sticky-toolbar"></div>
+
                 <div id="editor-panels-container">
                     <div id="crop-section" class="resizable-panel">
                         <div class="panel-resize-handle" id="crop-resize-handle"></div>
-                        <div id="crop-header-bar" style="display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); font-size: 12px; color: var(--color-text-secondary); min-height: 32px;">
-                            <div id="crop-block-info" style="font-weight: 600; display: flex; align-items: center; gap: 6px;">
-                                <span id="crop-block-label" style="font-size: 11.5px;">اختر كتلة لعرضها</span>
+                        <div id="crop-header-bar">
+                            <div id="crop-block-info">
+                                <span id="crop-block-label" data-i18n="review.cropSelectBlock">اختر كتلة لعرضها</span>
                             </div>
-                            <div id="crop-block-nav" style="display: flex; gap: 4px; align-items: center;">
-                                <button id="crop-prev-block" class="nav-btn" style="width: 22px; height: 22px; font-size: 12px; padding: 0; line-height: 1;" title="الكتلة السابقة">‹</button>
-                                <button id="crop-next-block" class="nav-btn" style="width: 22px; height: 22px; font-size: 12px; padding: 0; line-height: 1;" title="الكتلة التالية">›</button>
+                            <div id="crop-block-nav">
+                                <button type="button" id="crop-prev-block" class="nav-btn crop-nav-btn" data-icon="prev" data-i18n-title="review.prevBlock" title="الكتلة السابقة"></button>
+                                <button type="button" id="crop-next-block" class="nav-btn crop-nav-btn" data-icon="next" data-i18n-title="review.nextBlock" title="الكتلة التالية"></button>
                             </div>
                         </div>
                         <div id="crop-viewport">
@@ -135,9 +141,9 @@
                             </div>
                         </div>
                         <div id="crop-controls">
-                            <button id="crop-zoom-out" data-i18n-title="review.cropOut" title="تصغير الاقتطاع">－</button>
-                            <button id="crop-zoom-reset" data-i18n-title="review.cropReset" title="إعادة ضبط التكبير">⤾</button>
-                            <button id="crop-zoom-in" data-i18n-title="review.cropIn" title="تكبير الاقتطاع">＋</button>
+                            <button type="button" id="crop-zoom-out" data-i18n-title="review.cropOut" title="تصغير الاقتطاع">－</button>
+                            <button type="button" id="crop-zoom-reset" data-i18n-title="review.cropReset" title="إعادة ضبط التكبير">⤾</button>
+                            <button type="button" id="crop-zoom-in" data-i18n-title="review.cropIn" title="تكبير الاقتطاع">＋</button>
                         </div>
                     </div>
 
@@ -164,7 +170,7 @@
     <div id="fullpage-overlay" class="hidden">
         <div id="fullpage-header">
             <span data-i18n="review.fullPage">عرض الصفحة كاملة — انقر على أي مربع للانتقال إليه</span>
-            <button id="close-fullpage-btn" data-i18n="review.close" data-i18n="review.close" data-i18n="review.close">✕ إغلاق</button>
+            <button type="button" id="close-fullpage-btn" data-icon="close" data-i18n="review.close">إغلاق</button>
         </div>
         <div id="fullpage-body">
             <div id="fullpage-wrapper">
@@ -179,190 +185,188 @@
         <div id="category-picker-list"></div>
     </div>
 
-    <div id="text-preview-overlay" class="hidden" style="position:fixed;inset:0;z-index:2000;background:var(--color-bg);display:flex;flex-direction:column;color:var(--color-text);">
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--color-sidebar);color:white;flex-shrink:0;flex-wrap:wrap;gap:8px;">
-            <span style="font-weight:700;" data-i18n="review.fullText">معاينة النص الكامل — قابل للتحرير</span>
-            <div style="display:flex;gap:14px;align-items:center;">
-                <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;">
+    <div id="text-preview-overlay" class="text-preview-overlay hidden">
+        <div class="text-preview-header">
+            <span class="text-preview-title" data-i18n="review.fullText">معاينة النص الكامل — قابل للتحرير</span>
+            <div class="text-preview-actions">
+                <label class="text-preview-raw-label">
                     <input type="checkbox" id="text-preview-raw-toggle">
                     <span data-i18n="review.rawText">عرض النص الخام</span>
                 </label>
-                <button id="text-preview-save" class="btn-success" style="font-size:13px;" data-i18n="review.saveChanges">حفظ التعديلات</button>
-                <button id="text-preview-close" style="background:var(--color-danger);color:white;border:none;padding:7px 14px;border-radius:var(--radius-sm);cursor:pointer;" data-i18n="review.close">✕ إغلاق</button>
+                <button type="button" id="text-preview-save" class="btn-primary text-preview-save-btn" data-icon="save" data-i18n="review.saveChanges">حفظ التعديلات</button>
+                <button type="button" id="text-preview-close" class="overlay-danger-close-btn" data-icon="close" data-i18n="review.close">إغلاق</button>
             </div>
         </div>
-       <div id="text-preview-toolbar" style="display:flex;gap:5px;padding:7px 10px;border-bottom:1px solid var(--color-border);background:var(--color-surface);flex-shrink:0;flex-wrap:wrap;"></div>
-        <div id="text-preview-body" contenteditable="true" dir="rtl"
-             style="flex:1;overflow-y:auto;padding:40px;font-family:var(--font-doc);font-size:18px;line-height:2;outline:none;background:var(--color-surface);color:var(--color-text);"></div>
+        <div id="text-preview-toolbar" class="text-preview-toolbar"></div>
+        <div id="text-preview-body" class="text-preview-body" contenteditable="true" dir="rtl"></div>
     </div>
 
     <div id="ocr-range-modal" class="modal hidden">
         <div class="modal-overlay"></div>
         <div class="modal-box">
-            <div class="modal-header"><h3 data-i18n="review.ocrLoad">تحميل صفحة OCR</h3><button class="modal-close" id="ocr-range-close">✕</button></div>
+            <div class="modal-header"><h3 data-i18n="review.ocrLoad">تحميل صفحة OCR</h3><button type="button" class="modal-close" id="ocr-range-close">✕</button></div>
             <div class="modal-body">
                 <div class="form-group">
                     <label data-i18n="review.jsonFile">ملف JSON</label>
-                    <button id="ocr-range-pick-file" class="btn-secondary" data-i18n="review.chooseJson">اختر ملف JSON</button>
+                    <button type="button" id="ocr-range-pick-file" class="btn-secondary" data-i18n="review.chooseJson">اختر ملف JSON</button>
                     <div id="ocr-range-path" class="path-display" data-i18n="review.noFile">لم يُختر ملف</div>
                 </div>
                 <div class="form-group">
                     <label data-i18n="review.applyTo">تطبيق على</label>
-                    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <div class="ocr-range-radios">
                         <label class="radio-item"><input type="radio" name="ocr-range-mode" value="current" checked> <span data-i18n="review.currentPageOnly">الصفحة الحالية فقط</span></label>
                         <label class="radio-item"><input type="radio" name="ocr-range-mode" value="range"> <span data-i18n="review.pageRange">نطاق صفحات</span></label>
                     </div>
                 </div>
-                <div id="ocr-range-inputs" class="hidden" style="display:flex;gap:8px;align-items:center;margin-top:8px;background:var(--color-bg);padding:10px;border-radius:var(--radius-md);">
-                    <span data-i18n="review.from">من</span> <input type="number" id="ocr-range-from" value="1" min="1" style="width:70px;padding:5px 8px;border:1px solid var(--color-border-strong);border-radius:4px;background:var(--color-surface);color:var(--color-text);">
-                    <span data-i18n="review.to">إلى</span> <input type="number" id="ocr-range-to" value="1" min="1" style="width:70px;padding:5px 8px;border:1px solid var(--color-border-strong);border-radius:4px;background:var(--color-surface);color:var(--color-text);">
-                    <span style="font-size:12px;color:var(--color-text-muted);" data-i18n="review.pdfNumbers">(أرقام PDF)</span>
+                <div id="ocr-range-inputs" class="ocr-range-inputs hidden">
+                    <span data-i18n="review.from">من</span> <input type="number" id="ocr-range-from" class="ocr-range-num" value="1" min="1">
+                    <span data-i18n="review.to">إلى</span> <input type="number" id="ocr-range-to" class="ocr-range-num" value="1" min="1">
+                    <span class="ocr-range-hint" data-i18n="review.pdfNumbers">(أرقام PDF)</span>
                 </div>
-                <div class="form-actions" style="margin-top:16px;">
-                    <button id="ocr-range-confirm" class="btn-success" data-i18n="review.apply">تطبيق</button>
+                <div class="form-actions ocr-range-actions">
+                    <button type="button" id="ocr-range-confirm" class="btn-primary" data-i18n="review.apply">تطبيق</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="dashboard-overlay" class="hidden" style="position:fixed;inset:0;z-index:2000;background:var(--color-bg);overflow-y:auto;color:var(--color-text);">
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:var(--color-sidebar);color:white;position:sticky;top:0;z-index:10;">
-            <span style="font-weight:700;font-size:16px;" data-icon-label="dashboard" data-i18n="review.projectProgress">لوحة تقدم المشروع</span>
-            <button id="dashboard-close" style="background:var(--color-danger);color:white;border:none;padding:7px 14px;border-radius:var(--radius-sm);cursor:pointer;" data-i18n="review.close">✕ إغلاق</button>
+    <div id="dashboard-overlay" class="dashboard-overlay hidden">
+        <div class="dashboard-overlay-header">
+            <span class="dashboard-overlay-title" data-icon-label="dashboard" data-i18n="review.projectProgress">لوحة تقدم المشروع</span>
+            <button type="button" id="dashboard-close" class="overlay-danger-close-btn" data-icon="close" data-i18n="review.close">إغلاق</button>
         </div>
-        <div id="dashboard-body" style="padding:24px;max-width:900px;margin:0 auto;"></div>
+        <div id="dashboard-body" class="dashboard-overlay-body"></div>
     </div>
 
-    <div id="notif-tray" style="position:fixed;bottom:18px;left:18px;z-index:4000;display:flex;flex-direction:column-reverse;gap:8px;"></div>
-    <div id="custom-context-menu" class="hidden" style="position: absolute; z-index: 5000; background: var(--color-surface-elevated); border: 1px solid var(--color-border-strong); box-shadow: var(--shadow-xl); border-radius: var(--radius-md); padding: 5px 0; min-width: 160px; overflow: hidden; color: var(--color-text);">
-        <div id="ctx-search-quran" style="padding: 10px 14px; cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: background 0.15s;" data-icon-label="quran">
+    <div id="notif-tray" class="review-notif-tray"></div>
+    <div id="custom-context-menu" class="custom-context-menu-box hidden">
+        <div id="ctx-search-quran" class="ctx-search-quran-item" data-icon-label="quran">
             <span data-i18n="quran.contextSearch">بحث في القرآن الكريم</span>
         </div>
     </div>
 
-    <div id="quran-modal" class="modal hidden" style="z-index: 4500;">
+    <div id="quran-modal" class="modal quran-modal hidden">
         <div class="modal-overlay" id="quran-overlay"></div>
-        <div class="modal-box" style="width: 700px; max-width: 95vw; display: flex; flex-direction: column; max-height: 85vh;">
+        <div class="modal-box quran-modal-box">
             <div class="modal-header">
                 <h3 data-i18n="quran.title">إدراج آية قرآنية</h3>
-                <button class="modal-close" id="quran-close">✕</button>
+                <button type="button" class="modal-close" id="quran-close">✕</button>
             </div>
-            <div class="modal-body" style="overflow-y: auto; flex: 1; padding: 20px;">
-                <div style="display: flex; gap: 10px; border-bottom: 2px solid var(--color-border); margin-bottom: 16px;">
-                    <button class="quran-tab-btn active" data-tab="quran-tab-text" data-i18n="quran.textSearch">البحث بالنص</button>
-                    <button class="quran-tab-btn" data-tab="quran-tab-manual" data-i18n="quran.manual">تحديد السورة والآية</button>
+            <div class="modal-body quran-modal-body">
+                <div class="quran-tabs-bar">
+                    <button type="button" class="quran-tab-btn active" data-tab="quran-tab-text" data-i18n="quran.textSearch">البحث بالنص</button>
+                    <button type="button" class="quran-tab-btn" data-tab="quran-tab-manual" data-i18n="quran.manual">تحديد السورة والآية</button>
                 </div>
                 <div id="quran-tab-text" class="quran-tab-content">
-                    <div style="display: flex; gap: 10px; margin-bottom: 16px;">
-                        <input type="text" id="quran-search-input" data-i18n-placeholder="quran.searchPlaceholder" placeholder="اكتب كلمة أو جملة للبحث..." style="flex: 1; padding: 10px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); font-size: 15px; background: var(--color-surface); color: var(--color-text);">
-                        <button id="quran-search-btn" class="btn-primary" data-i18n="quran.search">بحث</button>
+                    <div class="quran-search-row">
+                        <input type="text" id="quran-search-input" class="quran-search-input" data-i18n-placeholder="quran.searchPlaceholder" placeholder="اكتب كلمة أو جملة للبحث...">
+                        <button type="button" id="quran-search-btn" class="btn-primary" data-i18n="quran.search">بحث</button>
                     </div>
                 </div>
                 <div id="quran-tab-manual" class="quran-tab-content hidden">
-                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-bottom: 16px; background: var(--color-bg); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+                    <div class="quran-manual-grid">
                         <div>
-                            <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 6px;" data-i18n="quran.surah">السورة</label>
-                            <select id="quran-surah-select" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text);"></select>
+                            <label class="quran-field-label" data-i18n="quran.surah">السورة</label>
+                            <select id="quran-surah-select" class="quran-field-control"></select>
                         </div>
                         <div>
-                            <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 6px;" data-i18n="quran.fromAyah">من آية</label>
-                            <input type="number" id="quran-ayah-from" min="1" value="1" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text);">
+                            <label class="quran-field-label" data-i18n="quran.fromAyah">من آية</label>
+                            <input type="number" id="quran-ayah-from" class="quran-field-control" min="1" value="1">
                         </div>
                         <div>
-                            <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 6px;" data-i18n="quran.toAyah">إلى آية</label>
-                            <input type="number" id="quran-ayah-to" min="1" value="1" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text);">
+                            <label class="quran-field-label" data-i18n="quran.toAyah">إلى آية</label>
+                            <input type="number" id="quran-ayah-to" class="quran-field-control" min="1" value="1">
                         </div>
-                        <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; margin-top: 8px;">
-                            <button id="quran-fetch-manual-btn" class="btn-secondary" data-i18n="quran.browse">استعراض</button>
+                        <div class="quran-browse-row">
+                            <button type="button" id="quran-fetch-manual-btn" class="btn-secondary" data-i18n="quran.browse">استعراض</button>
                         </div>
                     </div>
                 </div>
-                <div class="quran-table-wrapper" style="margin-bottom: 16px;">
-                    <table class="dashboard-table" style="margin-top: 0; border: none;">
+                <div class="quran-table-wrapper quran-table-wrap">
+                    <table class="dashboard-table quran-table-inner">
                         <thead>
                             <tr>
-                                <th style="width: 50px; text-align: center;"><input type="checkbox" id="quran-select-all"></th>
-                                <th style="width: 110px;" data-i18n="quran.surahAyah">السورة (الآية)</th>
+                                <th class="quran-th-check"><input type="checkbox" id="quran-select-all"></th>
+                                <th class="quran-th-surah" data-i18n="quran.surahAyah">السورة (الآية)</th>
                                 <th data-i18n="quran.text">النص القرآني</th>
                             </tr>
                         </thead>
                         <tbody id="quran-results-tbody">
-                            <tr><td colspan="3" style="text-align: center; color: var(--color-text-muted); padding: 20px;" data-i18n="quran.emptyInitial">لا توجد نتائج حالياً. ابحث لإظهار الآيات.</td></tr>
+                            <tr><td colspan="3" class="quran-empty-cell" data-i18n="quran.emptyInitial">لا توجد نتائج حالياً. ابحث لإظهار الآيات.</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; background: var(--color-primary-light); padding: 12px 16px; border-radius: var(--radius-md); border: 1px solid var(--color-primary-border);">
-                    <label class="option-item" style="font-weight: bold; color: var(--color-text);">
+                <div class="quran-footer-bar">
+                    <label class="option-item quran-citation-label">
                         <input type="checkbox" id="quran-add-citation" checked>
                         <span class="option-check"></span>
                         <span data-i18n="quran.citationExample">إضافة التخريج (مثال: [الفاتحة :5])</span>
                     </label>
-                    <button id="quran-insert-confirm" class="btn-success" disabled data-i18n="quran.insertSelection">إدراج التحديد</button>
+                    <button type="button" id="quran-insert-confirm" class="btn-primary" disabled data-i18n="quran.insertSelection">إدراج التحديد</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Core -->
     <!-- Integrity Audit Modal -->
-    <div id="integrity-audit-modal" class="modal-overlay hidden" style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 10000;">
-        <div class="modal-container" style="background: var(--color-surface); border-radius: var(--radius-lg); width: 90%; max-width: 620px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-xl); border: 1px solid var(--color-border-strong);">
-            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--color-border);">
-                <h3 style="margin: 0; font-size: 15px; font-weight: 700; color: var(--color-text);" data-i18n="review.integrityModalTitle">فحص سلامة النص والتطابق اللغوي (Integrity Audit)</h3>
-                <button class="modal-close" id="integrity-audit-close" style="background: none; border: none; font-size: 18px; cursor: pointer; color: var(--color-text-muted);">✕</button>
+    <div id="integrity-audit-modal" class="modal-overlay integrity-modal-overlay hidden">
+        <div class="modal-container integrity-modal-box">
+            <div class="modal-header integrity-modal-header">
+                <h3 class="integrity-modal-title" data-i18n="review.integrityModalTitle">فحص سلامة النص والتطابق اللغوي (Integrity Audit)</h3>
+                <button type="button" class="modal-close integrity-modal-close" id="integrity-audit-close">✕</button>
             </div>
-            <div class="modal-body" style="padding: 16px 20px; overflow-y: auto; flex: 1;">
-                <div style="display: flex; gap: 14px; margin-bottom: 12px; align-items: center; flex-wrap: wrap;">
-                    <span style="font-size: 13px; font-weight: 600; color: var(--color-text);" data-i18n="review.auditScope">نطاق الفحص:</span>
-                    <label class="radio-item" style="font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 4px;">
+            <div class="modal-body integrity-modal-body">
+                <div class="audit-scope-row">
+                    <span class="audit-scope-label" data-i18n="review.auditScope">نطاق الفحص:</span>
+                    <label class="radio-item audit-scope-item">
                         <input type="radio" name="audit-scope" value="current" checked>
                         <span data-i18n="review.auditScopeCurrent">الصفحة الحالية فقط</span>
                     </label>
-                    <label class="radio-item" style="font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 4px;">
+                    <label class="radio-item audit-scope-item">
                         <input type="radio" name="audit-scope" value="all">
                         <span data-i18n="review.auditScopeAll">كامل المشروع</span>
                     </label>
                 </div>
-                <div style="display: flex; gap: 16px; margin-bottom: 16px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--color-text-secondary); background: var(--color-bg); padding: 8px 12px; border-radius: var(--radius-md);">
-                    <label style="cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                <div class="audit-options-row">
+                    <label class="audit-option-check">
                         <input type="checkbox" id="audit-opt-kashida" checked>
                         <span data-i18n="review.auditIgnoreKashida">تجاهل الكشيدة / التطويل (ـ)</span>
                     </label>
-                    <label style="cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                    <label class="audit-option-check">
                         <input type="checkbox" id="audit-opt-strict-tashkeel" checked>
                         <span data-i18n="review.auditStrictTashkeel">تدقيق التشكيل والحركات بدقة</span>
                     </label>
-                    <button id="btn-run-audit" class="btn-primary" style="margin-inline-start: auto; padding: 6px 14px; font-size: 13px;">
-                        <span data-i18n="review.auditStart">بدء الفحص ➔</span>
+                    <button type="button" id="btn-run-audit" class="btn-primary audit-run-btn" data-icon="play">
+                        <span data-i18n="review.auditStart">بدء الفحص</span>
                     </button>
                 </div>
-                
-                <div id="audit-loading" class="hidden" style="text-align: center; padding: 24px; color: var(--color-text-muted);">
-                    <div style="font-size: 24px; margin-bottom: 8px;">⏳</div>
-                    <div>جاري تدقيق النصوص وحساب البصمات التشفيرية وجذور شجرة ميركل...</div>
+
+                <div id="audit-loading" class="audit-loading-box hidden">
+                    <div class="audit-loading-icon" data-icon="clock"></div>
+                    <div data-i18n="review.auditRunning">جاري تدقيق النصوص وحساب البصمات التشفيرية وجذور شجرة ميركل...</div>
                 </div>
 
                 <div id="audit-results" class="hidden">
-                    <div id="audit-score-card" style="padding: 16px; border-radius: var(--radius-md); margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                    <div id="audit-score-card" class="audit-score-card">
                         <div>
-                            <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 2px;">نسبة التطابق التام:</div>
-                            <div id="audit-match-pct" style="font-size: 28px; font-weight: 800;">100%</div>
+                            <div class="audit-score-label" data-i18n="review.auditMatchPct">نسبة التطابق التام:</div>
+                            <div id="audit-match-pct" class="audit-match-pct">100%</div>
                         </div>
-                        <div id="audit-match-badge" style="font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 20px;"></div>
+                        <div id="audit-match-badge" class="audit-match-badge"></div>
                     </div>
 
-                    <div style="font-size: 11px; color: var(--color-text-muted); margin-bottom: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: var(--color-bg); padding: 12px; border-radius: var(--radius-md);">
-                        <div><strong>بصمة PDF الأصلية (SHA-256):</strong><br><code id="audit-src-hash" style="font-size: 10px; word-break: break-all; color: var(--color-primary);"></code></div>
-                        <div><strong>بصمة نص المراجعة (SHA-256):</strong><br><code id="audit-tgt-hash" style="font-size: 10px; word-break: break-all; color: var(--color-primary);"></code></div>
-                        <div><strong>جذر شجرة ميركل الأصلي (Merkle Root):</strong><br><code id="audit-src-merkle" style="font-size: 10px; word-break: break-all; color: var(--color-primary);"></code></div>
-                        <div><strong>جذر ميركل لنص المراجعة (Merkle Root):</strong><br><code id="audit-tgt-merkle" style="font-size: 10px; word-break: break-all; color: var(--color-primary);"></code></div>
+                    <div class="audit-hashes-grid">
+                        <div><strong data-i18n="review.auditSrcHash">بصمة PDF الأصلية (SHA-256):</strong><br><code id="audit-src-hash" class="audit-hash-code"></code></div>
+                        <div><strong data-i18n="review.auditTgtHash">بصمة نص المراجعة (SHA-256):</strong><br><code id="audit-tgt-hash" class="audit-hash-code"></code></div>
+                        <div><strong data-i18n="review.auditSrcMerkle">جذر شجرة ميركل الأصلي (Merkle Root):</strong><br><code id="audit-src-merkle" class="audit-hash-code"></code></div>
+                        <div><strong data-i18n="review.auditTgtMerkle">جذر ميركل لنص المراجعة (Merkle Root):</strong><br><code id="audit-tgt-merkle" class="audit-hash-code"></code></div>
                     </div>
 
                     <div id="audit-discrepancies-section" class="hidden">
-                        <div style="font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--color-danger);">
-                            الفروقات المكتشفة (<span id="audit-disc-count">0</span>):
+                        <div class="audit-disc-title">
+                            <span data-i18n="review.auditDiscrepancies">الفروقات المكتشفة</span> (<span id="audit-disc-count">0</span>):
                         </div>
-                        <div id="audit-discrepancies-list" style="max-height: 160px; overflow-y: auto; font-size: 12px; display: flex; flex-direction: column; gap: 6px;"></div>
+                        <div id="audit-discrepancies-list" class="audit-disc-list"></div>
                     </div>
                 </div>
             </div>
@@ -370,44 +374,45 @@
     </div>
 
     <!-- Keyboard Shortcut Cheat Sheet Modal (UI-R9) -->
-    <div id="shortcuts-cheat-modal" class="modal hidden" style="z-index: 5500;">
+    <div id="shortcuts-cheat-modal" class="modal shortcuts-modal hidden">
         <div class="modal-overlay" id="shortcuts-cheat-overlay"></div>
-        <div class="modal-box" style="max-width: 650px; max-height: 85vh; overflow-y: auto;">
+        <div class="modal-box shortcuts-modal-box">
             <div class="modal-header">
-                <h3 style="display:flex; align-items:center; gap:8px;">
-                    <span>⌨️</span> <span>دليل اختصارات لوحة المفاتيح</span>
+                <h3 class="shortcuts-modal-title">
+                    <span data-icon="keyboard"></span>
+                    <span data-i18n="review.cheatSheetTitle">دليل اختصارات لوحة المفاتيح</span>
                 </h3>
-                <button class="modal-close" id="shortcuts-cheat-close">✕</button>
+                <button type="button" class="modal-close" id="shortcuts-cheat-close">✕</button>
             </div>
-            <div class="modal-body" style="padding: 16px 20px;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="modal-body shortcuts-modal-body">
+                <div class="shortcuts-grid">
                     <div>
-                        <h4 style="color:var(--color-primary); font-size:13px; margin-bottom:8px; border-bottom:1px solid var(--color-border); padding-bottom:4px;">التنقل والصفحات</h4>
-                        <div class="cheat-item"><kbd>PageUp</kbd> / <kbd>PageDown</kbd> <span>الصفحة السابقة / التالية</span></div>
-                        <div class="cheat-item"><kbd>Alt + ←</kbd> / <kbd>→</kbd> <span>الخطو بين الصفحات</span></div>
-                        <div class="cheat-item"><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> <span>الكتلة التالية / السابقة</span></div>
-                        <div class="cheat-item"><kbd>Ctrl + F</kbd> <span>البحث والاستبدال في المشروع</span></div>
+                        <h4 class="shortcuts-col-title" data-i18n="review.cheatNav">التنقل والصفحات</h4>
+                        <div class="cheat-item"><kbd>PageUp</kbd> / <kbd>PageDown</kbd> <span data-i18n="review.cheatPrevNextPage">الصفحة السابقة / التالية</span></div>
+                        <div class="cheat-item"><kbd>Alt + ←</kbd> / <kbd>→</kbd> <span data-i18n="review.cheatStepPages">الخطو بين الصفحات</span></div>
+                        <div class="cheat-item"><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> <span data-i18n="review.cheatNextPrevBlock">الكتلة التالية / السابقة</span></div>
+                        <div class="cheat-item"><kbd>Ctrl + F</kbd> <span data-i18n="review.cheatSearch">البحث والاستبدال في المشروع</span></div>
                     </div>
                     <div>
-                        <h4 style="color:var(--color-primary); font-size:13px; margin-bottom:8px; border-bottom:1px solid var(--color-border); padding-bottom:4px;">التحرير والحفظ</h4>
-                        <div class="cheat-item"><kbd>Ctrl + S</kbd> <span>حفظ الصفحة الحالية</span></div>
-                        <div class="cheat-item"><kbd>Ctrl + Z</kbd> <span>تراجع عن التعديل</span></div>
-                        <div class="cheat-item"><kbd>Ctrl + Y</kbd> <span>إعادة التعديل</span></div>
-                        <div class="cheat-item"><kbd>Del</kbd> <span>حذف الكتلة المحددة</span></div>
+                        <h4 class="shortcuts-col-title" data-i18n="review.cheatEdit">التحرير والحفظ</h4>
+                        <div class="cheat-item"><kbd>Ctrl + S</kbd> <span data-i18n="review.cheatSave">حفظ الصفحة الحالية</span></div>
+                        <div class="cheat-item"><kbd>Ctrl + Z</kbd> <span data-i18n="review.cheatUndo">تراجع عن التعديل</span></div>
+                        <div class="cheat-item"><kbd>Ctrl + Y</kbd> <span data-i18n="review.cheatRedo">إعادة التعديل</span></div>
+                        <div class="cheat-item"><kbd>Del</kbd> <span data-i18n="review.cheatDelBlock">حذف الكتلة المحددة</span></div>
                     </div>
                     <div>
-                        <h4 style="color:var(--color-primary); font-size:13px; margin-bottom:8px; border-bottom:1px solid var(--color-border); padding-bottom:4px;">تنسيق النصوص</h4>
-                        <div class="cheat-item"><kbd>Ctrl + B</kbd> <span>خط عريض (Bold)</span></div>
-                        <div class="cheat-item"><kbd>Ctrl + I</kbd> <span>خط مائل (Italic)</span></div>
-                        <div class="cheat-item"><kbd>Ctrl + U</kbd> <span>تسطير (Underline)</span></div>
-                        <div class="cheat-item"><kbd>Space</kbd> <span>تبديل حالة التدقيق (مُراجع)</span></div>
+                        <h4 class="shortcuts-col-title" data-i18n="review.cheatFormat">تنسيق النصوص</h4>
+                        <div class="cheat-item"><kbd>Ctrl + B</kbd> <span data-i18n="review.cheatBold">خط عريض (Bold)</span></div>
+                        <div class="cheat-item"><kbd>Ctrl + I</kbd> <span data-i18n="review.cheatItalic">خط مائل (Italic)</span></div>
+                        <div class="cheat-item"><kbd>Ctrl + U</kbd> <span data-i18n="review.cheatUnderline">تسطير (Underline)</span></div>
+                        <div class="cheat-item"><kbd>Space</kbd> <span data-i18n="review.cheatToggleReview">تبديل حالة التدقيق (مُراجع)</span></div>
                     </div>
                     <div>
-                        <h4 style="color:var(--color-primary); font-size:13px; margin-bottom:8px; border-bottom:1px solid var(--color-border); padding-bottom:4px;">العرض والاقتطاع</h4>
-                        <div class="cheat-item"><kbd>+</kbd> / <kbd>-</kbd> <span>تكبير / تصغير الاقتطاع</span></div>
-                        <div class="cheat-item"><kbd>0</kbd> <span>إعادة ضبط تكبير الاقتطاع</span></div>
-                        <div class="cheat-item"><kbd>Esc</kbd> <span>إلغاء التحديد أو إغلاق النوافذ</span></div>
-                        <div class="cheat-item"><kbd>?</kbd> <span>فتح هذا الدليل</span></div>
+                        <h4 class="shortcuts-col-title" data-i18n="review.cheatView">العرض والاقتطاع</h4>
+                        <div class="cheat-item"><kbd>+</kbd> / <kbd>-</kbd> <span data-i18n="review.cheatZoomCrop">تكبير / تصغير الاقتطاع</span></div>
+                        <div class="cheat-item"><kbd>0</kbd> <span data-i18n="review.cheatResetCrop">إعادة ضبط تكبير الاقتطاع</span></div>
+                        <div class="cheat-item"><kbd>Esc</kbd> <span data-i18n="review.cheatEsc">إلغاء التحديد أو إغلاق النوافذ</span></div>
+                        <div class="cheat-item"><kbd>?</kbd> <span data-i18n="review.cheatHelp">فتح هذا الدليل</span></div>
                     </div>
                 </div>
             </div>
@@ -431,6 +436,7 @@
     <script src="js/components/toolbar.js"></script>
     <script src="js/pages/settings.js"></script>
     <script src="js/pages/ui-shared.js"></script>
+    <script src="js/pages/project-creator.js"></script>
 
     <!-- Tables -->
     <script src="js/components/tables/table-model.js"></script>

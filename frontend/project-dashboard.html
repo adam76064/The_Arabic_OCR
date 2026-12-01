@@ -25,39 +25,39 @@
                 <h1 class="dashboard-title" data-i18n="dash.title">إدارة صفحات المشروع</h1>
                 <p id="dashboard-proj-subtitle" class="dashboard-subtitle" data-i18n="dash.subtitle">استعراض الصفحات واستخراج النصوص والتخطيط</p>
             </div>
-            
+
             <div class="dashboard-actions-group">
-                <button id="dashboard-global-ocr-btn" class="btn-primary" data-icon="ocr" title="بدء التعرف الضوئي (OCR)" data-i18n-title="dash.ocr"><span data-i18n="dash.ocr">OCR</span></button>
-                <button id="dashboard-preprocess-btn" class="btn-secondary" data-icon="preprocess" data-i18n="dash.preprocessing">معالجة أولية</button>
-                <button id="dashboard-settings-btn" class="btn-secondary" data-icon="settings" data-i18n="dash.settings">إعدادات</button>
-                <button id="back-to-review-btn" class="btn-primary" data-icon="edit" data-i18n="dash.review">تدقيق</button>
-                <button id="export-btn" class="btn-secondary" title="تصدير المشروع إلى JSON أو TXT أو DOCX" data-i18n-title="dash.export" data-icon="export" data-i18n="dash.export">تصدير</button>
+                <button type="button" id="dashboard-global-ocr-btn" class="btn-secondary" data-icon="ocr" title="بدء التعرف الضوئي (OCR)" data-i18n-title="dash.ocr"><span data-i18n="dash.ocr">OCR</span></button>
+                <button type="button" id="dashboard-preprocess-btn" class="btn-secondary" data-icon="preprocess" data-i18n="dash.preprocessing">معالجة أولية</button>
+                <button type="button" id="dashboard-settings-btn" class="btn-secondary" data-icon="settings" data-i18n="dash.settings">إعدادات</button>
+                <button type="button" id="back-to-review-btn" class="btn-primary" data-icon="edit" data-i18n="dash.review">تدقيق</button>
+                <button type="button" id="export-btn" class="btn-secondary" title="تصدير المشروع إلى JSON أو TXT أو DOCX" data-i18n-title="dash.export" data-icon="export" data-i18n="dash.export">تصدير</button>
             </div>
         </div>
 
         <!-- Interactive Pipeline Stepper -->
         <div class="pipeline-stepper">
-            <div class="pipeline-step" id="step-preprocess" data-i18n-title="dash.stepPreprocessDesc" title="ضبط استقامة الصفحات، القص، والهوامش">
+            <div class="pipeline-step" id="step-preprocess" tabindex="0" role="button" data-i18n-title="dash.stepPreprocessDesc" title="ضبط استقامة الصفحات، القص، والهوامش">
                 <span class="step-num">1</span>
                 <span data-i18n="dash.stepPreprocess">المعالجة الأولية</span>
             </div>
             <span class="pipeline-arrow"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></span>
-            <div class="pipeline-step" id="step-ocr" data-i18n-title="dash.stepOcrDesc" title="استخراج النصوص">
+            <div class="pipeline-step" id="step-ocr" tabindex="0" role="button" data-i18n-title="dash.stepOcrDesc" title="استخراج النصوص">
                 <span class="step-num">2</span>
                 <span data-i18n="dash.stepOcr">استخراج النصوص</span>
             </div>
             <span class="pipeline-arrow"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></span>
-            <div class="pipeline-step" id="step-layout" data-i18n-title="dash.stepLayoutDesc" title="تعديل الكتل والفقرات والجداول">
+            <div class="pipeline-step" id="step-layout" tabindex="0" role="button" data-i18n-title="dash.stepLayoutDesc" title="تعديل الكتل والفقرات والجداول">
                 <span class="step-num">3</span>
                 <span data-i18n="dash.stepLayout">محرر التخطيط</span>
             </div>
             <span class="pipeline-arrow"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></span>
-            <div class="pipeline-step" id="step-review" data-i18n-title="dash.stepReviewDesc" title="مراجعة وتدقيق وتنسيق النص">
+            <div class="pipeline-step" id="step-review" tabindex="0" role="button" data-i18n-title="dash.stepReviewDesc" title="مراجعة وتدقيق وتنسيق النص">
                 <span class="step-num">4</span>
                 <span data-i18n="dash.stepReview">محرر التدقيق</span>
             </div>
             <span class="pipeline-arrow"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></span>
-            <div class="pipeline-step" id="step-export" data-i18n-title="dash.stepExportDesc" title="تصدير الملفات">
+            <div class="pipeline-step" id="step-export" tabindex="0" role="button" data-i18n-title="dash.stepExportDesc" title="تصدير الملفات">
                 <span class="step-num">5</span>
                 <span data-i18n="dash.stepExport">التصدير النهائي</span>
             </div>
@@ -66,16 +66,17 @@
         <!-- Collaboration Status Bar (Compact & Collapsible - UI-D3) -->
         <div id="dashboard-coop-panel" class="collapsed">
             <div class="coop-status-text">
-                <span data-icon-label="lan" data-i18n="dash.collab">🔗 المشاركة عبر الشبكة المحلية (LAN):</span>
+                <span data-icon-label="lan" data-i18n="dash.collab">المشاركة عبر الشبكة المحلية (LAN):</span>
                 <button type="button" id="dash-lan-status" class="lan-status-badge is-off" data-i18n-title="dash.lanToggleTitle" title="انقر لتفعيل/إيقاف وضع العمل المحلي" data-icon-label="network" data-i18n="dash.lanOff">متوقف [تفعيل]</button>
-                <button type="button" id="dash-lan-toggle-expand" class="btn-icon" style="width:24px;height:24px;font-size:12px;cursor:pointer;" title="عرض/إخفاء التفاصيل">▾</button>
+                <a href="lan.html" class="btn-secondary btn-sm coop-browse-lan-btn" data-icon="lan" data-i18n="dash.browseLan">تصفح مشاريع الشبكة</a>
+                <button type="button" id="dash-lan-toggle-expand" class="btn-icon coop-expand-btn" data-i18n-title="dash.lanToggleExpand" title="عرض/إخفاء التفاصيل">▾</button>
             </div>
             <div id="dash-active-collaborators" class="coop-members-list">
-                <span style="font-style: italic;" data-i18n="dash.noMembers">لا يوجد أعضاء متصلون حالياً</span>
+                <span class="coop-empty-members" data-i18n="dash.noMembers">لا يوجد أعضاء متصلون حالياً</span>
             </div>
         </div>
 
-        <div id="dashboard-stats-container" style="margin-bottom: 20px;">
+        <div id="dashboard-stats-container" class="dash-stats-container">
             <div class="stats-skeleton-row">
                 <div class="stats-skeleton-card"></div>
                 <div class="stats-skeleton-card"></div>
@@ -86,17 +87,17 @@
 
         <!-- Controls Row: View Mode + Select All (UI-D5) -->
         <div class="dashboard-controls-row">
-            <div style="display: flex; align-items: center; gap: 12px;">
-                <label class="dashboard-select-all" id="btn-toggle-select-all" style="cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: var(--radius-full); background: var(--color-surface); border: 1px solid var(--color-border); font-size: 13px; font-weight: 600; color: var(--color-text); transition: background-color var(--trans-fast), border-color var(--trans-fast);">
-                    <input type="checkbox" id="dash-select-all-cb" style="accent-color: var(--color-primary); width: 16px; height: 16px; cursor: pointer;">
+            <div class="dash-select-all-group">
+                <label class="dashboard-select-all dash-select-all-label" id="btn-toggle-select-all">
+                    <input type="checkbox" id="dash-select-all-cb" class="dash-select-all-cb">
                     <span data-i18n="dash.selectAllPages">تحديد جميع الصفحات</span>
                 </label>
             </div>
 
             <!-- View Switcher -->
             <div class="dashboard-view-mode-bar">
-                <button id="view-mode-grid" class="btn-icon active" title="عرض المصغرات الشبكي" data-i18n-title="dash.viewGrid" data-icon="layout"></button>
-                <button id="view-mode-table" class="btn-icon" title="عرض الجدول" data-i18n-title="dash.viewTable" data-icon="order"></button>
+                <button type="button" id="view-mode-grid" class="btn-icon active" title="عرض المصغرات الشبكي" data-i18n-title="dash.viewGrid" data-icon="layout"></button>
+                <button type="button" id="view-mode-table" class="btn-icon" title="عرض الجدول" data-i18n-title="dash.viewTable" data-icon="order"></button>
             </div>
         </div>
 
@@ -105,15 +106,15 @@
 
         <!-- Table Container -->
         <div id="pages-table-wrapper" class="table-wrapper hidden">
-            <table class="dashboard-table" style="margin-top: 0;">
+            <table class="dashboard-table dash-table-zero-margin">
                 <thead>
                     <tr>
-                        <th style="width: 40px;"><input type="checkbox" id="dash-table-header-cb" style="accent-color: var(--color-primary);"></th>
-                        <th style="width: 70px;" data-i18n="dash.page">الصفحة</th>
+                        <th class="dash-th-check"><input type="checkbox" id="dash-table-header-cb" class="dash-select-all-cb"></th>
+                        <th class="dash-th-page" data-i18n="dash.page">الصفحة</th>
                         <th data-i18n="dash.ocr">OCR</th>
                         <th data-i18n="dash.layout">تخطيط</th>
                         <th data-i18n="dash.review">تدقيق</th>
-                        <th style="text-align: end; padding-inline-start: 20px;" data-i18n="dash.actions">الإجراءات</th>
+                        <th class="dash-th-actions" data-i18n="dash.actions">الإجراءات</th>
                     </tr>
                 </thead>
                 <tbody id="pages-table-body"></tbody>
@@ -138,123 +139,124 @@
     <!-- Floating Batch Action Bar -->
     <div id="floating-batch-bar" class="floating-batch-bar">
         <span class="batch-count-badge" id="batch-selected-count">0</span>
-        <span style="font-size: 13px; font-weight: 600; color: var(--color-text);" data-i18n="dash.pagesSelected">صفحة محددة</span>
-        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-            <button id="btn-batch-ocr" class="btn-primary" style="padding: 5px 14px; font-size: 12px;" data-icon="ocr" data-i18n="dash.batchOcr">OCR</button>
-            <button id="btn-batch-preprocess" class="btn-secondary" style="padding: 5px 14px; font-size: 12px;" data-icon="preprocess" data-i18n="dash.batchPreprocess">معالجة أولية</button>
-            <button id="btn-batch-layout" class="btn-secondary" style="padding: 5px 14px; font-size: 12px;" data-icon="layout" data-i18n="dash.batchLayout">تخطيط</button>
-            <button id="btn-batch-export" class="btn-secondary" style="padding: 5px 14px; font-size: 12px;" data-icon="export" data-i18n="dash.batchExport">تصدير المحدد</button>
-            <button id="btn-batch-delete" class="btn-secondary danger" style="padding: 5px 14px; font-size: 12px;" data-icon="trash" data-i18n="dash.batchDelete">حذف المحدد</button>
-            <button id="btn-batch-clear" class="btn-plain" style="font-size: 12px; margin-inline-start: 8px; cursor: pointer;" data-i18n="dash.batchClear">إلغاء التحديد</button>
+        <span class="dash-batch-label" data-i18n="dash.pagesSelected">صفحة محددة</span>
+        <div class="dash-batch-actions">
+            <button type="button" id="btn-batch-ocr" class="btn-primary dash-batch-btn" data-icon="ocr" data-i18n="dash.batchOcr">OCR</button>
+            <button type="button" id="btn-batch-preprocess" class="btn-secondary dash-batch-btn" data-icon="preprocess" data-i18n="dash.batchPreprocess">معالجة أولية</button>
+            <button type="button" id="btn-batch-layout" class="btn-secondary dash-batch-btn" data-icon="layout" data-i18n="dash.batchLayout">تخطيط</button>
+            <button type="button" id="btn-batch-export" class="btn-secondary dash-batch-btn" data-icon="export" data-i18n="dash.batchExport">تصدير المحدد</button>
+            <button type="button" id="btn-batch-delete" class="btn-secondary danger dash-batch-btn" data-icon="trash" data-i18n="dash.batchDelete">حذف المحدد</button>
+            <button type="button" id="btn-batch-clear" class="btn-plain dash-batch-clear" data-i18n="dash.batchClear">إلغاء التحديد</button>
         </div>
     </div>
 
     <div id="paddle-ocr-modal" class="modal hidden">
         <div class="modal-overlay" id="paddle-ocr-overlay"></div>
-        <div class="modal-box" style="width: 500px;">
+        <div class="modal-box ocr-modal-box">
             <div class="modal-header">
                 <h3 data-i18n="dash.ocrSettings">إعدادات Parse Layout / OCR</h3>
-                <button class="modal-close" id="paddle-ocr-close">✕</button>
+                <button type="button" class="modal-close" id="paddle-ocr-close">✕</button>
             </div>
             <div class="modal-body">
-                
+
                 <div class="form-group">
                     <label data-i18n="dash.tool">أداة المعالجة (OCR Tool)</label>
                     <div class="form-section">
-                        <div class="radio-group tool-option" id="tool-digital-container" style="background: rgba(46, 204, 113, 0.08); padding: 10px; border-radius: var(--radius-md); border: 1px solid rgba(46, 204, 113, 0.3); margin-bottom: 12px;">
-                            <label class="radio-item" style="font-size: 15px; font-weight: 700; color: #27ae60; cursor: pointer;">
+                        <div class="radio-group tool-option tool-option-digital" id="tool-digital-container">
+                            <label class="radio-item tool-radio-digital">
                                 <input type="radio" name="ocr-tool" value="digital">
-                                <span data-i18n="ocr.digitalLabel">⚡ استخراج رقمي مباشر (Digital Direct — دقة 100% دون OCR)</span>
+                                <span data-icon="bolt"></span>
+                                <span data-i18n="ocr.digitalLabel">استخراج رقمي مباشر (Digital Direct — دقة 100% دون OCR)</span>
                             </label>
-                            <div class="section-hint" style="margin-inline-start: 24px; margin-top: 4px; font-size: 11px; color: var(--color-text-secondary);" data-i18n="ocr.digitalDesc">
+                            <div class="section-hint tool-sub-hint" data-i18n="ocr.digitalDesc">
                                 مخصص لملفات PDF الرقمية (المصدرة من Word أو InDesign). يستخرج النص الأصلي بدقة تامة وسرعة فائقة دون استهلاك واجهات الذكاء الاصطناعي.
                             </div>
-                            
+
                             <!-- Digital Triage Probe Panel -->
-                            <div id="digital-sub-options" class="hidden" style="margin-top: 10px; margin-inline-start: 24px; padding: 10px 12px; background: var(--color-bg); border-radius: var(--radius-md); border: 1px solid var(--color-border);">
-                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-                                    <span style="font-size: 12px; font-weight: 600; color: var(--color-text);" data-i18n="ocr.probeTitle">فحص الصفحات مسبقاً (Triage Probe):</span>
-                                    <button type="button" id="btn-probe-digital" class="btn-secondary" style="padding: 4px 10px; font-size: 12px;">
-                                        <span data-i18n="ocr.btnProbe">🔍 فحص الصفحات الآن</span>
+                            <div id="digital-sub-options" class="hidden tool-sub-panel">
+                                <div class="tool-probe-header">
+                                    <span class="tool-probe-title" data-i18n="ocr.probeTitle">فحص الصفحات مسبقاً (Triage Probe):</span>
+                                    <button type="button" id="btn-probe-digital" class="btn-secondary tool-probe-btn" data-icon="search">
+                                        <span data-i18n="ocr.btnProbe">فحص الصفحات الآن</span>
                                     </button>
                                 </div>
-                                <div id="digital-probe-result" class="hidden" style="margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--color-text-secondary);">
-                                    <div id="digital-probe-summary" style="font-weight: 600; margin-bottom: 6px;"></div>
-                                    <div id="digital-probe-chips" style="display: flex; gap: 4px; flex-wrap: wrap; max-height: 90px; overflow-y: auto; padding: 4px; background: var(--color-surface); border-radius: 4px; border: 1px solid var(--color-border);"></div>
+                                <div id="digital-probe-result" class="hidden tool-probe-result">
+                                    <div id="digital-probe-summary" class="tool-probe-summary"></div>
+                                    <div id="digital-probe-chips" class="tool-probe-chips"></div>
                                 </div>
                             </div>
                         </div>
 
                         <div class="radio-group tool-option" id="tool-paddle-container">
-                            <label class="radio-item" style="font-size: 15px;">
-                                <input type="radio" name="ocr-tool" value="paddle" checked> 
+                            <label class="radio-item tool-radio-title">
+                                <input type="radio" name="ocr-tool" value="paddle" checked>
                                 PaddleOCR (Online Demo)
                             </label>
-                            <div class="section-hint" id="paddle-limit-hint" style="margin-inline-start: 24px; margin-top: 4px;">
+                            <div class="section-hint tool-sub-hint" id="paddle-limit-hint">
                                 <span data-i18n="dash.paddleFreeLimit">متاح 3 ملفات مجانية يومياً.</span> (<span data-i18n="dash.remaining">المتبقي:</span> <span id="paddle-files-left">3</span>)
                             </div>
                         </div>
 
-                        <div class="radio-group tool-option" style="margin-top: 14px;" id="tool-locro-container">
-                            <label class="radio-item" style="font-size: 15px;">
-                                <input type="radio" name="ocr-tool" value="locro"> 
+                        <div class="radio-group tool-option tool-option-spaced" id="tool-locro-container">
+                            <label class="radio-item tool-radio-title">
+                                <input type="radio" name="ocr-tool" value="locro">
                                 Locro Offline (ScreenAI)
                             </label>
-                            
-                            <div id="locro-sub-options" class="hidden" style="margin-top: 12px; margin-inline-start: 24px; padding: 12px; background: var(--color-bg); border-radius: var(--radius-md); border: 1px solid var(--color-border);">
-                                <div style="font-size: 13px; font-weight: 600; margin-bottom: 8px;"><span data-i18n="dash.scanMode">طريقة المسح (Scan Mode):</span></div>
-                                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+
+                            <div id="locro-sub-options" class="hidden tool-sub-panel">
+                                <div class="tool-sub-heading"><span data-i18n="dash.scanMode">طريقة المسح (Scan Mode):</span></div>
+                                <div class="tool-sub-radios">
                                     <label class="radio-item">
-                                        <input type="radio" name="locro-mode" value="full_page" checked> 
+                                        <input type="radio" name="locro-mode" value="full_page" checked>
                                         <span data-i18n="dash.fullPage">مسح الصفحة كاملة</span>
                                     </label>
                                     <label class="radio-item">
-                                        <input type="radio" name="locro-mode" value="bboxes"> 
+                                        <input type="radio" name="locro-mode" value="bboxes">
                                         <span data-i18n="dash.bboxes">مسح بناءً على الكتل الحالية (BBoxes)</span>
                                     </label>
                                 </div>
-                                <div class="section-hint" style="margin-top: 8px;" id="locro-mode-hint" data-i18n="dash.locroHint">
+                                <div class="section-hint tool-option-spaced" id="locro-mode-hint" data-i18n="dash.locroHint">
                                     أداة محلية تعتمد على تقنية ScreenAI المدمجة مع متصفح كروم. تدعم معالجة النصوص بدقة فائقة مع إمكانية استخراج درجات الثقة (Confidence) للكلمات. سيتم تنزيل المحرك تلقائياً إذا لم يكن متوفراً.
                                 </div>
                             </div>
                         </div>
 
-                        <div class="radio-group tool-option" style="margin-top: 14px;" id="tool-glens-container">
-                            <label class="radio-item" style="font-size: 15px;">
-                                <input type="radio" name="ocr-tool" value="glens"> 
+                        <div class="radio-group tool-option tool-option-spaced" id="tool-glens-container">
+                            <label class="radio-item tool-radio-title">
+                                <input type="radio" name="ocr-tool" value="glens">
                                 Google Lens OCR
                             </label>
-                            
-                            <div id="glens-sub-options" class="hidden" style="margin-top: 12px; margin-inline-start: 24px; padding: 12px; background: var(--color-bg); border-radius: var(--radius-md); border: 1px solid var(--color-border);">
-                                <div style="font-size: 13px; font-weight: 600; margin-bottom: 8px;"><span data-i18n="dash.scanMode">طريقة المسح (Scan Mode):</span></div>
-                                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+
+                            <div id="glens-sub-options" class="hidden tool-sub-panel">
+                                <div class="tool-sub-heading"><span data-i18n="dash.scanMode">طريقة المسح (Scan Mode):</span></div>
+                                <div class="tool-sub-radios">
                                     <label class="radio-item">
-                                        <input type="radio" name="glens-mode" value="full_page" checked> 
+                                        <input type="radio" name="glens-mode" value="full_page" checked>
                                         <span data-i18n="dash.fullPage">مسح الصفحة كاملة</span>
                                     </label>
                                     <label class="radio-item">
-                                        <input type="radio" name="glens-mode" value="bboxes"> 
+                                        <input type="radio" name="glens-mode" value="bboxes">
                                         <span data-i18n="dash.bboxes">مسح بناءً على الكتل الحالية (BBoxes)</span>
                                     </label>
                                 </div>
-                                <div class="section-hint" style="margin-top: 8px;" id="glens-mode-hint" data-i18n="dash.lensHint">
+                                <div class="section-hint tool-option-spaced" id="glens-mode-hint" data-i18n="dash.lensHint">
                                     سيتم إرسال الصفحة لـ Google Lens واستخراج النصوص مع بناء مربعات التحديد (BBoxes) تلقائياً.
                                 </div>
                             </div>
                         </div>
 
-                        <div class="radio-group tool-option" style="margin-top: 14px;" id="tool-llm-container">
-                            <label class="radio-item" style="font-size: 15px;">
-                                <input type="radio" name="ocr-tool" value="llm"> 
+                        <div class="radio-group tool-option tool-option-spaced" id="tool-llm-container">
+                            <label class="radio-item tool-radio-title">
+                                <input type="radio" name="ocr-tool" value="llm">
                                 LLM Vision API (Gemini, GPT, Custom)
                             </label>
-                            
-                            <div id="llm-sub-options" class="hidden" style="margin-top: 12px; margin-inline-start: 24px; padding: 16px; background: var(--color-bg); border-radius: var(--radius-md); border: 1px solid var(--color-border);">
-                                
-                                <div class="form-group" style="margin-bottom: 12px;">
-                                    <label style="font-size: 13px; font-weight: 600;" data-i18n="ocr.provider">مزود الخدمة (Provider / Model):</label>
-                                  
-                                  <select id="llm-provider" style="width: 100%; padding: 8px; border-radius: var(--radius-md); border: 1px solid var(--color-border-strong); margin-top: 4px; background: var(--color-surface); color: var(--color-text);" dir="ltr">
+
+                            <div id="llm-sub-options" class="hidden tool-sub-panel">
+
+                                <div class="form-group llm-field-group">
+                                    <label class="llm-field-label" data-i18n="ocr.provider">مزود الخدمة (Provider / Model):</label>
+
+                                    <select id="llm-provider" class="llm-select-input" dir="ltr">
                                         <optgroup label="Google Gemini">
                                             <option value="gemini/gemini-3.5-pro">Gemini 3.5 Pro</option>
                                             <option value="gemini/gemini-3.5-flash">Gemini 3.5 Flash</option>
@@ -284,7 +286,7 @@
                                             <option value="qwen/qwen2.5-vl-72b-instruct">Qwen 2.5 VL 72B</option>
                                             <option value="qwen/qwen3-vl">Qwen 3 VL</option>
                                         </optgroup>
-                                        <optgroup label="Meta & Mistral & DeepSeek">
+                                        <optgroup label="Meta &amp; Mistral &amp; DeepSeek">
                                             <option value="mistral/pixtral-large">Pixtral Large (Mistral)</option>
                                             <option value="meta-llama/llama-4-maverick-vision">Llama 4 Maverick Vision</option>
                                             <option value="meta-llama/llama-3.2-11b-vision-instruct">Llama 3.2 Vision 11B</option>
@@ -298,39 +300,38 @@
                                             <option value="custom" data-i18n="ocr.custom">سيرفر مخصص (Custom OpenAI Compatible)</option>
                                         </optgroup>
                                     </select>
-
                                 </div>
 
-                                <div id="llm-custom-fields" class="hidden" style="margin-bottom: 12px; padding: 10px; background: var(--color-surface); border: 1px dashed var(--color-border-strong); border-radius: var(--radius-md);">
-                                    <div class="form-group" style="margin-bottom: 8px;">
-                                        <label style="font-size: 12px;" data-i18n="ocr.baseUrl">رابط الخادم (Base URL):</label>
-                                        <input type="text" id="llm-base-url" data-i18n-placeholder="ocr.baseUrlPlaceholder" placeholder="مثال: https://inference.dahl.global/v1" style="width: 100%; padding: 6px; font-size: 13px; border: 1px solid var(--color-border-strong); border-radius: 4px; background: var(--color-surface); color: var(--color-text);" dir="ltr">
+                                <div id="llm-custom-fields" class="hidden llm-custom-box">
+                                    <div class="form-group llm-field-group">
+                                        <label class="dash-batch-label" data-i18n="ocr.baseUrl">رابط الخادم (Base URL):</label>
+                                        <input type="text" id="llm-base-url" class="llm-custom-input" data-i18n-placeholder="ocr.baseUrlPlaceholder" placeholder="مثال: https://inference.dahl.global/v1" dir="ltr">
                                     </div>
                                     <div class="form-group">
-                                        <label style="font-size: 12px;" data-i18n="ocr.modelName">اسم النموذج (Model Name):</label>
-                                        <input type="text" id="llm-model-name" data-i18n-placeholder="ocr.modelNamePlaceholder" placeholder="مثال: MiniMaxAI/MiniMax-M2.7" style="width: 100%; padding: 6px; font-size: 13px; border: 1px solid var(--color-border-strong); border-radius: 4px; background: var(--color-surface); color: var(--color-text);" dir="ltr">
+                                        <label class="dash-batch-label" data-i18n="ocr.modelName">اسم النموذج (Model Name):</label>
+                                        <input type="text" id="llm-model-name" class="llm-custom-input" data-i18n-placeholder="ocr.modelNamePlaceholder" placeholder="مثال: MiniMaxAI/MiniMax-M2.7" dir="ltr">
                                     </div>
                                 </div>
 
-                                <div class="form-group" style="margin-bottom: 12px;">
-                                    <label style="font-size: 13px; font-weight: 600;" data-i18n="ocr.apiKey">مفتاح الـ API (API Key):</label>
-                                    <input type="password" id="llm-api-key" data-i18n-placeholder="ocr.apiPlaceholder" placeholder="ادخل مفتاح API هنا..." style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--color-border-strong); margin-top: 4px; background: var(--color-surface); color: var(--color-text);" dir="ltr">
+                                <div class="form-group llm-field-group">
+                                    <label class="llm-field-label" data-i18n="ocr.apiKey">مفتاح الـ API (API Key):</label>
+                                    <input type="password" id="llm-api-key" class="llm-select-input" data-i18n-placeholder="ocr.apiPlaceholder" placeholder="ادخل مفتاح API هنا..." dir="ltr">
                                 </div>
 
-                                <label class="radio-item" style="font-size: 13px;">
+                                <label class="radio-item">
                                     <input type="checkbox" id="llm-remember-api" checked>
                                     <span data-i18n="dash.rememberApi">تذكر بيانات الـ API على هذا الجهاز</span>
                                 </label>
 
-                                <div id="llm-prompt-container" style="margin-top:14px; border-top:1px solid var(--color-border); padding-top:12px;">
-                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                                        <label style="font-size:13px; font-weight:bold; color:var(--color-text);" data-i18n="ocr.prompt">تعليمة التوجيه للنموذج (LLM Prompt):</label>
-                                        <button type="button" id="reset-ocr-modal-prompt" style="background:none; border:none; color:var(--color-primary); font-size:12px; cursor:pointer; text-decoration:underline;" data-i18n="ocr.restorePrompt">استعادة التعليمة العامة</button>
+                                <div id="llm-prompt-container" class="llm-prompt-box">
+                                    <div class="llm-prompt-head">
+                                        <label class="llm-field-label" data-i18n="ocr.prompt">تعليمة التوجيه للنموذج (LLM Prompt):</label>
+                                        <button type="button" id="reset-ocr-modal-prompt" class="llm-prompt-reset" data-i18n="ocr.restorePrompt">استعادة التعليمة العامة</button>
                                     </div>
-                                    <textarea id="ocr-modal-llm-prompt" rows="5" style="width:100%; font-family:monospace, inherit; font-size:12px; line-height:1.4; padding:8px; border-radius:6px; border:1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text); direction:ltr; text-align:left;" data-i18n-placeholder="ocr.promptPlaceholder" placeholder="ادخل تعليمات الـ System Prompt هنا..."></textarea>
-                                    
-                                    <label class="radio-item" style="font-size:12.5px; margin-top:8px; display:flex; align-items:center; gap:8px; cursor:pointer;">
-                                        <input type="checkbox" id="remember-prompt-for-project" style="width:15px; height:15px; cursor:pointer; accent-color:var(--color-primary);">
+                                    <textarea id="ocr-modal-llm-prompt" class="llm-prompt-textarea" rows="5" dir="ltr" data-i18n-placeholder="ocr.promptPlaceholder" placeholder="ادخل تعليمات الـ System Prompt هنا..."></textarea>
+
+                                    <label class="radio-item llm-remember-label">
+                                        <input type="checkbox" id="remember-prompt-for-project" class="dash-select-all-cb">
                                         <span data-i18n="ocr.rememberPrompt">تذكر هذه التعليمة لهذا المشروع فقط (حفظ في إعدادات المشروع)</span>
                                     </label>
                                 </div>
@@ -343,7 +344,7 @@
 
                 <div class="form-group">
                     <label data-i18n="dash.pageRange">نطاق الصفحات</label>
-                    <div style="display: flex; gap: 16px; margin-bottom: 12px; flex-wrap: wrap;">
+                    <div class="ocr-range-radios">
                         <label class="radio-item">
                             <input type="radio" name="ocr-range" value="all"> <span data-i18n="dash.fullFile">كامل الملف</span>
                         </label>
@@ -351,27 +352,27 @@
                             <input type="radio" name="ocr-range" value="selected" checked> <span data-i18n="dash.selectedRange">نطاق محدد</span>
                         </label>
                     </div>
-                    
-                    <div id="ocr-range-inputs" style="display: flex; gap: 10px; align-items: center; background: var(--color-bg); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
-                        <span data-i18n="dash.from">من صفحة</span> 
-                        <input type="number" id="ocr-start-page" value="1" min="1" style="width: 80px; padding: 6px; border: 1px solid var(--color-border-strong); border-radius: 4px; background: var(--color-surface); color: var(--color-text);">
-                        <span data-i18n="dash.to">إلى</span> 
-                        <input type="number" id="ocr-end-page" value="1" min="1" style="width: 80px; padding: 6px; border: 1px solid var(--color-border-strong); border-radius: 4px; background: var(--color-surface); color: var(--color-text);">
+
+                    <div id="ocr-range-inputs" class="ocr-range-box">
+                        <span data-i18n="dash.from">من صفحة</span>
+                        <input type="number" id="ocr-start-page" class="ocr-range-input" value="1" min="1">
+                        <span data-i18n="dash.to">إلى</span>
+                        <input type="number" id="ocr-end-page" class="ocr-range-input" value="1" min="1">
                     </div>
-                    <div class="section-hint" style="margin-top: 8px;" id="range-hint-text" data-i18n="dash.startRangeHint">
+                    <div class="section-hint ocr-progress-hint" id="range-hint-text" data-i18n="dash.startRangeHint">
                         تم تعيين النطاق الافتراضي ليبدأ من أول صفحة غير معالجة.
                     </div>
                 </div>
 
-                <div class="section-hint" style="background: var(--color-bg-alt); padding: 10px; border-radius: 6px; color: var(--color-primary); display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--color-border);">
-                    <span data-icon="info" style="display: flex; align-items: center;"></span>
+                <div class="section-hint ocr-smart-chunking">
+                    <span data-icon="info"></span>
                     <div data-i18n="dash.smartChunking">
                         التقطيع الذكي مفعّل: سيقوم النظام تلقائياً بتجزئة الملفات التي تتجاوز 1000 صفحة، أو 200 ميجابايت، أو 200 صفحة كحد أقصى للدفعة الواحدة لضمان استقرار المعالجة.
                     </div>
                 </div>
 
-                <div class="form-actions" style="margin-top: 20px;">
-                    <button id="start-ocr-btn" class="btn-success" data-i18n="dash.start">بدء المعالجة</button>
+                <div class="form-actions ocr-modal-actions">
+                    <button type="button" id="start-ocr-btn" class="btn-primary" data-icon="play" data-i18n="dash.start">بدء المعالجة</button>
                 </div>
             </div>
         </div>
@@ -393,6 +394,7 @@
     <script src="js/components/sidebar.js"></script>
     <script src="js/pages/settings.js"></script>
     <script src="js/pages/ui-shared.js"></script>
+    <script src="js/pages/project-creator.js"></script>
     <!-- Dashboard modular -->
     <script src="js/pages/project-dashboard/state.js"></script>
     <script src="js/pages/project-dashboard/table.js"></script>
@@ -404,17 +406,17 @@
     <script src="js/pages/project-dashboard/llm.js"></script>
     <script src="js/pages/project-dashboard/index.js"></script>
     <script src="js/pages/project-dashboard.js"></script>
-    
-    <div id="ocr-progress-modal" class="modal hidden" style="z-index: 4000;">
+
+    <div id="ocr-progress-modal" class="modal hidden ocr-progress-modal">
         <div class="modal-overlay"></div>
-        <div class="modal-box" style="width: 400px; text-align: center;">
-            <div class="modal-body" style="padding: 30px 20px;">
-                <h3 style="margin-bottom: 12px; color: var(--color-text);"><span data-i18n="ocr.progressTitle">جاري المعالجة...</span></h3>
-                <p id="ocr-progress-message" style="font-size: 14px; color: var(--color-text-muted); margin-bottom: 16px;"><span data-i18n="ocr.wait">يرجى الانتظار</span></p>
-                <div class="progress-bar" style="height: 10px; background: var(--color-bg-muted); border-radius: 5px; overflow: hidden; width: 100%;">
-                    <div id="ocr-progress-fill" style="width: 0%; height: 100%; background: var(--color-primary); transition: width 0.4s ease, background 0.4s;"></div>
+        <div class="modal-box ocr-progress-box">
+            <div class="modal-body ocr-progress-body">
+                <h3 class="ocr-progress-title"><span data-i18n="ocr.progressTitle">جاري المعالجة...</span></h3>
+                <p id="ocr-progress-message" class="ocr-progress-msg"><span data-i18n="ocr.wait">يرجى الانتظار</span></p>
+                <div class="progress-bar ocr-progress-track">
+                    <div id="ocr-progress-fill" class="ocr-progress-fill"></div>
                 </div>
-                <div class="section-hint" style="margin-top: 14px;"><span data-i18n="ocr.progressHint">قد تستغرق هذه العملية بعض الوقت اعتماداً على حجم الملف وسرعة الإنترنت.</span></div>
+                <div class="section-hint ocr-progress-hint"><span data-i18n="ocr.progressHint">قد تستغرق هذه العملية بعض الوقت اعتماداً على حجم الملف وسرعة الإنترنت.</span></div>
             </div>
         </div>
     </div>

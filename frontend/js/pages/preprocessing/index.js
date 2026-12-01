@@ -17,8 +17,12 @@
       const initialStage = urlParams.get('stage') || 'orientation';
 
       if (!projectId) {
-        alert(global.AppI18n ? global.AppI18n.t('error.noProject') : 'No project ID specified.');
-        window.location.href = 'index.html';
+        const msg = global.AppI18n ? global.AppI18n.t('error.noProject') : 'No project ID specified.';
+        if (global.AestheticDialog?.alert) {
+          global.AestheticDialog.alert({ message: msg, onOk: () => { window.location.href = 'index.html'; } });
+        } else {
+          window.location.href = 'index.html';
+        }
         return;
       }
 
@@ -136,6 +140,7 @@
             const w = preloadedImg.naturalWidth;
             const h = preloadedImg.naturalHeight;
             if (w > 0 && h > 0) {
+              this.canvas?.setHasImage(true);
               this.canvas?.resizeCanvas(w, h);
             }
             this.canvas?.fitToScreen();
@@ -143,14 +148,17 @@
             this.canvas?.render();
           };
           preloadedImg.onerror = () => {
+            this.canvas?.setHasImage(false);
             this.canvas?.setLoading(false);
           };
           preloadedImg.src = res.image;
         } else {
+          this.canvas?.setHasImage(false);
           this.canvas?.setLoading(false);
         }
       } catch (err) {
         console.error('Failed to load preview:', err);
+        this.canvas?.setHasImage(false);
         this.canvas?.setLoading(false);
       } finally {
         state.set({ isLoading: false });
@@ -222,7 +230,7 @@
       if (applyBtn) {
         applyBtn.disabled = true;
         applyBtn.dataset.origText = applyBtn.textContent;
-        applyBtn.textContent = global.AppI18n ? (global.AppI18n.t('preprocessing.applying') || 'جاري التطبيق... ⏳') : 'جاري التطبيق... ⏳';
+        applyBtn.textContent = global.AppI18n ? (global.AppI18n.t('preprocessing.applying') || 'جاري التطبيق...') : 'جاري التطبيق...';
       }
 
       try {
@@ -253,10 +261,14 @@
           state.resetForNewPage();
           await this.loadStagePreview(false);
         } else {
-          alert(res?.error || 'Failed to apply stage.');
+          const errMsg = res?.error || 'Failed to apply stage.';
+          if (global.AestheticDialog?.alert) global.AestheticDialog.alert({ message: errMsg });
+          else if (global.showNotif) global.showNotif(errMsg, 'error');
         }
       } catch (err) {
-        alert(err.message || 'Failed to apply stage.');
+        const errMsg = err.message || 'Failed to apply stage.';
+        if (global.AestheticDialog?.alert) global.AestheticDialog.alert({ message: errMsg });
+        else if (global.showNotif) global.showNotif(errMsg, 'error');
       } finally {
         if (applyBtn) {
           applyBtn.disabled = false;
@@ -295,7 +307,7 @@
       if (applyBtn) {
         applyBtn.disabled = true;
         applyBtn.dataset.origText = applyBtn.textContent;
-        applyBtn.textContent = global.AppI18n ? (global.AppI18n.t('preprocessing.applying') || 'جاري التطبيق... ⏳') : 'جاري التطبيق... ⏳';
+        applyBtn.textContent = global.AppI18n ? (global.AppI18n.t('preprocessing.applying') || 'جاري التطبيق...') : 'جاري التطبيق...';
       }
 
       try {
@@ -325,10 +337,14 @@
           state.resetForNewPage();
           await this.loadStagePreview(false);
         } else {
-          alert(res?.error || 'Failed to apply preprocessing.');
+          const errMsg = res?.error || 'Failed to apply preprocessing.';
+          if (global.AestheticDialog?.alert) global.AestheticDialog.alert({ message: errMsg });
+          else if (global.showNotif) global.showNotif(errMsg, 'error');
         }
       } catch (err) {
-        alert(err.message || 'Failed to apply preprocessing.');
+        const errMsg = err.message || 'Failed to apply preprocessing.';
+        if (global.AestheticDialog?.alert) global.AestheticDialog.alert({ message: errMsg });
+        else if (global.showNotif) global.showNotif(errMsg, 'error');
       } finally {
         if (applyBtn) {
           applyBtn.disabled = false;
@@ -342,7 +358,15 @@
       const confirmMsg = global.AppI18n
         ? global.AppI18n.t('preprocessing.confirmReset')
         : 'Are you sure you want to revert this page to the original unedited scan?';
-      if (!confirm(confirmMsg)) return;
+      const confirmed = global.AestheticDialog?.confirmAsync
+        ? await global.AestheticDialog.confirmAsync({
+            title: global.AppI18n ? global.AppI18n.t('preprocessing.resetOriginal') : 'استعادة المسح الأصلي',
+            message: confirmMsg,
+            confirmText: global.AppI18n ? global.AppI18n.t('dialog.confirm') : 'تأكيد',
+            danger: true
+          })
+        : false;
+      if (!confirmed) return;
 
       try {
         const res = await global.PreprocessingApi.resetPage(state.projectId, state.currentPageIndex);
@@ -356,7 +380,9 @@
           }
         }
       } catch (err) {
-        alert(err.message || 'Failed to reset page.');
+        const errMsg = err.message || 'Failed to reset page.';
+        if (global.AestheticDialog?.alert) global.AestheticDialog.alert({ message: errMsg });
+        else if (global.showNotif) global.showNotif(errMsg, 'error');
       }
     }
   }

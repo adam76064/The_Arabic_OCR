@@ -3,21 +3,41 @@
  * Extracted from review.js
  */
 
+let _cropLoadSeq = 0;
+
+function isRealLoadedImage(img) {
+    return Boolean(
+        img &&
+        img.src &&
+        !img.src.startsWith('data:image/svg+xml') &&
+        img.complete &&
+        img.naturalWidth > 0 &&
+        img.naturalHeight > 0
+    );
+}
+
 function getPageImageSrc() {
     const page = currentProject?.pages?.[currentPageIndex];
     if (!page) return { src: '', naturalW: 0, naturalH: 0 };
     
     const fullImg = document.getElementById('fullpage-image');
-    if (fullImg && fullImg.src && fullImg.naturalWidth > 0) {
+    if (isRealLoadedImage(fullImg)) {
         return { src: fullImg.src, naturalW: fullImg.naturalWidth, naturalH: fullImg.naturalHeight };
     }
 
     const thumbImg = document.getElementById('thumb-image');
-    if (thumbImg && thumbImg.src && thumbImg.naturalWidth > 0) {
+    if (isRealLoadedImage(thumbImg)) {
         return { src: thumbImg.src, naturalW: thumbImg.naturalWidth, naturalH: thumbImg.naturalHeight };
     }
 
-    const baseSrc = `file:///${window.__appDataPath}/projects/${currentProject.id}/images/${page.image_path}`;
+    const pageImg = document.getElementById('page-image');
+    if (isRealLoadedImage(pageImg)) {
+        return { src: pageImg.src, naturalW: pageImg.naturalWidth, naturalH: pageImg.naturalHeight };
+    }
+
+    const baseSrc = window.__appDataPath
+        ? `file:///${window.__appDataPath}/projects/${currentProject.id}/images/${page.image_path}`
+        : `projects/${currentProject.id}/images/${page.image_path}`;
     return { src: baseSrc, naturalW: 0, naturalH: 0 };
 }
 
@@ -76,12 +96,14 @@ function showCroppedView(bbox) {
         applyCropZoom();
     };
 
+    const seq = ++_cropLoadSeq;
     const imgInfo = getPageImageSrc();
-    if (imgInfo.naturalW > 0) {
+    if (imgInfo.naturalW > 0 && imgInfo.naturalH > 0) {
         renderCrop(imgInfo.src, imgInfo.naturalW, imgInfo.naturalH);
-    } else {
+    } else if (imgInfo.src && !imgInfo.src.startsWith('data:image/svg+xml')) {
         const offscreen = new Image();
         offscreen.onload = () => {
+            if (seq !== _cropLoadSeq) return;
             renderCrop(offscreen.src, offscreen.naturalWidth, offscreen.naturalHeight);
         };
         offscreen.src = imgInfo.src;

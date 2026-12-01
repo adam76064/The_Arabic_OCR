@@ -84,12 +84,13 @@
   color: var(--color-text);
 }
 
-/* Dashboard Table View styling */
+/* Shared table wrapper */
 .table-wrapper {
   background: var(--color-surface);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   box-shadow: var(--shadow-xs);
   width: 100%;
 }

@@ -81,7 +81,9 @@ function setupToolbar() {
             const report = await window.pywebview.api.audit_project_integrity(projId, pageIndices, null, auditOptions);
             loading.classList.add('hidden');
             if (!report || !report.ok) {
-                alert('فشل التدقيق: ' + (report?.error || 'خطأ غير معروف'));
+                const msg = 'فشل التدقيق: ' + (report?.error || 'خطأ غير معروف');
+                if (window.AestheticDialog?.alert) window.AestheticDialog.alert({ message: msg });
+                else if (window.AppNotify?.show) window.AppNotify.show(msg, 'error');
                 return;
             }
 
@@ -145,7 +147,9 @@ function setupToolbar() {
         } catch (err) {
             console.error('Audit failed', err);
             loading.classList.add('hidden');
-            alert('خطأ أثناء فحص السلامة: ' + err);
+            const msg = 'خطأ أثناء فحص السلامة: ' + err;
+            if (window.AestheticDialog?.alert) window.AestheticDialog.alert({ message: msg });
+            else if (window.AppNotify?.show) window.AppNotify.show(msg, 'error');
         } finally {
             btn.disabled = false;
         }
@@ -306,6 +310,9 @@ function renderReviewFilmstrip() {
         const item = document.createElement('div');
         item.className = `filmstrip-item ${idx === currentPageIndex ? 'current' : ''}`;
         item.dataset.index = idx;
+        item.tabIndex = 0;
+        item.setAttribute('role', 'button');
+        item.setAttribute('aria-label', `Page ${idx + 1}`);
         const thumbUrl = window.__appDataPath 
             ? `file:///${window.__appDataPath}/projects/${currentProject.id}/thumbs/${p.image_path}` 
             : `projects/${currentProject.id}/thumbs/${p.image_path}`;
@@ -319,6 +326,12 @@ function renderReviewFilmstrip() {
         `;
         item.addEventListener('click', () => {
             window.goToPage?.(idx);
+        });
+        item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                window.goToPage?.(idx);
+            }
         });
         area.appendChild(item);
     });

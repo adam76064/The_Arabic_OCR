@@ -24,6 +24,10 @@ const TABLE_ICONS = {
 };
 
 const tableText = (key) => window.AppI18n?.t(key) || key;
+const tableWarn = (msg) => {
+    if (window.AppNotify?.show) window.AppNotify.show(msg, 'warning');
+    else if (window.AestheticDialog?.alert) window.AestheticDialog.alert({ message: msg });
+};
 
 function getTableToolbarHTML() {
     return `
@@ -350,7 +354,7 @@ const TableToolbar = {
 
         container.querySelector('#tb-insert-table')?.addEventListener('click', () => {
             const target = window.lastFocusedEditable;
-            if (!target) { alert(tableText('table.clickText')); return; }
+            if (!target) { tableWarn(tableText('table.clickText')); return; }
             window.AestheticDialog.show(
                 tableText('table.insert'),
                 `<div class="aes-group"><label>${tableText('table.columnCount')}</label><input type="number" id="tbl-cols" value="3" min="1"></div>
@@ -385,7 +389,7 @@ const TableToolbar = {
             if (!target) return;
             const selection = window.getSelection();
             const text = selection.toString();
-            if (!text.trim()) { alert(tableText('table.selectText')); return; }
+            if (!text.trim()) { tableWarn(tableText('table.selectText')); return; }
 
             window.AestheticDialog.show(
                 tableText('table.textToTable'),
@@ -443,26 +447,26 @@ const TableToolbar = {
                     }
                 );
             } else {
-                alert(tableText('table.clickTable'));
+                tableWarn(tableText('table.clickTable'));
             }
         });
 
         container.querySelector('#tb-merge-cells')?.addEventListener('click', () => {
             const { cells } = currentTableTarget();
-            if (cells.length < 2) { alert(tableText('table.selectMultiple')); return; }
+            if (cells.length < 2) { tableWarn(tableText('table.selectMultiple')); return; }
             doMerge(cells);
         });
 
         container.querySelector('#tb-split-cell')?.addEventListener('click', () => {
             const { cells } = currentTableTarget();
             const cell = cells[0] || window.getSelection().anchorNode?.parentNode?.closest('td, th');
-            if (!cell) { alert(tableText('table.clickCell')); return; }
+            if (!cell) { tableWarn(tableText('table.clickCell')); return; }
             doSplit(cell);
         });
 
         container.querySelector('#tb-borders')?.addEventListener('click', () => {
             const { cells } = currentTableTarget();
-            if (!cells.length) { alert(tableText('table.selectCells')); return; }
+            if (!cells.length) { tableWarn(tableText('table.selectCells')); return; }
             bordersDialog(cells);
         });
 
@@ -477,48 +481,47 @@ const TableToolbar = {
         ['top', 'middle', 'bottom'].forEach(pos => {
             container.querySelector(`#tb-valign-${pos}`)?.addEventListener('click', () => {
                 const { cells } = currentTableTarget();
-                if (!cells.length) { alert(tableText('table.selectCells')); return; }
+                if (!cells.length) { tableWarn(tableText('table.selectCells')); return; }
                 applyValign(cells, pos);
             });
         });
 
         // ── Rows & Cols Insertion Buttons ──
-        // ── Rows & Cols Insertion Buttons ──
         container.querySelector('#tb-insert-row-above')?.addEventListener('click', () => {
             const { cells } = currentTableTarget();
-            if (!cells.length) { alert(tableText('table.clickOrSelectCell')); return; }
+            if (!cells.length) { tableWarn(tableText('table.clickOrSelectCell')); return; }
             insertRowMatching(cells[0], 'above');
         });
         container.querySelector('#tb-insert-row-below')?.addEventListener('click', () => {
             const { cells } = currentTableTarget();
-            if (!cells.length) { alert(tableText('table.clickOrSelectCell')); return; }
+            if (!cells.length) { tableWarn(tableText('table.clickOrSelectCell')); return; }
             insertRowMatching(cells[0], 'below');
         });
         container.querySelector('#tb-insert-col-right')?.addEventListener('click', () => {
             const { cells } = currentTableTarget();
-            if (!cells.length) { alert(tableText('table.clickOrSelectCell')); return; }
+            if (!cells.length) { tableWarn(tableText('table.clickOrSelectCell')); return; }
             insertColMatching(cells[0], 'right');
         });
         container.querySelector('#tb-insert-col-left')?.addEventListener('click', () => {
             const { cells } = currentTableTarget();
-            if (!cells.length) { alert(tableText('table.clickOrSelectCell')); return; }
+            if (!cells.length) { tableWarn(tableText('table.clickOrSelectCell')); return; }
             insertColMatching(cells[0], 'left');
         });
 
         // ── Deletion Buttons ──
         container.querySelector('#tb-delete-row')?.addEventListener('click', () => {
             const { cells } = currentTableTarget();
-            if (!cells.length) { alert(tableText('table.clickRowCell')); return; }
+            if (!cells.length) { tableWarn(tableText('table.clickRowCell')); return; }
             doDeleteRow(cells[0]);
         });
         container.querySelector('#tb-delete-col')?.addEventListener('click', () => {
             const { cells } = currentTableTarget();
-            if (!cells.length) { alert(tableText('table.clickColCell')); return; }
+            if (!cells.length) { tableWarn(tableText('table.clickColCell')); return; }
             doDeleteCol(cells[0]);
         });
         container.querySelector('#tb-delete-table')?.addEventListener('click', () => {
             const { cells } = currentTableTarget();
-            if (!cells.length) { alert(tableText('table.clickDeleteTable')); return; }
+            if (!cells.length) { tableWarn(tableText('table.clickDeleteTable')); return; }
             doDeleteTable(cells[0]);
         });
 

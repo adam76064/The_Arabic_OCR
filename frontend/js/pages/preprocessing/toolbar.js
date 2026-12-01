@@ -198,25 +198,55 @@
 
         const thumb = document.createElement('div');
         thumb.className = `filmstrip-thumb ${idx === state.currentPageIndex ? 'active' : ''}`;
+        thumb.tabIndex = 0;
+        thumb.setAttribute('role', 'button');
         thumb.title = global.AppI18n ? global.AppI18n.t('preprocessing.goToPage', { page: idx + 1 }) : `انتقل إلى صفحة ${idx + 1}`;
 
         if (hasObserver) {
           thumb.innerHTML = `
-            <img src="${placeholder}" data-src="${thumbUrl}" alt="P${idx+1}"
-                 onerror="this.onerror=null; this.src='${fullUrl}'; this.onerror=function(){this.src='${pagePlaceholder}';};">
+            <img src="${placeholder}" data-src="${thumbUrl}" alt="P${idx+1}">
             <span class="filmstrip-num">${idx + 1}</span>
           `;
+          const imgEl = thumb.querySelector('img');
+          if (imgEl) {
+            imgEl.onerror = () => {
+              if (!imgEl.dataset.triedFull) {
+                imgEl.dataset.triedFull = '1';
+                imgEl.src = fullUrl;
+              } else {
+                imgEl.onerror = null;
+                imgEl.src = pagePlaceholder;
+              }
+            };
+          }
           this._filmstripObserver.observe(thumb);
         } else {
           thumb.innerHTML = `
-            <img src="${thumbUrl}" alt="P${idx+1}" loading="lazy"
-                 onerror="this.onerror=null; this.src='${fullUrl}'; this.onerror=function(){this.src='${pagePlaceholder}';};">
+            <img src="${thumbUrl}" alt="P${idx+1}" loading="lazy">
             <span class="filmstrip-num">${idx + 1}</span>
           `;
+          const imgEl = thumb.querySelector('img');
+          if (imgEl) {
+            imgEl.onerror = () => {
+              if (!imgEl.dataset.triedFull) {
+                imgEl.dataset.triedFull = '1';
+                imgEl.src = fullUrl;
+              } else {
+                imgEl.onerror = null;
+                imgEl.src = pagePlaceholder;
+              }
+            };
+          }
         }
 
         thumb.addEventListener('click', () => {
           global.PreprocessingStudio?.navigateToPage(idx);
+        });
+        thumb.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            global.PreprocessingStudio?.navigateToPage(idx);
+          }
         });
         filmstrip.appendChild(thumb);
       });
@@ -256,14 +286,13 @@
       if (nextBtnFloating) {
         const stages = state.getStages();
         const curIdx = stages.indexOf(state.activeStage);
-        const isRtl = document.documentElement.dir === 'rtl' || !document.documentElement.dir;
-        const arrow = isRtl ? '⟵' : '➔';
+        const arrowIcon = global.AppIcons ? global.AppIcons.get('next', 'width:15px;height:15px;') : '';
         if (curIdx === stages.length - 1) {
           const finishText = window.AppI18n ? (window.AppI18n.t('preprocessing.finishPreprocessing') || 'إنهاء المعالجة والعودة للوحة') : 'إنهاء المعالجة والعودة للوحة';
-          nextBtnFloating.innerHTML = `<span>${finishText}</span> ${arrow}`;
+          nextBtnFloating.innerHTML = `<span>${finishText}</span> <span data-icon="next" data-icon-applied="next">${arrowIcon}</span>`;
         } else {
           const nextText = window.AppI18n ? (window.AppI18n.t('preprocessing.nextStage') || 'المرحلة التالية') : 'المرحلة التالية';
-          nextBtnFloating.innerHTML = `<span>${nextText}</span> ${arrow}`;
+          nextBtnFloating.innerHTML = `<span>${nextText}</span> <span data-icon="next" data-icon-applied="next">${arrowIcon}</span>`;
         }
       }
 
