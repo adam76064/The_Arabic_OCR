@@ -43,7 +43,7 @@
             resolve(window.pywebview.api);
           }
         }
-      }, 100);
+      }, 25);
     });
     return readyPromise;
   }

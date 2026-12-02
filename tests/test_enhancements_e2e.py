@@ -841,4 +841,137 @@ def test_uiux_browser_layout_e2e():
     print("[PASS] Verified browser runtime geometry, dark modals, LTR BiDi detection, and zero JS errors across all pages.")
 
 
+# ── 10. Fast Project List Cache & Invalidation Verification ───────────────────
+
+def test_project_list_summary_cache_and_invalidation(tmp_path, monkeypatch):
+    """Verify ProjectManager.list_projects() uses summary.json / memory cache and invalidates accurately."""
+    import backend.core.projects as proj_mod
+    from backend.core.projects import ProjectManager
+
+    pm = ProjectManager(str(tmp_path))
+    p1 = pm.create_project({"title": "الكتاب الأول", "author": "مؤلف ١"})
+    p2 = pm.create_project({"title": "الكتاب الثاني", "author": "مؤلف ٢"})
+
+    p1["pages"] = [
+        {"status": "reviewed", "image_path": "page_0.jpg", "ocr_data": [{"text": "abc"}]},
+        {"status": "pending", "image_path": "page_1.jpg"},
+        {"status": "pending", "image_path": "page_2.jpg"},
+    ]
+    pm.update_project(p1["id"], p1)
+
+    p2["pages"] = [
+        {"status": "reviewed", "image_path": "page_0.jpg"},
+        {"status": "reviewed", "image_path": "page_1.jpg"},
+    ]
+    pm.update_project(p2["id"], p2)
+
+    assert os.path.isfile(os.path.join(str(tmp_path), p1["id"], "summary.json"))
+    assert os.path.isfile(os.path.join(str(tmp_path), p2["id"], "summary.json"))
+
+    # Restart simulation: fresh ProjectManager reading summary.json sidecars without touching project.json
+    read_paths = []
+    real_load_json = proj_mod.load_json
+
+    def spy_load_json(path):
+        read_paths.append(os.path.basename(str(path)))
+        return real_load_json(path)
+
+    monkeypatch.setattr(proj_mod, "load_json", spy_load_json)
+
+    pm_restart = ProjectManager(str(tmp_path))
+    listed = {item["id"]: item for item in pm_restart.list_projects()}
+    assert set(listed.keys()) == {p1["id"], p2["id"]}
+    assert listed[p1["id"]] == {
+        "id": p1["id"],
+        "title": "الكتاب الأول",
+        "author": "مؤلف ١",
+        "created_at": p1["created_at"],
+        "page_count": 3,
+        "reviewed_count": 1,
+    }
+    assert listed[p2["id"]]["page_count"] == 2
+    assert listed[p2["id"]]["reviewed_count"] == 2
+    assert "project.json" not in read_paths, f"Warm summary list unexpectedly parsed project.json: {read_paths}"
+
+    # Repeat call must use in-memory cache with zero disk JSON reads at all
+    read_paths.clear()
+    listed_mem = pm_restart.list_projects()
+    assert len(listed_mem) == 2
+    assert read_paths == [], f"In-memory cache hit unexpectedly read disk JSON: {read_paths}"
+
+    # Mutate metadata + page status via ProjectManager write-through
+    monkeypatch.undo()
+    pm_restart.update_project_metadata(p1["id"], {"title": "عنوان محدّث"})
+    p1_loaded = pm_restart.load_project(p1["id"])
+    p1_loaded["pages"][1]["status"] = "reviewed"
+    pm_restart.update_project(p1["id"], p1_loaded)
+
+    pm_after_write = ProjectManager(str(tmp_path))
+    by_id = {x["id"]: x for x in pm_after_write.list_projects()}
+    assert by_id[p1["id"]]["title"] == "عنوان محدّث"
+    assert by_id[p1["id"]]["reviewed_count"] == 2
+
+    # delete_page must keep page_count in sync
+    pm_after_write.delete_page(p1["id"], 2)
+    by_id = {x["id"]: x for x in ProjectManager(str(tmp_path)).list_projects()}
+    assert by_id[p1["id"]]["page_count"] == 2
+
+    # External edit to project.json (mtime/size change) & corrupted summary.json must self-heal
+    p2_json = os.path.join(str(tmp_path), p2["id"], "project.json")
+    p2_data = real_load_json(p2_json)
+    p2_data["metadata"]["title"] = "تعديل خارجي"
+    p2_data["pages"].append({"status": "pending", "image_path": "page_2.jpg"})
+    with open(p2_json, "w", encoding="utf-8") as f:
+        json.dump(p2_data, f, ensure_ascii=False)
+
+    p1_summary = os.path.join(str(tmp_path), p1["id"], "summary.json")
+    with open(p1_summary, "w", encoding="utf-8") as f:
+        f.write("{corrupted-json")
+
+    by_id_healed = {x["id"]: x for x in ProjectManager(str(tmp_path)).list_projects()}
+    assert by_id_healed[p2["id"]]["title"] == "تعديل خارجي"
+    assert by_id_healed[p2["id"]]["page_count"] == 3
+    assert by_id_healed[p1["id"]]["title"] == "عنوان محدّث"
+
+    # Soft delete (disable) and hard delete must both omit deleted projects
+    pm_after_write.delete_project(p1["id"], delete_files=False)
+    assert [x["id"] for x in pm_after_write.list_projects()] == [p2["id"]]
+    pm_after_write.delete_project(p2["id"], delete_files=True)
+    assert pm_after_write.list_projects() == []
+    print("[PASS] Verified summary.json sidecar, memory cache, write-through updates, corruption self-healing, and deletions.")
+
+
+def test_project_list_concurrent_cold_scan(tmp_path):
+    """Verify parallel cold list_projects() and concurrent callers agree on uncached projects."""
+    from concurrent.futures import ThreadPoolExecutor
+    from backend.core.projects import ProjectManager
+
+    pm_seed = ProjectManager(str(tmp_path))
+    expected = {}
+    for i in range(6):
+        proj = pm_seed.create_project({"title": f"Book {i}", "author": f"Author {i}"})
+        proj["pages"] = [
+            {"status": "reviewed" if j <= i % 3 else "pending", "image_path": f"page_{j}.jpg"}
+            for j in range(i + 1)
+        ]
+        pm_seed.update_project(proj["id"], proj)
+        expected[proj["id"]] = (f"Book {i}", i + 1, min(i + 1, (i % 3) + 1))
+        summary_file = os.path.join(str(tmp_path), proj["id"], "summary.json")
+        if os.path.exists(summary_file):
+            os.remove(summary_file)
+
+    pm_cold = ProjectManager(str(tmp_path))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        runs = list(pool.map(lambda _: pm_cold.list_projects(), range(4)))
+
+    for run in runs:
+        got = {item["id"]: (item["title"], item["page_count"], item["reviewed_count"]) for item in run}
+        assert got == expected
+
+    for pid in expected:
+        assert os.path.isfile(os.path.join(str(tmp_path), pid, "summary.json"))
+    print("[PASS] Verified concurrent cold-start ProjectManager.list_projects() coalescing and accuracy.")
+
+
+
 

@@ -113,6 +113,7 @@ function filterAndDisplayProjects() {
     return;
   }
 
+  const frag = document.createDocumentFragment();
   filtered.forEach(p => {
     const total = p.page_count || 0;
     const reviewed = p.reviewed_count || 0;
@@ -146,8 +147,10 @@ function filterAndDisplayProjects() {
       e.preventDefault();
       showProjectContextMenu(p.id, e.clientX, e.clientY);
     });
-    tbody.appendChild(tr);
+    frag.appendChild(tr);
   });
+
+  tbody.appendChild(frag);
 
   if (window.AppIcons && typeof window.AppIcons.applyIcons === 'function') {
     window.AppIcons.applyIcons(tbody);
@@ -324,7 +327,6 @@ async function renderProjectsTable() {
     console.error('Failed to load projects:', err);
     allLoadedProjects = [];
   }
-  allLoadedProjects.sort((a,b) => (b.created_at > a.created_at ? 1 : -1));
 
   // Update counts
   let completedCount = 0;

@@ -245,6 +245,8 @@ def main():
         logger.debug("Cleanup residue error: %s", e)
 
     api = Api()
+    # Warm project summary cache in parallel with WebView startup so home/projects render immediately.
+    Thread(target=api.get_projects, daemon=True, name="PrewarmProjects").start()
     html_path = get_resource_path(os.path.join('frontend', 'index.html'))
 
     window = webview.create_window(

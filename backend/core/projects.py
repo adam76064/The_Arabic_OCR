@@ -13,15 +13,21 @@ import uuid
 import shutil
 import hashlib
 import threading
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
 from .json_utils import dump_json, load_json
 
 
 class ProjectManager:
+    _SUMMARY_KEYS = ("id", "title", "author", "created_at", "page_count", "reviewed_count")
+
     def __init__(self, projects_dir="projects"):
         self.projects_dir = projects_dir
         self.lock = threading.RLock()
+        self._cache_lock = threading.Lock()
+        self._summary_cache = {}
+        self._summary_locks = {}
         if not os.path.exists(self.projects_dir):
             os.makedirs(self.projects_dir)
 
@@ -64,30 +70,204 @@ class ProjectManager:
                 self._save_project_file(new_id, data)
             return new_id
 
+    def _get_summary_lock(self, project_id):
+        """Return a per-project lock so summary generation coalesces without blocking global operations."""
+        with self._cache_lock:
+            lock = self._summary_locks.get(project_id)
+            if lock is None:
+                lock = threading.Lock()
+                self._summary_locks[project_id] = lock
+            return lock
+
+    @classmethod
+    def _clean_summary(cls, payload):
+        """Return a public summary dict stripped of internal cache metadata."""
+        return {k: payload[k] for k in cls._SUMMARY_KEYS if k in payload}
+
+    @staticmethod
+    def _extract_project_summary(project_id, data):
+        """Build the lightweight project list summary from parsed project data."""
+        if not isinstance(data, dict):
+            return None
+        metadata = data.get("metadata")
+        if not isinstance(metadata, dict):
+            return None
+        pages = data.get("pages")
+        if not isinstance(pages, list):
+            pages = []
+        total = len(pages)
+        reviewed = sum(1 for p in pages if isinstance(p, dict) and p.get("status") == "reviewed")
+        return {
+            "id": data.get("id", project_id),
+            "title": metadata.get("title", "Untitled"),
+            "author": metadata.get("author", "Unknown"),
+            "created_at": data.get("created_at", ""),
+            "page_count": total,
+            "reviewed_count": reviewed,
+        }
+
+    def _summary_path(self, project_id):
+        return os.path.join(self.projects_dir, project_id, "summary.json")
+
+    def _read_cached_summary(self, project_id, st_mtime_ns, st_size):
+        """Return validated summary from memory or summary.json sidecar, else None."""
+        with self._cache_lock:
+            mem = self._summary_cache.get(project_id)
+            if mem and mem[0] == st_mtime_ns and mem[1] == st_size:
+                return dict(mem[2])
+
+        summary_path = self._summary_path(project_id)
+        if not os.path.exists(summary_path):
+            return None
+        try:
+            cached = load_json(summary_path)
+        except Exception:
+            return None
+        if not isinstance(cached, dict):
+            return None
+        if cached.get("_project_mtime_ns") != st_mtime_ns or cached.get("_project_size") != st_size:
+            return None
+        if not all(k in cached for k in self._SUMMARY_KEYS):
+            return None
+
+        clean = self._clean_summary(cached)
+        with self._cache_lock:
+            self._summary_cache[project_id] = (st_mtime_ns, st_size, clean)
+        return dict(clean)
+
+    def _persist_summary_locked(self, project_id, project_data, st):
+        """Persist summary.json sidecar and update memory cache. Caller holds summary lock."""
+        summary = self._extract_project_summary(project_id, project_data)
+        summary_path = self._summary_path(project_id)
+        if summary is None:
+            with self._cache_lock:
+                self._summary_cache.pop(project_id, None)
+            if os.path.exists(summary_path):
+                try:
+                    os.remove(summary_path)
+                except OSError:
+                    pass
+            return None
+
+        payload = {
+            **summary,
+            "_project_mtime_ns": st.st_mtime_ns,
+            "_project_size": st.st_size,
+        }
+        temp_path = summary_path + ".tmp"
+        try:
+            os.makedirs(os.path.dirname(summary_path), exist_ok=True)
+            dump_json(payload, temp_path, indent=0)
+            os.replace(temp_path, summary_path)
+        except Exception as e:
+            print(f"[Projects] Summary cache write warning {project_id}: {e}")
+            try:
+                if os.path.exists(temp_path):
+                    os.remove(temp_path)
+            except OSError:
+                pass
+
+        with self._cache_lock:
+            self._summary_cache[project_id] = (st.st_mtime_ns, st.st_size, dict(summary))
+        return summary
+
+    def _invalidate_project_summary(self, project_id, remove_disk_cache=False):
+        """Drop in-memory (and optionally disk) summary entry for a project."""
+        with self._cache_lock:
+            self._summary_cache.pop(project_id, None)
+            self._summary_locks.pop(project_id, None)
+        if remove_disk_cache:
+            summary_path = self._summary_path(project_id)
+            if os.path.exists(summary_path):
+                try:
+                    os.remove(summary_path)
+                except OSError:
+                    pass
+
+    def _compute_and_cache_summary(self, project_id, proj_path, st):
+        """Read project.json once on cache miss, coalesce concurrent readers, and write summary.json."""
+        proj_lock = self._get_summary_lock(project_id)
+        with proj_lock:
+            try:
+                st_now = os.stat(proj_path)
+            except OSError:
+                return None
+
+            cached = self._read_cached_summary(project_id, st_now.st_mtime_ns, st_now.st_size)
+            if cached is not None:
+                return cached
+
+            try:
+                data = load_json(proj_path)
+            except Exception as e:
+                print(f"[Projects] Load error {project_id}: {e}")
+                return None
+
+            if not data:
+                return None
+
+            try:
+                st_after = os.stat(proj_path)
+            except OSError:
+                st_after = st_now
+
+            # Only persist the sidecar if project.json was not replaced mid-read.
+            if st_after.st_mtime_ns == st_now.st_mtime_ns and st_after.st_size == st_now.st_size:
+                return self._persist_summary_locked(project_id, data, st_now)
+
+            cached_fresh = self._read_cached_summary(project_id, st_after.st_mtime_ns, st_after.st_size)
+            if cached_fresh is not None:
+                return cached_fresh
+            return self._extract_project_summary(project_id, data)
+
     def list_projects(self):
-        projects = []
         if not os.path.exists(self.projects_dir):
-            return projects
-        for project_id in os.listdir(self.projects_dir):
-            full = os.path.join(self.projects_dir, project_id)
-            if not os.path.isdir(full):
-                continue
-            data = self.load_project(project_id)
-            if data and "metadata" in data:
-                pages = data.get("pages", [])
-                total = len(pages)
-                reviewed = sum(1 for p in pages if p.get("status") == "reviewed")
-                projects.append(
-                    {
-                        "id": data.get("id", project_id),
-                        "title": data["metadata"].get("title", "Untitled"),
-                        "author": data["metadata"].get("author", "Unknown"),
-                        "created_at": data.get("created_at", ""),
-                        "page_count": total,
-                        "reviewed_count": reviewed,
-                    }
-                )
-        return projects
+            return []
+
+        entries = []
+        misses = []
+        results_by_id = {}
+
+        try:
+            with os.scandir(self.projects_dir) as it:
+                for entry in it:
+                    if not entry.is_dir():
+                        continue
+                    project_id = entry.name
+                    proj_path = os.path.join(entry.path, "project.json")
+                    try:
+                        st = os.stat(proj_path)
+                    except OSError:
+                        continue
+                    entries.append(project_id)
+                    cached = self._read_cached_summary(project_id, st.st_mtime_ns, st.st_size)
+                    if cached is not None:
+                        results_by_id[project_id] = cached
+                    else:
+                        misses.append((project_id, proj_path, st))
+        except OSError:
+            return []
+
+        if len(misses) == 1:
+            pid, ppath, st = misses[0]
+            summary = self._compute_and_cache_summary(pid, ppath, st)
+            if summary is not None:
+                results_by_id[pid] = summary
+        elif len(misses) > 1:
+            with ThreadPoolExecutor(max_workers=min(4, len(misses))) as pool:
+                futures = {
+                    pool.submit(self._compute_and_cache_summary, pid, ppath, st): pid
+                    for pid, ppath, st in misses
+                }
+                for future, pid in futures.items():
+                    try:
+                        summary = future.result()
+                        if summary is not None:
+                            results_by_id[pid] = summary
+                    except Exception as e:
+                        print(f"[Projects] Summary worker error {pid}: {e}")
+
+        return [results_by_id[pid] for pid in entries if pid in results_by_id]
 
     def load_project(self, project_id):
         """Fast load — reads only project.json (page metadata + image paths). No per-page OCR scanning."""
@@ -306,6 +486,7 @@ class ProjectManager:
                             os.rename(proj_file, os.path.join(path, "project.json.disabled"))
                         except Exception:
                             pass
+            self._invalidate_project_summary(project_id, remove_disk_cache=not delete_files)
             return {"ok": True}
 
     def delete_page(self, project_id, page_index, delete_files=False):
@@ -407,6 +588,12 @@ class ProjectManager:
             os.makedirs(os.path.dirname(path), exist_ok=True)
             dump_json(project_data, temp_path, indent=2)
             os.replace(temp_path, path)
+            try:
+                st = os.stat(path)
+                with self._get_summary_lock(project_id):
+                    self._persist_summary_locked(project_id, project_data, st)
+            except OSError:
+                self._invalidate_project_summary(project_id, remove_disk_cache=True)
 
     # --- Raw OCR backups ---
     def save_raw_ocr(self, project_id, page_index, raw_ocr_data):
